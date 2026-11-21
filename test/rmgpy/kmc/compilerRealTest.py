@@ -279,8 +279,59 @@ def _pre_change_artifact():
     return json.loads(zlib.decompress(base64.b64decode(path.read_bytes())))
 
 
-def _assert_base_record_invariance(artifact):
+def _key_from_json(family, sides):
+    return family, tuple(tuple(side) for side in sides)
+
+
+def _base_key_refreeze():
+    """Map each re-frozen baseline key to its artifact key."""
+    path = Path(__file__).with_name("fixtures") / "i035_base_key_refreeze.json"
+    return {
+        _key_from_json(entry["family"], entry["baseline_key"]): _key_from_json(
+            entry["family"], entry["artifact_key"]
+        )
+        for entry in json.loads(path.read_text())["entries"]
+    }
+
+
+def _resonance_species(smiles, cache):
+    if smiles not in cache:
+        species = Species(molecule=[Molecule().from_smiles(smiles)])
+        species.generate_resonance_structures()
+        cache[smiles] = species
+    return cache[smiles]
+
+
+def _same_species_side(first, second, cache):
+    remaining = [_resonance_species(smiles, cache) for smiles in second]
+    for smiles in first:
+        species = _resonance_species(smiles, cache)
+        match = next(
+            (index for index, other in enumerate(remaining) if species.is_isomorphic(other)),
+            None,
+        )
+        if match is None:
+            return False
+        remaining.pop(match)
+    return not remaining
+
+
+def _assert_refreeze_redraws_only(refreeze, cache=None):
+    cache = {} if cache is None else cache
+    for (family, before), (artifact_family, after) in refreeze.items():
+        assert family == artifact_family
+        assert any(
+            all(
+                _same_species_side(old, new, cache)
+                for old, new in zip(before, candidate)
+            )
+            for candidate in (after, after[::-1])
+        ), (family, before, after)
+
+
+def _assert_base_record_invariance(artifact, refreeze=None):
     baseline = _pre_change_artifact()
+    refreeze = _base_key_refreeze() if refreeze is None else refreeze
     paired_graphs = {
         reaction_graph_key(
             record["family"],
@@ -290,16 +341,17 @@ def _assert_base_record_invariance(artifact):
         for record in artifact["records"]
         if record["reverse_of"] and record["inventory_class"] != "R1:J_ring"
     }
+    baseline_keys = set()
     for record in baseline["records"]:
         if record["inventory_class"] != "R1:J_ring":
-            assert (
-                reaction_graph_key(
-                    record["family"],
-                    _molecules(record["reactant_graphs"]),
-                    _molecules(record["product_graphs"]),
-                )
-                in paired_graphs
+            key = reaction_graph_key(
+                record["family"],
+                _molecules(record["reactant_graphs"]),
+                _molecules(record["product_graphs"]),
             )
+            baseline_keys.add(key)
+            assert refreeze.get(key, key) in paired_graphs, key
+    assert set(refreeze) <= baseline_keys
     baseline_records = [
         record
         for record in baseline["records"]
@@ -789,7 +841,11 @@ def test_j_ortho_rate_counts_source_degeneracy_once(compilation):
 
 
 def test_archived_junctions_preserve_every_other_pre_fix_record(compilation):
-    """The unpaired-change exemption cannot conceal a changed archived record."""
+    """The unpaired-change exemption cannot conceal a changed archived record.
+
+    Baseline keys whose species were only redrawn are looked up through the
+    re-freeze map, and every map entry must pair resonance-isomorphic species.
+    """
     _, artifact, _, _, _, _, _, _, _ = compilation
     _assert_base_record_invariance(artifact)
     corrupted = copy.deepcopy(artifact)
@@ -801,6 +857,27 @@ def test_archived_junctions_preserve_every_other_pre_fix_record(compilation):
     candidate["bond_ops"] = candidate["bond_ops"][1:]
     with pytest.raises(AssertionError):
         _assert_base_record_invariance(corrupted)
+
+
+def test_base_key_refreeze_pairs_only_resonance_redrawings():
+    """Each re-frozen key names the same species, so the map cannot hide a changed reaction."""
+    refreeze = _base_key_refreeze()
+    assert len(refreeze) == 235
+    cache = {}
+    _assert_refreeze_redraws_only(refreeze, cache)
+    keys = sorted(refreeze)
+    corrupted = dict(refreeze)
+    corrupted[keys[0]] = next(
+        refreeze[key]
+        for key in keys[1:]
+        if key[0] == keys[0][0]
+        and not any(
+            all(_same_species_side(a, b, cache) for a, b in zip(keys[0][1], candidate))
+            for candidate in (refreeze[key][1], refreeze[key][1][::-1])
+        )
+    )
+    with pytest.raises(AssertionError):
+        _assert_refreeze_redraws_only(corrupted, cache)
 
 
 def test_c1_every_rewrite_reproduces_rmg_product(compilation):
