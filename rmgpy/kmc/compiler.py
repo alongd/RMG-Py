@@ -4684,6 +4684,8 @@ def balance_reciprocal_pair(
     partner: EventRecord,
     provider: ReferenceThermoProvider,
     temperatures: Sequence[float],
+    *,
+    forward_total: Sequence[float] | None = None,
 ) -> tuple[EventRecord, EventRecord]:
     """Detailed balance by construction: keep ``primary``'s k, derive ``partner``.
 
@@ -4692,10 +4694,25 @@ def balance_reciprocal_pair(
     emission cycle check uses (``provider``), under the convention
     ``S_f/S_r = (ssa_f/ssa_r) * Kc``, ``S = ssa_multiplier * k``.  The pair is
     refused, with a reason on both records, if the thermo cannot be evaluated.
+
+    ``forward_total`` is for a channel split into labelled records that each
+    make one microstate of the same product species, where each product
+    microstate can only return through its own labelled reverse.  It is the
+    k table of the primary summed with its labelled siblings, on the primary's
+    grid.  Species-level balance then needs ``k_d = forward_total / Kc`` for
+    every labelled reverse, and that is what is derived and checked.
     """
     if primary.k_table is None:
         return _refuse_pair(primary, partner, "the primary record has no rate table")
     grid = [float(t) for t in primary.k_table["T"]]
+    if forward_total is None:
+        forward = [float(rate) for rate in primary.k_table["k"]]
+    else:
+        forward = [float(rate) for rate in forward_total]
+        if len(forward) != len(grid) or any(
+            not total >= rate for total, rate in zip(forward, primary.k_table["k"])
+        ):
+            raise ValueError("the split forward total does not contain the primary")
     try:
         reaction = _reaction_from_record(primary)
         if hasattr(provider, "evaluate"):
@@ -4716,15 +4733,15 @@ def balance_reciprocal_pair(
         )
     ssa_p, ssa_d = float(primary.ssa_multiplier), float(partner.ssa_multiplier)
     derived = []
-    for rate, constant in zip(primary.k_table["k"], constants):
+    for rate, constant in zip(forward, constants):
         # S_d = S_p/((ssa_p/ssa_d)*Kc) and k_d = S_d/ssa_d: the ssa factors
-        # cancel, so k_d = k_p/Kc (no intermediate can overflow).
+        # cancel, so k_d = k_forward/Kc (no intermediate can overflow).
         derived.append(rate / constant)
     if any(not math.isfinite(rate) or rate <= 0 for rate in derived):
         return _refuse_pair(
             primary, partner, "derived reverse rates are not positive and finite"
         )
-    for rate_p, rate_d, constant in zip(primary.k_table["k"], derived, constants):
+    for rate_p, rate_d, constant in zip(forward, derived, constants):
         # the convention in logs: ln S_p - ln S_d - (ln ssa_p - ln ssa_d) - ln Kc
         miss = (
             (math.log(ssa_p) + math.log(rate_p))
@@ -4754,6 +4771,14 @@ def balance_reciprocal_pair(
         "primary_orientation": primary.orientation,
         "ssa_primary": ssa_p,
         "ssa_derived": ssa_d,
+        **(
+            {}
+            if forward_total is None
+            else {
+                "balance_level": "species: k_d = k_forward_total/Kc",
+                "forward_total_k": list(forward),
+            }
+        ),
     }
     stale = {"equilibrium_constant_table", "reference", "error"}
     partner_source = {
@@ -4771,7 +4796,9 @@ def balance_reciprocal_pair(
         rate_source={
             **partner_source,
             "available": True,
-            "reference": "k_primary / Kc",
+            "reference": (
+                "k_primary / Kc" if forward_total is None else "k_forward_total / Kc"
+            ),
             "pair_balance": {**note, "role": "derived"},
         },
         thermo_provenance=copy.deepcopy(thermo),
@@ -5880,32 +5907,66 @@ class EventSetCompiler:
             forward if initiated_forward else reverse,
         )
 
-    def _balanced_junction_pair(self, forward, reverse):
-        """Balance an archived junction pair against the reference thermo."""
+    def _balanced_junction_pair(self, forward, reverse, forward_total=None):
+        """Balance an archived junction pair against the reference thermo.
+
+        ``forward_total`` is the summed k table of a split channel's labelled
+        forwards; see ``balance_reciprocal_pair``.
+        """
         return balance_reciprocal_pair(
-            forward, reverse, self.reference_thermo_provider, self.temperature_grid
+            forward,
+            reverse,
+            self.reference_thermo_provider,
+            self.temperature_grid,
+            forward_total=forward_total,
         )
+
+    def _ortho_forward(
+        self,
+        proxy: SiteProxy,
+        reaction,
+        provenance: dict[str, Any],
+    ) -> EventRecord:
+        """Compile one labelled half-rate ortho capture, not yet linked."""
+        with _reaction_frame_scope(reaction):
+            forward = _partition_degeneracy(
+                self._record(proxy, reaction, provenance), 2
+            )
+        if forward.inventory_class != "R1:J_ring":
+            raise ValueError("archived J_ortho reaction is not a ring capture")
+        return forward
 
     def _linked_ortho_pair(
         self,
         proxy: SiteProxy,
         reaction,
         provenance: dict[str, Any],
+        forward_total: Sequence[float],
     ) -> tuple[EventRecord, EventRecord]:
-        """Compile one half-rate ortho capture and its exact dissociation."""
+        """Compile one half-rate ortho capture and its exact dissociation.
+
+        ``forward_total`` is the k table summed over the labelled captures.
+        """
         # The capture and its dissociation share one frame (inverse maps).
         with _reaction_frame_scope(reaction):
-            return self._linked_ortho_pair_in_frame(proxy, reaction, provenance)
+            return self._linked_ortho_pair_in_frame(
+                proxy, reaction, provenance, forward_total
+            )
 
     def _linked_ortho_pair_in_frame(
         self,
         proxy: SiteProxy,
         reaction,
         provenance: dict[str, Any],
+        forward_total: Sequence[float],
     ) -> tuple[EventRecord, EventRecord]:
-        forward = _partition_degeneracy(self._record(proxy, reaction, provenance), 2)
-        if forward.inventory_class != "R1:J_ring":
-            raise ValueError("archived J_ortho reaction is not a ring capture")
+        """Build, link and balance one labelled ortho pair inside its frame.
+
+        The capture keeps its half-rate k.  Its dissociation is the only way
+        back for the junction it made, so it is derived from the summed
+        labelled captures: k_r = ``forward_total`` / Kc.
+        """
+        forward = self._ortho_forward(proxy, reaction, provenance)
         forward = replace(forward, reverse_of=LINK_PLACEHOLDER, event_id="")
         reverse_proxy = SiteProxy(
             "J_ring",
@@ -5918,8 +5979,6 @@ class EventSetCompiler:
                 "attacker_site_label": "P9",
             },
         )
-        # The reverse is never rated on its own: the forward keeps its half-rate
-        # k and the reverse is derived from it against the reference thermo.
         reverse = self._record(
             reverse_proxy,
             _reverse_view(reaction),
@@ -5948,7 +6007,9 @@ class EventSetCompiler:
             reverse_of=forward.event_id,
             event_id="",
         )
-        forward, reverse = self._balanced_junction_pair(forward, reverse)
+        forward, reverse = self._balanced_junction_pair(
+            forward, reverse, forward_total
+        )
         forward = replace(
             forward,
             junction_ops=_junction_ops(
@@ -6150,27 +6211,36 @@ class EventSetCompiler:
         )
 
     def _ortho_junction_records(self, provenance: dict[str, Any]) -> list[EventRecord]:
-        """Compile the archived g=2 ortho channel as S6/S7 half-rate records."""
+        """Compile the archived g=2 ortho channel as S6/S7 half-rate records.
+
+        Each labelled dissociation is balanced against the sum of the labelled
+        captures, so the ortho junction species sits at Kc.
+        """
         if "R_Recombination" not in self.families or not self.archived_junctions:
             return []
         proxy = _ortho_junction_proxy()
         reaction = _archived_ortho_reaction(proxy)
-
-        records = []
-        for junction_kind in ("J_ortho_S7", "J_ortho_S6"):
-            localised_proxy = replace(
-                proxy,
-                metadata={**proxy.metadata, "junction_kind": junction_kind},
+        labelled = [
+            (
+                replace(proxy, metadata={**proxy.metadata, "junction_kind": kind}),
+                reaction if kind == "J_ortho_S7" else _reflect_ortho_reaction(reaction),
             )
+            for kind in ("J_ortho_S7", "J_ortho_S6")
+        ]
+        tables = [
+            self._ortho_forward(localised, labelled_reaction, provenance).k_table
+            for localised, labelled_reaction in labelled
+        ]
+        if any(table is None for table in tables) or any(
+            table["T"] != tables[0]["T"] for table in tables
+        ):
+            raise ValueError("J_ortho labelled captures need rate tables on one grid")
+        forward_total = [math.fsum(rates) for rates in zip(*(t["k"] for t in tables))]
+        records = []
+        for localised, labelled_reaction in labelled:
             records.extend(
                 self._linked_ortho_pair(
-                    localised_proxy,
-                    (
-                        reaction
-                        if junction_kind == "J_ortho_S7"
-                        else _reflect_ortho_reaction(reaction)
-                    ),
-                    provenance,
+                    localised, labelled_reaction, provenance, forward_total
                 )
             )
         return records
