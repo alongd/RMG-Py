@@ -372,3 +372,183 @@ def test_single_transition_abstraction_pair_keeps_its_reverse_unchanged():
     assert partner["rate_source"]["template"] == "C/H3/Cs\\H2\\Cs;C_rad/H2/Cs\\H3"
     assert _k700(record) == 16.832993679805128
     assert _k700(partner) == 16.495138480495115
+
+
+def _pick_paths(family_label, generated, products):
+    """The path of ``own_transition_reverse`` on each reaction RMG generates
+    from the SMILES ``generated`` (joined by '.') to ``products``, keyed by
+    its template, with the counts the picks left."""
+    from rmgpy.kmc import compiler
+
+    database = _database()
+    family = database.kinetics.families[family_label]
+    reactions = database.kinetics.generate_reactions_from_families(
+        _species(generated.split(".")), only_families=[family_label]
+    )
+    products = _species(products.split("."))
+    compiler.reset_own_reverse_picks()
+    paths = {}
+    for reaction in reactions:
+        if not _same_species(reaction.products, products):
+            continue
+        before = compiler.own_reverse_pick_counts()
+        compiler.own_transition_reverse(family, reaction)
+        after = compiler.own_reverse_pick_counts()
+        (key,) = [key for key in after if after[key] != before.get(key, 0)]
+        paths[";".join(reaction.template)] = key[1]
+    return paths, compiler.own_reverse_pick_counts()
+
+
+def _unidentified_reaction(shared_ids):
+    """1-butyl -> 2-butyl with an attached reverse, whose atom ids repeat
+    (none assigned) or, with ``shared_ids`` False, differ between its sides."""
+    from rmgpy.data.kinetics.family import TemplateReaction
+    from rmgpy.species import Species
+
+    reactant, product = Species().from_smiles("[CH2]CCC"), Species().from_smiles("C[CH]CC")
+    if not shared_ids:
+        reactant.molecule[0].assign_atom_ids()
+        product.molecule[0].assign_atom_ids()
+    reverse = TemplateReaction(reactants=[product], products=[reactant], template=["back"])
+    return TemplateReaction(
+        reactants=[reactant], products=[product], template=["R3H_SS", "C_rad_out_2H"],
+        reverse=reverse,
+    )
+
+
+@pytest.mark.parametrize("shared_ids", [True, False], ids=["repeated", "unshared"])
+def test_reaction_without_one_moved_hydrogen_is_counted_as_fallback(shared_ids):
+    """A reaction whose atom ids do not identify one moved hydrogen keeps its
+    attached reverse, and the pick is counted under ``no_single_moved_h``
+    with the reaction named."""
+    from types import SimpleNamespace
+
+    from rmgpy.kmc import compiler
+
+    compiler.reset_own_reverse_picks()
+    reaction = _unidentified_reaction(shared_ids)
+    attached = reaction.reverse
+    family = SimpleNamespace(label="intra_H_migration")
+    assert compiler.own_transition_reverse(family, reaction) is attached
+    assert compiler.own_reverse_pick_counts() == {
+        ("intra_H_migration", "no_single_moved_h"): 1
+    }
+    assert compiler.own_reverse_pick_cases() == [
+        {
+            "family": "intra_H_migration",
+            "path": "no_single_moved_h",
+            "reactants": "[CH2]CCC",
+            "products": "C[CH]CC",
+            "template": "R3H_SS;C_rad_out_2H",
+            "count": 1,
+        }
+    ]
+
+
+def test_own_reverse_pick_counts_reset():
+    """The counts are a copy, and a reset empties the counts and the cases."""
+    from types import SimpleNamespace
+
+    from rmgpy.kmc import compiler
+
+    compiler.reset_own_reverse_picks()
+    family = SimpleNamespace(label="intra_H_migration")
+    compiler.own_transition_reverse(family, _unidentified_reaction(True))
+    counts = compiler.own_reverse_pick_counts()
+    counts[("intra_H_migration", "swapped")] = 5
+    assert compiler.own_reverse_pick_counts() == {
+        ("intra_H_migration", "no_single_moved_h"): 1
+    }
+    compiler.reset_own_reverse_picks()
+    assert compiler.own_reverse_pick_counts() == {}
+    assert compiler.own_reverse_pick_cases() == []
+
+
+def test_own_reverse_picks_are_logged_per_family_path_and_case():
+    """The log writes one ``own-reverse-pick`` line per (family, path) and one
+    per fallback or refused case, naming the reaction."""
+    import logging
+    from types import SimpleNamespace
+
+    from rmgpy.kmc import compiler
+
+    compiler.reset_own_reverse_picks()
+    family = SimpleNamespace(label="intra_H_migration")
+    compiler.own_transition_reverse(family, _unidentified_reaction(True))
+    compiler.own_transition_reverse(family, _unidentified_reaction(False))
+    lines = []
+    handler = logging.Handler()
+    handler.emit = lambda record: lines.append(record.getMessage())
+    logger = logging.getLogger("rmgpy.kmc.compiler")
+    level = logger.level
+    logger.addHandler(handler)
+    logger.setLevel(logging.INFO)
+    try:
+        compiler.log_own_reverse_picks()
+    finally:
+        logger.removeHandler(handler)
+        logger.setLevel(level)
+    assert lines == [
+        "own-reverse-pick intra_H_migration no_single_moved_h 2",
+        "own-reverse-pick case intra_H_migration no_single_moved_h [CH2]CCC -> C[CH]CC "
+        "template=R3H_SS;C_rad_out_2H calls=2",
+    ]
+
+
+def test_compile_logs_own_reverse_picks_at_its_end(monkeypatch):
+    """``compile_artifact`` starts from empty counts and logs them at its end,
+    also when the compile fails."""
+    import logging
+    from types import SimpleNamespace
+
+    from rmgpy.kmc import compile as kmc_compile
+    from rmgpy.kmc import compiler
+
+    family = SimpleNamespace(label="H_Abstraction")
+    compiler.own_transition_reverse(family, _unidentified_reaction(True))
+
+    def failing_inputs(request):
+        """One fallback pick, then a failure."""
+        compiler.own_transition_reverse(family, _unidentified_reaction(True))
+        raise RuntimeError("stop")
+
+    monkeypatch.setattr(kmc_compile, "load_compile_inputs", failing_inputs)
+    lines = []
+    handler = logging.Handler()
+    handler.emit = lambda record: lines.append(record.getMessage())
+    logger = logging.getLogger("rmgpy.kmc.compiler")
+    level = logger.level
+    logger.addHandler(handler)
+    logger.setLevel(logging.INFO)
+    try:
+        with pytest.raises(RuntimeError, match="stop"):
+            kmc_compile.compile_artifact(None)
+    finally:
+        logger.removeHandler(handler)
+        logger.setLevel(level)
+    assert lines[0] == "own-reverse-pick H_Abstraction no_single_moved_h 1"
+    assert len(lines) == 2 and lines[1].startswith(
+        "own-reverse-pick case H_Abstraction no_single_moved_h [CH2]CCC -> C[CH]CC"
+    )
+
+
+@needs_database
+def test_octyl_picks_are_counted_by_path():
+    """1-octyl -> 3-octyl: the 1,3 shift keeps its attached reverse and the
+    1,6 shift swaps to its own; both are counted by path."""
+    paths, counts = _pick_paths("intra_H_migration", OCTYL[0], OCTYL[1])
+    assert paths == {R3H_OCTYL: "attached_own", R6H_OCTYL: "swapped"}
+    assert counts == {
+        ("intra_H_migration", "attached_own"): 1,
+        ("intra_H_migration", "swapped"): 1,
+    }
+
+
+@needs_database
+def test_single_transition_pick_is_counted():
+    """1-pentyl -> 3-pentyl has one transition: its pick keeps the attached
+    reverse and is counted as ``attached_own`` or ``single_candidate``."""
+    paths, counts = _pick_paths("intra_H_migration", "[CH2]CCCC", "CC[CH]CC")
+    assert list(paths) == [R3H_OCTYL]
+    assert paths[R3H_OCTYL] in ("attached_own", "single_candidate")
+    assert sum(counts.values()) == 1
