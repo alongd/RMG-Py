@@ -552,3 +552,26 @@ def test_single_transition_pick_is_counted():
     assert list(paths) == [R3H_OCTYL]
     assert paths[R3H_OCTYL] in ("attached_own", "single_candidate")
     assert sum(counts.values()) == 1
+
+
+def test_fallback_pick_without_smiles_names_the_formula():
+    """A fallback reaction whose molecule has no SMILES still returns its
+    attached reverse; its case names the molecule by formula."""
+    from types import SimpleNamespace
+
+    from rmgpy.kmc import compiler
+
+    def no_smiles():
+        """A SMILES writer that fails."""
+        raise ValueError("no SMILES")
+
+    molecule = SimpleNamespace(atoms=[], to_smiles=no_smiles, get_formula=lambda: "C4H9")
+    attached = object()
+    reaction = SimpleNamespace(
+        reactants=[molecule], products=[molecule], template=["R3H_SS"], reverse=attached
+    )
+    compiler.reset_own_reverse_picks()
+    family = SimpleNamespace(label="intra_H_migration")
+    assert compiler.own_transition_reverse(family, reaction) is attached
+    (case,) = compiler.own_reverse_pick_cases()
+    assert (case["reactants"], case["products"]) == ("?C4H9", "?C4H9")

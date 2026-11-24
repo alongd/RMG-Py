@@ -669,8 +669,18 @@ _OWN_REVERSE_CASE_PATHS = ("no_single_moved_h", "refused")
 
 
 def _side_smiles(side) -> str:
-    """The SMILES of a reaction side's molecules, joined by '.'."""
-    return ".".join(_side_molecule(p).to_smiles() for p in side)
+    """The SMILES of a reaction side's molecules, joined by '.'; a molecule
+    without one is named by its formula, as ``?<formula>``."""
+
+    def smiles(molecule):
+        """The molecule's SMILES, or ``?<formula>`` when it has none."""
+        try:
+            return molecule.to_smiles()
+        except Exception as error:
+            reraise_resource(error)
+            return "?" + molecule.get_formula()
+
+    return ".".join(smiles(_side_molecule(p)) for p in side)
 
 
 def _count_own_reverse_pick(family, reaction, path) -> None:
