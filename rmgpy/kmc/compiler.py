@@ -554,13 +554,154 @@ class KeptDirectionUndecided(ValueError):
     """The direction RMG keeps depends on dG298 and no reference thermo was given."""
 
 
+class OwnReverseUnidentified(KeptDirectionUndecided):
+    """No reverse candidate of an own-reverse reaction is its own transition."""
+
+
+def _side_molecule(participant):
+    """The molecule of a reaction participant (a Species or a Molecule)."""
+    return participant.molecule[0] if hasattr(participant, "molecule") else participant
+
+
+def _moved_hydrogen(reaction):
+    """(donor id, H id, acceptor id) of the one hydrogen ``reaction`` moves
+    from one heavy atom to another, read from the atom ids its two sides
+    share; None when the ids do not identify exactly one such hydrogen."""
+
+    def hydrogens(side):
+        atoms = [atom for p in side for atom in _side_molecule(p).atoms]
+        if len({atom.id for atom in atoms}) != len(atoms):
+            return None
+        return {
+            atom.id: tuple(neighbour.id for neighbour in atom.bonds)
+            for atom in atoms
+            if atom.is_hydrogen()
+        }
+
+    before, after = hydrogens(reaction.reactants), hydrogens(reaction.products)
+    if before is None or after is None or set(before) != set(after):
+        return None
+    moved = [
+        (before[h][0], h, after[h][0])
+        for h in before
+        if before[h] != after[h] and len(before[h]) == 1 and len(after[h]) == 1
+    ]
+    return moved[0] if len(moved) == 1 else None
+
+
+def _resonance_forms(molecule):
+    """Copies of ``molecule`` and of its resonance forms (isomorphic ones
+    kept), atom ids kept."""
+    from rmgpy.species import Species
+
+    species = Species(molecule=[molecule.copy(deep=True)])
+    species.generate_resonance_structures(keep_isomorphic=True)
+    return list(species.molecule)
+
+
+def _same_transition(roles, target, participants):
+    """Whether the hydrogen transfer ``roles`` (donor, H, acceptor atom ids in
+    ``participants``) is ``target`` up to an automorphism of the participants'
+    resonance hybrids."""
+    if roles[0] == target[0] and roles[2] == target[2]:
+        # hydrogens on one heavy atom are equivalent
+        return True
+    molecules = [_side_molecule(p) for p in participants]
+
+    def owner(atom_id):
+        return next(
+            (m for m in molecules if any(atom.id == atom_id for atom in m.atoms)), None
+        )
+
+    if any(owner(atom_id) is None for atom_id in roles + target):
+        return False
+    if (owner(roles[0]) is owner(roles[2])) != (owner(target[0]) is owner(target[2])):
+        return False
+    if owner(roles[0]) is owner(roles[2]):
+        groups = [(roles, target)]
+    else:
+        groups = [(roles[:2], target[:2]), (roles[2:], target[2:])]
+    for role_ids, target_ids in groups:
+        molecule = owner(role_ids[0])
+        by_id = {atom.id: atom for atom in molecule.atoms}
+        mapped = False
+        for form in _resonance_forms(owner(target_ids[0])):
+            form_by_id = {atom.id: atom for atom in form.atoms}
+            initial = {by_id[r]: form_by_id[t] for r, t in zip(role_ids, target_ids)}
+            if molecule.is_isomorphic(form, initial_map=initial):
+                mapped = True
+                break
+        if not mapped:
+            return False
+    return True
+
+
+def _reverse_candidates(family, reaction):
+    """The reverse reactions ``KineticsFamily.add_reverse_attribute`` chooses
+    among for ``reaction``, generated as it generates them."""
+    from rmgpy.data.kinetics.common import find_degenerate_reactions
+
+    products = reaction.products
+    same_reactants = 0
+    if len(products) == 2 and products[0].is_isomorphic(products[1]):
+        same_reactants = 2
+    elif len(products) == 3:
+        same_01 = products[0].is_isomorphic(products[1])
+        same_02 = products[0].is_isomorphic(products[2])
+        if same_01 and same_02:
+            same_reactants = 3
+        elif same_01 or same_02 or products[1].is_isomorphic(products[2]):
+            same_reactants = 2
+    generated = family._generate_reactions(
+        [species.molecule for species in products],
+        products=reaction.reactants,
+        forward=True,
+        react_non_reactive=True,
+    )
+    return find_degenerate_reactions(generated, same_reactants, kinetics_family=family)
+
+
+def own_transition_reverse(family, reaction):
+    """The reverse of ``reaction``'s own transition: the reverse that moves
+    the same hydrogen back, from the forward's acceptor to its donor, up to
+    the products' symmetry.
+
+    RMG attaches the first of its species-isomorphic reverse candidates
+    (``add_reverse_attribute``), which belongs to another transition when
+    several join one species pair.  The attached reverse is returned when it
+    is the reaction's own, when it is the only candidate, or when the
+    reaction moves no single hydrogen by atom id; otherwise the own one among
+    the candidates, attached to ``reaction`` in its place.  Raises
+    ``OwnReverseUnidentified`` when no candidate is the reaction's own."""
+    attached = reaction.reverse
+    forward = _moved_hydrogen(reaction)
+    if forward is None:
+        return attached
+    target = (forward[2], forward[1], forward[0])
+    roles = _moved_hydrogen(attached)
+    if roles is not None and _same_transition(roles, target, attached.reactants):
+        return attached
+    candidates = _reverse_candidates(family, reaction)
+    if len(candidates) <= 1:
+        return attached
+    for candidate in candidates:
+        roles = _moved_hydrogen(candidate)
+        if roles is not None and _same_transition(roles, target, candidate.reactants):
+            reaction.reverse = candidate
+            return candidate
+    raise OwnReverseUnidentified(
+        f"none of the {len(candidates)} reverse candidates of this {family.label} "
+        "reaction moves its hydrogen back"
+    )
+
+
 def kept_own_reverse_kinetics(family, reaction, kinetics, source, entry, is_forward,
                               thermo_assignment):
     """The kinetics RMG's model keeps for ``reaction``
     (``CoreEdgeReactionModel.generate_kinetics``), given its generated
     direction's ``family.get_kinetics`` result: a family that is its own
-    reverse estimates the reaction in both directions (its ``reverse``,
-    attached by ``generate_reactions_from_families``) and keeps one by
+    reverse estimates the reaction in both directions (the reverse of its own
+    transition, ``own_transition_reverse``) and keeps one by
     ``own_reverse_keeps_reverse`` (an exact entry, then the lower rank, then
     the exergonic direction at 298 K, on ``thermo_assignment``, the reference
     thermo).  A kept reverse returns with ``is_forward`` False and
@@ -574,7 +715,8 @@ def kept_own_reverse_kinetics(family, reaction, kinetics, source, entry, is_forw
     ``G298 > -1e-8`` counts it endergonic, so the reverse of the generated
     direction is kept.  ``thermo_assignment`` None decides only a reaction
     whose choice does not read the thermo (an entry or a rank decides it)
-    and raises ``KeptDirectionUndecided`` otherwise."""
+    and raises ``KeptDirectionUndecided`` otherwise, or
+    ``OwnReverseUnidentified`` when the reaction's own reverse is not found."""
     reverse = getattr(reaction, "reverse", None)
     if (
         not getattr(family, "own_reverse", False)
@@ -583,6 +725,8 @@ def kept_own_reverse_kinetics(family, reaction, kinetics, source, entry, is_forw
     ):
         return kinetics, source, entry, is_forward
     from rmgpy.rmg.model import own_reverse_keeps_reverse
+
+    reverse = own_transition_reverse(family, reaction)
 
     rev_kinetics, rev_source, rev_entry, rev_is_forward = family.get_kinetics(
         reverse,
