@@ -58,8 +58,10 @@ from rmgpy.kmc.compiler import (
     DEFAULT_T_GRID,
     REQUESTED_FAMILY_FILTER_REASON,
     EventSetCompiler,
+    log_own_reverse_picks,
     prepare_rate_rules,
     ps_proxy_set,
+    reset_own_reverse_picks,
 )
 from rmgpy.kmc.database_provenance import resolve_database_declaration
 from rmgpy.molecule.molecule import Atom, Molecule
@@ -125,6 +127,15 @@ def compile_artifact(
     per-proxy generation, padded-root regeneration) goes through it.  Without
     a factory the database's own method is used and nothing is cached.
     """
+    reset_own_reverse_picks()
+    try:
+        return _compile_artifact(request, generation_provider_factory)
+    finally:
+        log_own_reverse_picks()
+
+
+def _compile_artifact(request, generation_provider_factory):
+    """``compile_artifact`` without the own-reverse pick counts."""
     inputs = load_compile_inputs(request)
     database = inputs.database
     generation_provider = (

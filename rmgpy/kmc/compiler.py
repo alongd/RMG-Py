@@ -18,6 +18,7 @@ import math
 import os
 import subprocess
 import tempfile
+import threading
 import time
 from dataclasses import dataclass, field, replace
 from itertools import combinations, permutations, product
@@ -661,6 +662,87 @@ def _reverse_candidates(family, reaction):
     return find_degenerate_reactions(generated, same_reactants, kinetics_family=family)
 
 
+_OWN_REVERSE_PICK_LOCK = threading.Lock()
+_OWN_REVERSE_PICKS: dict[tuple[str, str], int] = {}
+_OWN_REVERSE_PICK_CASES: dict[tuple[str, str, str, str, str], int] = {}
+_OWN_REVERSE_CASE_PATHS = ("no_single_moved_h", "refused")
+
+
+def _side_smiles(side) -> str:
+    """The SMILES of a reaction side's molecules, joined by '.'."""
+    return ".".join(_side_molecule(p).to_smiles() for p in side)
+
+
+def _count_own_reverse_pick(family, reaction, path) -> None:
+    """Count one return of ``own_transition_reverse`` under ``(family label,
+    path)``; a ``no_single_moved_h`` or ``refused`` pick also counts its
+    reaction (reactant and product SMILES and template)."""
+    label = getattr(family, "label", str(family))
+    case = None
+    if path in _OWN_REVERSE_CASE_PATHS:
+        case = (
+            label,
+            path,
+            _side_smiles(reaction.reactants),
+            _side_smiles(reaction.products),
+            ";".join(getattr(reaction, "template", None) or []),
+        )
+    with _OWN_REVERSE_PICK_LOCK:
+        _OWN_REVERSE_PICKS[label, path] = _OWN_REVERSE_PICKS.get((label, path), 0) + 1
+        if case is not None:
+            _OWN_REVERSE_PICK_CASES[case] = _OWN_REVERSE_PICK_CASES.get(case, 0) + 1
+
+
+def own_reverse_pick_counts() -> dict[tuple[str, str], int]:
+    """A copy of the ``own_transition_reverse`` counts since the last reset,
+    keyed (family label, path).  The paths: ``attached_own``,
+    ``single_candidate``, ``swapped``, ``no_single_moved_h`` and ``refused``."""
+    with _OWN_REVERSE_PICK_LOCK:
+        return dict(_OWN_REVERSE_PICKS)
+
+
+def own_reverse_pick_cases() -> list[dict[str, Any]]:
+    """The ``no_single_moved_h`` and ``refused`` reactions since the last
+    reset, in first-seen order, each with its number of picks."""
+    with _OWN_REVERSE_PICK_LOCK:
+        cases = list(_OWN_REVERSE_PICK_CASES.items())
+    return [
+        {
+            "family": family,
+            "path": path,
+            "reactants": reactants,
+            "products": products,
+            "template": template,
+            "count": count,
+        }
+        for (family, path, reactants, products, template), count in cases
+    ]
+
+
+def reset_own_reverse_picks() -> None:
+    """Empty the ``own_transition_reverse`` counts and cases."""
+    with _OWN_REVERSE_PICK_LOCK:
+        _OWN_REVERSE_PICKS.clear()
+        _OWN_REVERSE_PICK_CASES.clear()
+
+
+def log_own_reverse_picks() -> None:
+    """Log one ``own-reverse-pick`` line per (family, path) count and one per
+    ``no_single_moved_h`` or ``refused`` reaction."""
+    logger = logging.getLogger(__name__)
+    counts = own_reverse_pick_counts()
+    if not counts:
+        logger.info("own-reverse-pick none")
+    for (family, path), count in sorted(counts.items()):
+        logger.info("own-reverse-pick %s %s %d", family, path, count)
+    for case in own_reverse_pick_cases():
+        logger.info(
+            "own-reverse-pick case %s %s %s -> %s template=%s calls=%d",
+            case["family"], case["path"], case["reactants"], case["products"],
+            case["template"], case["count"],
+        )
+
+
 def own_transition_reverse(family, reaction):
     """The reverse of ``reaction``'s own transition: the reverse that moves
     the same hydrogen back, from the forward's acceptor to its donor, up to
@@ -672,23 +754,29 @@ def own_transition_reverse(family, reaction):
     is the reaction's own, when it is the only candidate, or when the
     reaction moves no single hydrogen by atom id; otherwise the own one among
     the candidates, attached to ``reaction`` in its place.  Raises
-    ``OwnReverseUnidentified`` when no candidate is the reaction's own."""
+    ``OwnReverseUnidentified`` when no candidate is the reaction's own.  Each
+    return and refusal is counted by path (``own_reverse_pick_counts``)."""
     attached = reaction.reverse
     forward = _moved_hydrogen(reaction)
     if forward is None:
+        _count_own_reverse_pick(family, reaction, "no_single_moved_h")
         return attached
     target = (forward[2], forward[1], forward[0])
     roles = _moved_hydrogen(attached)
     if roles is not None and _same_transition(roles, target, attached.reactants):
+        _count_own_reverse_pick(family, reaction, "attached_own")
         return attached
     candidates = _reverse_candidates(family, reaction)
     if len(candidates) <= 1:
+        _count_own_reverse_pick(family, reaction, "single_candidate")
         return attached
     for candidate in candidates:
         roles = _moved_hydrogen(candidate)
         if roles is not None and _same_transition(roles, target, candidate.reactants):
             reaction.reverse = candidate
+            _count_own_reverse_pick(family, reaction, "swapped")
             return candidate
+    _count_own_reverse_pick(family, reaction, "refused")
     raise OwnReverseUnidentified(
         f"none of the {len(candidates)} reverse candidates of this {family.label} "
         "reaction moves its hydrogen back"
