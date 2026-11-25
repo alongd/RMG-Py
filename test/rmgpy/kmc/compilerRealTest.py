@@ -85,18 +85,18 @@ ARCHIVED_J_PARA_EXTRACTION_SHA = "4a12d36fcdc193ede82c8d1ab5c1653495d445bc"
 ARCHIVED_J_PARA_COMPILE_SHA = "cd86d4e1c187a132109e16cd86f624ed9fb217df"
 ARCHIVED_PACK_DATABASE_SHA_NORMALIZED = "I037_db_repin_equivalence"
 PARA_PACK_KC = (
-    1.045410027912e8,
-    4.663224384510e6,
-    3.284349406621e5,
-    3.330607208101e4,
-    4.538409537754e3,
+    1.0379530506396556e8,
+    4.626773120278925e6,
+    3.2565367234527285e5,
+    3.300217463646015e4,
+    4.494028516659756e3,
 )
 ORTHO_PACK_KC = (
-    6571782.521596457,
-    377346.21958396066,
-    32995.400975202465,
-    4036.333967679853,
-    648.2373622040287,
+    6554220.585515945,
+    376298.8719006271,
+    32901.595957572914,
+    4024.369382110804,
+    646.1922222051194,
 )
 ORTHO_NODES = (
     ("P1", "C", 0, 1),
@@ -279,6 +279,60 @@ def _pre_change_artifact():
     return json.loads(zlib.decompress(base64.b64decode(path.read_bytes())))
 
 
+def _pack_refreeze():
+    """Map each pinned archived pack id to its re-frozen artifact record."""
+    path = Path(__file__).with_name("fixtures") / "archived_pack_refreeze.json"
+    return {
+        entry["pinned_event_id"]: entry["record"]
+        for entry in json.loads(path.read_text())["entries"]
+    }
+
+
+def _pack_kc_ratios(forward, reverse):
+    ortho = forward["junction_ops"][0]["junction_kind"] != "J_para"
+    ratios = []
+    for temperature in (600.0, 650.0, 700.0, 750.0, 800.0):
+        index = forward["k_table"]["T"].index(temperature)
+        ratios.append(
+            forward["k_table"]["k"][index]
+            / reverse["k_table"]["k"][index]
+            * (2.0 if ortho else 1.0)
+        )
+    return ratios, ortho
+
+
+def _assert_pack_refreeze_moves_only_reverse_rates(refreeze):
+    archived = {
+        record["event_id"]: record for record in _pre_change_artifact()["records"]
+    }
+    assert sorted(refreeze) == sorted(ARCHIVED_PACK_EVENT_IDS)
+    for event_id, record in refreeze.items():
+        before = _normalized_archived_pack_record(archived[event_id], event_id)
+        after = _normalized_archived_pack_record(record, event_id)
+        dissociate = before["junction_ops"][0]["action"] == "dissociate"
+        changed = {"thermo_provenance", "rate_source"} | (
+            {"k_table"} if dissociate else set()
+        )
+        assert set(after) == set(before)
+        assert {key: value for key, value in after.items() if key not in changed} == {
+            key: value for key, value in before.items() if key not in changed
+        }
+        if dissociate:
+            assert after["k_table"]["T"] == before["k_table"]["T"]
+            assert after["rate_source"]["kind"] == before["rate_source"]["kind"]
+        else:
+            source = dict(after["rate_source"])
+            source.pop("pair_balance")
+            assert source == before["rate_source"]
+    by_handle = {record["event_id"]: record for record in refreeze.values()}
+    for record in refreeze.values():
+        if record["arity"] != 2:
+            continue
+        reverse = by_handle[record["junction_ops"][0]["reverse_event_handle"]]
+        ratios, ortho = _pack_kc_ratios(record, reverse)
+        assert ratios == pytest.approx(ORTHO_PACK_KC if ortho else PARA_PACK_KC, rel=1e-9)
+
+
 def _key_from_json(family, sides):
     return family, tuple(tuple(side) for side in sides)
 
@@ -352,11 +406,12 @@ def _assert_base_record_invariance(artifact, refreeze=None):
             baseline_keys.add(key)
             assert refreeze.get(key, key) in paired_graphs, key
     assert set(refreeze) <= baseline_keys
-    baseline_records = [
-        record
+    assert sorted(
+        record["event_id"]
         for record in baseline["records"]
         if record["inventory_class"] == "R1:J_ring"
-    ]
+    ) == sorted(ARCHIVED_PACK_EVENT_IDS)
+    baseline_records = list(_pack_refreeze().values())
     actual = [
         record
         for record in artifact["records"]
@@ -819,7 +874,11 @@ def test_j_ortho_archive_agreement_exact_reverses_and_controls(compilation):
 
 
 def test_j_ortho_rate_counts_source_degeneracy_once(compilation):
-    """The two localisations partition, rather than duplicate, the g=2 rate."""
+    """The two localisations partition, rather than duplicate, the g=2 rate.
+
+    Each dissociation balances the summed forward rate against the live
+    group-additivity Kc.
+    """
     _, artifact, _, _, _, _, _, _, _ = compilation
     forward_records = _junction_records(artifact, action="create")
     assert len(forward_records) == 2
@@ -835,7 +894,7 @@ def test_j_ortho_rate_counts_source_degeneracy_once(compilation):
     reverse_records = _junction_records(artifact, action="dissociate")
     index_600 = temperatures.index(600.0)
     assert all(
-        record["k_table"]["k"][index_600] == pytest.approx(8.801895488669665, rel=1e-11)
+        record["k_table"]["k"][index_600] == pytest.approx(8.825480036052912, rel=1e-11)
         for record in reverse_records
     )
 
@@ -845,6 +904,7 @@ def test_archived_junctions_preserve_every_other_pre_fix_record(compilation):
 
     Baseline keys whose species were only redrawn are looked up through the
     re-freeze map, and every map entry must pair resonance-isomorphic species.
+    The junction records are compared with the re-frozen pack.
     """
     _, artifact, _, _, _, _, _, _, _ = compilation
     _assert_base_record_invariance(artifact)
@@ -857,6 +917,37 @@ def test_archived_junctions_preserve_every_other_pre_fix_record(compilation):
     candidate["bond_ops"] = candidate["bond_ops"][1:]
     with pytest.raises(AssertionError):
         _assert_base_record_invariance(corrupted)
+
+
+def test_pack_refreeze_moves_only_the_reverse_rates_and_their_provenance():
+    """The re-frozen pack keeps every archived graph, map and forward rate.
+
+    Only the dissociation rates, the rate sources and the thermo provenance may
+    differ from the archived records, and each pair must carry the pinned Kc.
+    """
+    refreeze = _pack_refreeze()
+    _assert_pack_refreeze_moves_only_reverse_rates(refreeze)
+    forward_id = ARCHIVED_J_PARA_PACK_EVENT_IDS & {
+        event_id for event_id, record in refreeze.items() if record["arity"] == 2
+    }
+    forward_rate = copy.deepcopy(refreeze)
+    forward_rate[next(iter(forward_id))]["k_table"]["k"][0] *= 1.0 + 1e-6
+    with pytest.raises(AssertionError):
+        _assert_pack_refreeze_moves_only_reverse_rates(forward_rate)
+    reverse_id = next(
+        event_id for event_id, record in refreeze.items() if record["arity"] == 1
+    )
+    reverse_graph = copy.deepcopy(refreeze)
+    reverse_graph[reverse_id]["product_graphs"] = reverse_graph[reverse_id][
+        "product_graphs"
+    ][::-1][:1] * 2
+    with pytest.raises(AssertionError):
+        _assert_pack_refreeze_moves_only_reverse_rates(reverse_graph)
+    reverse_rate = copy.deepcopy(refreeze)
+    index_600 = reverse_rate[reverse_id]["k_table"]["T"].index(600.0)
+    reverse_rate[reverse_id]["k_table"]["k"][index_600] *= 2.0
+    with pytest.raises(AssertionError):
+        _assert_pack_refreeze_moves_only_reverse_rates(reverse_rate)
 
 
 def test_base_key_refreeze_pairs_only_resonance_redrawings():
@@ -1077,9 +1168,7 @@ def test_c3_full_2r_plus_3_generation_covers_all_keys_and_128_probe_misses(compi
 
 def _pack_exemptions(artifact):
     """Match six frozen event IDs exactly, allowing only provenance/handle changes."""
-    baseline = {
-        record["event_id"]: record for record in _pre_change_artifact()["records"]
-    }
+    baseline = _pack_refreeze()
     permitted = {
         canonical_json_bytes(
             _normalized_archived_pack_record(baseline[event_id], event_id)
@@ -1105,9 +1194,7 @@ def _pack_exemptions(artifact):
 
 
 def _assert_pack_exemption(record, exemption):
-    baseline = {
-        record["event_id"]: record for record in _pre_change_artifact()["records"]
-    }
+    baseline = _pack_refreeze()
     assert exemption["reason"] == ARCHIVED_PACK_EXEMPTION_REASON
     assert exemption["pack_event_id"] in ARCHIVED_PACK_EVENT_IDS
     assert _normalized_archived_pack_record(
@@ -1120,13 +1207,18 @@ def _assert_pack_exemption(record, exemption):
 def test_all_pairs_have_exact_graphs_maps_degeneracies_and_detailed_balance(
     compilation, rmg_database
 ):
-    """Re-derive Kc from RMG thermo, not from the compiler's provider or tables."""
+    """Re-derive Kc from RMG thermo, not from the compiler's provider or tables.
+
+    One species pair may carry several reverse pairs: one per transition, or one
+    transition read from each side.  Whether an emitted catalog makes a transition
+    twice is a question about sites, and
+    ``test_an_emitted_catalog_makes_no_transition_twice`` asks it.
+    """
     artifact = compilation[1]
     exemptions = _pack_exemptions(artifact)
     by_id = {record["event_id"]: record for record in artifact["records"]}
     thermo_cache = {}
     checked = set()
-    paired_graphs = set()
     maximum_error = 0.0
 
     def thermochemical_species(graph):
@@ -1143,11 +1235,6 @@ def test_all_pairs_have_exact_graphs_maps_degeneracies_and_detailed_balance(
         if not record["reverse_of"] or record["event_id"] in checked:
             continue
         reverse = by_id[record["reverse_of"]]
-        graph_pair = reaction_graph_key(
-            record["family"],
-            _molecules(record["reactant_graphs"]),
-            _molecules(record["product_graphs"]),
-        )
         assert reverse["reverse_of"] == record["event_id"]
         assert sorted(record["reactant_graphs"]) == sorted(reverse["product_graphs"])
         assert sorted(record["product_graphs"]) == sorted(reverse["reactant_graphs"])
@@ -1160,8 +1247,6 @@ def test_all_pairs_have_exact_graphs_maps_degeneracies_and_detailed_balance(
             checked.update((record["event_id"], reverse["event_id"]))
             continue
         assert reverse["event_id"] not in exemptions
-        assert graph_pair not in paired_graphs, graph_pair
-        paired_graphs.add(graph_pair)
         assert record["raw_path_degeneracy"] == reverse["raw_path_degeneracy"]
         assert record["degeneracy"] == reverse["degeneracy"]
         direct = [
@@ -1204,7 +1289,51 @@ def test_all_pairs_have_exact_graphs_maps_degeneracies_and_detailed_balance(
     )
 
 
+def test_an_emitted_catalog_makes_no_transition_twice(tmp_path):
+    """No two templates of an emitted catalog make one transition: the same sites,
+    the same direction and the same products on a declared probe state.
+
+    The test compiles the PE toy deck for intra_H_migration, emits and assembles the
+    catalog.  A copy of one emitted template under a new key repeats each of its
+    transitions; the same copy deferring to its original repeats none.
+    """
+    from catalog_site_repeats import repeated_transitions, transitions_by_template, twin
+    from rmgpy.kmc import compile as compile_module
+    from rmgpy.kmc import emit
+    from rmgpy.kmc.run import read_deck
+
+    deck = REPO_ROOT / "test/rmgpy/kmc/fixtures/decks/pe_toy_deck.py"
+    artifact, _ = compile_module.compile_artifact(compile_module.CompileRequest(
+        database_path=DB_PATH, output_dir=str(tmp_path / "artifact"),
+        families=("intra_H_migration",), proxy_units=None, deck=str(deck),
+        database_sha="site-level-repeats"))
+    spec = read_deck(str(deck)).spec
+    emit.write_roster(emit.declared_reference_systems(spec, 3), tmp_path / "roster.json")
+    rows, catalog = tmp_path / "rows.jsonl", tmp_path / "catalog.json"
+    assert emit.main([str(artifact), str(tmp_path / "roster.json"), "--database", DB_PATH,
+                      "--out", str(rows)]) == 0
+    assert emit.main(["assemble", str(rows), "--out", str(catalog), "--database", DB_PATH]) == 0
+    payloads = json.loads(catalog.read_text())["payloads"]
+    assert {payload["family"] for payload in payloads} == {"intra_H_migration"}
+
+    made, built = transitions_by_template(payloads, spec, 700.0)
+    assert built > 0 and made
+    assert repeated_transitions(made) == {}
+
+    by_template = Counter(name for names in made.values() for name in names)
+    name, count = by_template.most_common(1)[0]
+    record = next(p["record_event_id"] for p in payloads
+                  if any(name == f"{p['record_event_id'][4:16]}:{t['key'][:12]}"
+                         for t in p["templates"]))
+    copied, _ = transitions_by_template(twin(payloads, record[4:], defers=False), spec, 700.0)
+    repeats = {pair: n for pair, n in repeated_transitions(copied).items() if name in pair}
+    assert list(repeats.values()) == [count]
+    deferring, _ = transitions_by_template(twin(payloads, record[4:], defers=True), spec, 700.0)
+    assert repeated_transitions(deferring) == {}
+
+
 def test_exact_id_pack_exemptions_preserve_kc_and_reject_non_ring_pair(compilation):
+    """Each re-frozen pack pair carries the live group-additivity Kc, and a disguised non-ring pair is refused."""
     artifact = compilation[1]
     by_id = {record["event_id"]: record for record in artifact["records"]}
     exemptions = _pack_exemptions(artifact)
@@ -1214,15 +1343,7 @@ def test_exact_id_pack_exemptions_preserve_kc_and_reject_non_ring_pair(compilati
     assert len(forward_records) == 3
     for forward in forward_records:
         reverse = by_id[forward["reverse_of"]]
-        ortho = forward["junction_ops"][0]["junction_kind"] != "J_para"
-        observed = []
-        for temperature in (600.0, 650.0, 700.0, 750.0, 800.0):
-            index = forward["k_table"]["T"].index(temperature)
-            observed.append(
-                forward["k_table"]["k"][index]
-                / reverse["k_table"]["k"][index]
-                * (2.0 if ortho else 1.0)
-            )
+        observed, ortho = _pack_kc_ratios(forward, reverse)
         assert observed == pytest.approx(
             ORTHO_PACK_KC if ortho else PARA_PACK_KC, rel=1e-9
         )
