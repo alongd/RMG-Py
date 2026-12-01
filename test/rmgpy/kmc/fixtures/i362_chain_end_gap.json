@@ -3,15 +3,2098 @@
  "payloads": [
   {
    "family": "intra_H_migration",
-   "record_event_id": "evt_138032eef4e550c8f03a5bd67f0f44f9b35b982957679f44e9ab797e3a2a78fc",
-   "reverse_of": "evt_1cfafb5c50666473d09a1ba7132142e061c73eb3f17ff154dda04693164bcd11",
+   "record_event_id": "evt_5c83217ce6adf58f0ec06356a977bbec6ac1315d673166516b703cee3c53dbbe",
+   "reverse_of": "evt_6f8c8530e43fc1e0e3596edbd5fddc01921ce0c336fadff11889c81768e8b952",
+   "templates": [
+    {
+     "derived": {
+      "counts_ratio": 0.5,
+      "primary": {
+       "key": "704f9884860013569cbaad4bd312897c47771a1a0001644dea0f31531f4ee3f8",
+       "record": "evt_a88de8b544a01cd8e0c1208bb34d6bdefc8ffb62032bb36dd11fd15ff94716ef"
+      },
+      "rule": "primary = of the pair of loaded templates that undo each other, the one of the as_generated record, then of the lesser template key (record ids, which carry the artifact's family list, only break ties); w = w_primary(T) * (N_P / N_D) / (ssa_ratio * Kc(T)), Kc exactly at T",
+      "ssa_ratio": 1.0,
+      "thermo": {
+       "P0": 100000.0,
+       "kind": "ThermoData-Kc/1",
+       "products": [
+        {
+         "Cp0": 33.257888,
+         "CpInf": 2132.662068,
+         "Cpdata": [
+          682.70328,
+          867.1758399999997,
+          1032.9459200000006,
+          1173.57016,
+          1393.1046399999998,
+          1553.5191999999995,
+          1803.3876800000005
+         ],
+         "H298": -504602.95200000005,
+         "S298": 1301.0027575296563,
+         "Tdata": [
+          300.0,
+          400.0,
+          500.0,
+          600.0,
+          800.0,
+          1000.0,
+          1500.0
+         ]
+        }
+       ],
+       "reactants": [
+        {
+         "Cp0": 33.257888,
+         "CpInf": 2132.662068,
+         "Cpdata": [
+          679.6908,
+          867.8034399999996,
+          1034.8287200000007,
+          1176.75,
+          1397.2886399999998,
+          1555.9040799999996,
+          1804.1826400000004
+         ],
+         "H298": -496444.152,
+         "S298": 1303.4187103543009,
+         "Tdata": [
+          300.0,
+          400.0,
+          500.0,
+          600.0,
+          800.0,
+          1000.0,
+          1500.0
+         ]
+        }
+       ]
+      }
+     },
+     "direction": "forward",
+     "executable": {
+      "atoms": [
+       {
+        "charge": 0,
+        "element": "C",
+        "exterior": [
+         [
+          1.0,
+          "C",
+          false
+         ],
+         [
+          1.0,
+          "C",
+          false
+         ]
+        ],
+        "final": {},
+        "isotope": null,
+        "kind": "port",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "C",
+        "exterior": [
+         [
+          1.0,
+          "C",
+          false
+         ],
+         [
+          1.0,
+          "C",
+          false
+         ]
+        ],
+        "final": {},
+        "isotope": null,
+        "kind": "port",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "C",
+        "exterior": [],
+        "final": {
+         "radical": 0
+        },
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 1
+       },
+       {
+        "charge": 0,
+        "element": "C",
+        "exterior": [],
+        "final": {
+         "radical": 1
+        },
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "C",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "C",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "C",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "C",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "C",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "C",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "C",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "C",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       }
+      ],
+      "bonds": [
+       [
+        0,
+        4,
+        1.0,
+        1.0
+       ],
+       [
+        0,
+        13,
+        1.0,
+        1.0
+       ],
+       [
+        1,
+        5,
+        1.0,
+        1.0
+       ],
+       [
+        1,
+        14,
+        1.0,
+        1.0
+       ],
+       [
+        2,
+        4,
+        1.0,
+        1.0
+       ],
+       [
+        2,
+        6,
+        1.0,
+        1.0
+       ],
+       [
+        2,
+        7,
+        1.0,
+        1.0
+       ],
+       [
+        2,
+        12,
+        0.0,
+        1.0
+       ],
+       [
+        3,
+        8,
+        1.0,
+        1.0
+       ],
+       [
+        3,
+        9,
+        1.0,
+        1.0
+       ],
+       [
+        3,
+        12,
+        1.0,
+        0.0
+       ],
+       [
+        3,
+        15,
+        1.0,
+        1.0
+       ],
+       [
+        4,
+        16,
+        1.0,
+        1.0
+       ],
+       [
+        4,
+        17,
+        1.0,
+        1.0
+       ],
+       [
+        5,
+        8,
+        1.0,
+        1.0
+       ],
+       [
+        5,
+        18,
+        1.0,
+        1.0
+       ],
+       [
+        5,
+        19,
+        1.0,
+        1.0
+       ],
+       [
+        6,
+        9,
+        1.0,
+        1.0
+       ],
+       [
+        6,
+        20,
+        1.0,
+        1.0
+       ],
+       [
+        6,
+        21,
+        1.0,
+        1.0
+       ],
+       [
+        7,
+        22,
+        1.0,
+        1.0
+       ],
+       [
+        7,
+        23,
+        1.0,
+        1.0
+       ],
+       [
+        7,
+        24,
+        1.0,
+        1.0
+       ],
+       [
+        8,
+        10,
+        1.0,
+        1.0
+       ],
+       [
+        8,
+        25,
+        1.0,
+        1.0
+       ],
+       [
+        9,
+        11,
+        1.0,
+        1.0
+       ],
+       [
+        9,
+        26,
+        1.0,
+        1.0
+       ],
+       [
+        10,
+        27,
+        1.0,
+        1.0
+       ],
+       [
+        10,
+        28,
+        1.0,
+        1.0
+       ],
+       [
+        10,
+        29,
+        1.0,
+        1.0
+       ],
+       [
+        11,
+        30,
+        1.0,
+        1.0
+       ],
+       [
+        11,
+        31,
+        1.0,
+        1.0
+       ],
+       [
+        11,
+        32,
+        1.0,
+        1.0
+       ]
+      ],
+      "participants": 1
+     },
+     "family": "intra_H_migration",
+     "key": "837b751137c8458fffc0b0805a10236af2d9d2bbc8fd8698c9073254cbd6bd5b",
+     "name": "intra_H_migration:forward:837b751137c8458f",
+     "status": "emitted",
+     "weight": {
+      "T": [
+       300.0,
+       325.0,
+       350.0,
+       375.0,
+       400.0,
+       425.0,
+       450.0,
+       475.0,
+       500.0,
+       525.0,
+       550.0,
+       575.0,
+       600.0,
+       625.0,
+       650.0,
+       675.0,
+       700.0,
+       725.0,
+       750.0,
+       775.0,
+       800.0,
+       825.0,
+       850.0,
+       875.0,
+       900.0,
+       925.0,
+       950.0,
+       975.0,
+       1000.0
+      ],
+      "w": [
+       0.4747392610471143,
+       3.7243643552157346,
+       21.908374784178818,
+       102.37156451833124,
+       396.7729253028393,
+       1318.3739748968019,
+       3852.5982757649344,
+       10102.5028868932,
+       24158.185472575853,
+       53374.26010920819,
+       110122.9030958533,
+       214063.87081075547,
+       394942.0568341264,
+       695887.3834020252,
+       1177142.3704879011,
+       1920155.713523728,
+       3031940.6939121378,
+       4649587.492328251,
+       6944822.600542402,
+       10128511.591381613,
+       14455010.89886315,
+       20226154.42891939,
+       27794342.803018738,
+       37565568.28800345,
+       50001909.82791847,
+       65623370.21079583,
+       85009107.07498544,
+       108798051.68701304,
+       137688922.7594703
+      ]
+     }
+    },
+    {
+     "direction": "forward",
+     "executable": {
+      "atoms": [
+       {
+        "charge": 0,
+        "element": "C",
+        "exterior": [
+         [
+          1.0,
+          "C",
+          false
+         ],
+         [
+          1.0,
+          "C",
+          false
+         ]
+        ],
+        "final": {},
+        "isotope": null,
+        "kind": "port",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "C",
+        "exterior": [],
+        "final": {
+         "radical": 0
+        },
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 1
+       },
+       {
+        "charge": 0,
+        "element": "C",
+        "exterior": [],
+        "final": {
+         "radical": 1
+        },
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "C",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "C",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "C",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "C",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "C",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "C",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "C",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "C",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       }
+      ],
+      "bonds": [
+       [
+        0,
+        3,
+        1.0,
+        1.0
+       ],
+       [
+        0,
+        12,
+        1.0,
+        1.0
+       ],
+       [
+        1,
+        3,
+        1.0,
+        1.0
+       ],
+       [
+        1,
+        4,
+        1.0,
+        1.0
+       ],
+       [
+        1,
+        5,
+        1.0,
+        1.0
+       ],
+       [
+        1,
+        11,
+        0.0,
+        1.0
+       ],
+       [
+        2,
+        6,
+        1.0,
+        1.0
+       ],
+       [
+        2,
+        7,
+        1.0,
+        1.0
+       ],
+       [
+        2,
+        11,
+        1.0,
+        0.0
+       ],
+       [
+        2,
+        13,
+        1.0,
+        1.0
+       ],
+       [
+        3,
+        14,
+        1.0,
+        1.0
+       ],
+       [
+        3,
+        15,
+        1.0,
+        1.0
+       ],
+       [
+        4,
+        6,
+        1.0,
+        1.0
+       ],
+       [
+        4,
+        16,
+        1.0,
+        1.0
+       ],
+       [
+        4,
+        17,
+        1.0,
+        1.0
+       ],
+       [
+        5,
+        18,
+        1.0,
+        1.0
+       ],
+       [
+        5,
+        19,
+        1.0,
+        1.0
+       ],
+       [
+        5,
+        20,
+        1.0,
+        1.0
+       ],
+       [
+        6,
+        8,
+        1.0,
+        1.0
+       ],
+       [
+        6,
+        21,
+        1.0,
+        1.0
+       ],
+       [
+        7,
+        9,
+        1.0,
+        1.0
+       ],
+       [
+        7,
+        10,
+        1.0,
+        1.0
+       ],
+       [
+        7,
+        22,
+        1.0,
+        1.0
+       ],
+       [
+        8,
+        23,
+        1.0,
+        1.0
+       ],
+       [
+        8,
+        24,
+        1.0,
+        1.0
+       ],
+       [
+        8,
+        25,
+        1.0,
+        1.0
+       ],
+       [
+        9,
+        26,
+        1.0,
+        1.0
+       ],
+       [
+        9,
+        27,
+        1.0,
+        1.0
+       ],
+       [
+        9,
+        28,
+        1.0,
+        1.0
+       ],
+       [
+        10,
+        29,
+        1.0,
+        1.0
+       ],
+       [
+        10,
+        30,
+        1.0,
+        1.0
+       ],
+       [
+        10,
+        31,
+        1.0,
+        1.0
+       ]
+      ],
+      "participants": 1
+     },
+     "family": "intra_H_migration",
+     "key": "74dfa6e087277d7146facf45ea8e43d56530e11c927d44e0c2148314c337aafb",
+     "name": "intra_H_migration:forward:74dfa6e087277d71",
+     "status": "emitted",
+     "weight": {
+      "T": [
+       300.0,
+       325.0,
+       350.0,
+       375.0,
+       400.0,
+       425.0,
+       450.0,
+       475.0,
+       500.0,
+       525.0,
+       550.0,
+       575.0,
+       600.0,
+       625.0,
+       650.0,
+       675.0,
+       700.0,
+       725.0,
+       750.0,
+       775.0,
+       800.0,
+       825.0,
+       850.0,
+       875.0,
+       900.0,
+       925.0,
+       950.0,
+       975.0,
+       1000.0
+      ],
+      "w": [
+       0.4747392610470922,
+       3.7243643552157346,
+       21.908374784177067,
+       102.37156451833124,
+       396.7729253028254,
+       1318.3739748967578,
+       3852.5982757646943,
+       10102.502886892604,
+       24158.1854725745,
+       53374.26010920249,
+       110122.9030958533,
+       214063.87081074502,
+       394942.0568341264,
+       695887.3834020875,
+       1177142.3704879011,
+       1920155.713523808,
+       3031940.6939118956,
+       4649587.492328071,
+       6944822.600542143,
+       10128511.591381613,
+       14455010.89886315,
+       20226154.428920764,
+       27794342.803020567,
+       37565568.28800586,
+       50001909.827923134,
+       65623370.21079979,
+       85009107.07498544,
+       108798051.68701304,
+       137688922.7594703
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "family": "intra_H_migration",
+   "record_event_id": "evt_6f8c8530e43fc1e0e3596edbd5fddc01921ce0c336fadff11889c81768e8b952",
+   "reverse_of": "evt_5c83217ce6adf58f0ec06356a977bbec6ac1315d673166516b703cee3c53dbbe",
+   "templates": [
+    {
+     "derived": {
+      "counts_ratio": 2.0,
+      "primary": {
+       "key": "74dfa6e087277d7146facf45ea8e43d56530e11c927d44e0c2148314c337aafb",
+       "record": "evt_5c83217ce6adf58f0ec06356a977bbec6ac1315d673166516b703cee3c53dbbe"
+      },
+      "rule": "primary = of the pair of loaded templates that undo each other, the one of the as_generated record, then of the lesser template key (record ids, which carry the artifact's family list, only break ties); w = w_primary(T) * (N_P / N_D) / (ssa_ratio * Kc(T)), Kc exactly at T",
+      "ssa_ratio": 1.0,
+      "thermo": {
+       "P0": 100000.0,
+       "kind": "ThermoData-Kc/1",
+       "products": [
+        {
+         "Cp0": 33.257888,
+         "CpInf": 1920.6430320000002,
+         "Cpdata": [
+          611.7844799999999,
+          780.8180799999997,
+          930.9818400000005,
+          1058.80304,
+          1257.54304,
+          1400.42664,
+          1624.2706400000004
+         ],
+         "H298": -431885.032,
+         "S298": 1190.6420986426433,
+         "Tdata": [
+          300.0,
+          400.0,
+          500.0,
+          600.0,
+          800.0,
+          1000.0,
+          1500.0
+         ]
+        }
+       ],
+       "reactants": [
+        {
+         "Cp0": 33.257888,
+         "CpInf": 1920.6430320000002,
+         "Cpdata": [
+          614.7969599999999,
+          780.1904799999998,
+          929.0990400000005,
+          1055.6232,
+          1253.35904,
+          1398.0417599999998,
+          1623.4756800000005
+         ],
+         "H298": -440043.83200000005,
+         "S298": 1188.2261458179987,
+         "Tdata": [
+          300.0,
+          400.0,
+          500.0,
+          600.0,
+          800.0,
+          1000.0,
+          1500.0
+         ]
+        }
+       ]
+      }
+     },
+     "direction": "forward",
+     "executable": {
+      "atoms": [
+       {
+        "charge": 0,
+        "element": "C",
+        "exterior": [
+         [
+          1.0,
+          "C",
+          false
+         ],
+         [
+          1.0,
+          "C",
+          false
+         ]
+        ],
+        "final": {},
+        "isotope": null,
+        "kind": "port",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "C",
+        "exterior": [],
+        "final": {
+         "radical": 0
+        },
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 1
+       },
+       {
+        "charge": 0,
+        "element": "C",
+        "exterior": [],
+        "final": {
+         "radical": 1
+        },
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "C",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "C",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "C",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "C",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "C",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "C",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "C",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "C",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       },
+       {
+        "charge": 0,
+        "element": "H",
+        "exterior": [],
+        "final": {},
+        "isotope": null,
+        "kind": "closed",
+        "lone_pairs": 0,
+        "participant": 0,
+        "radical": 0
+       }
+      ],
+      "bonds": [
+       [
+        0,
+        3,
+        1.0,
+        1.0
+       ],
+       [
+        0,
+        12,
+        1.0,
+        1.0
+       ],
+       [
+        1,
+        4,
+        1.0,
+        1.0
+       ],
+       [
+        1,
+        5,
+        1.0,
+        1.0
+       ],
+       [
+        1,
+        11,
+        0.0,
+        1.0
+       ],
+       [
+        1,
+        13,
+        1.0,
+        1.0
+       ],
+       [
+        2,
+        3,
+        1.0,
+        1.0
+       ],
+       [
+        2,
+        6,
+        1.0,
+        1.0
+       ],
+       [
+        2,
+        7,
+        1.0,
+        1.0
+       ],
+       [
+        2,
+        11,
+        1.0,
+        0.0
+       ],
+       [
+        3,
+        14,
+        1.0,
+        1.0
+       ],
+       [
+        3,
+        15,
+        1.0,
+        1.0
+       ],
+       [
+        4,
+        6,
+        1.0,
+        1.0
+       ],
+       [
+        4,
+        8,
+        1.0,
+        1.0
+       ],
+       [
+        4,
+        16,
+        1.0,
+        1.0
+       ],
+       [
+        5,
+        9,
+        1.0,
+        1.0
+       ],
+       [
+        5,
+        10,
+        1.0,
+        1.0
+       ],
+       [
+        5,
+        17,
+        1.0,
+        1.0
+       ],
+       [
+        6,
+        18,
+        1.0,
+        1.0
+       ],
+       [
+        6,
+        19,
+        1.0,
+        1.0
+       ],
+       [
+        7,
+        20,
+        1.0,
+        1.0
+       ],
+       [
+        7,
+        21,
+        1.0,
+        1.0
+       ],
+       [
+        7,
+        22,
+        1.0,
+        1.0
+       ],
+       [
+        8,
+        23,
+        1.0,
+        1.0
+       ],
+       [
+        8,
+        24,
+        1.0,
+        1.0
+       ],
+       [
+        8,
+        25,
+        1.0,
+        1.0
+       ],
+       [
+        9,
+        26,
+        1.0,
+        1.0
+       ],
+       [
+        9,
+        27,
+        1.0,
+        1.0
+       ],
+       [
+        9,
+        28,
+        1.0,
+        1.0
+       ],
+       [
+        10,
+        29,
+        1.0,
+        1.0
+       ],
+       [
+        10,
+        30,
+        1.0,
+        1.0
+       ],
+       [
+        10,
+        31,
+        1.0,
+        1.0
+       ]
+      ],
+      "participants": 1
+     },
+     "family": "intra_H_migration",
+     "key": "ae55a03a97a3431029335c9b1570d0e68af2f6d182abc8443015123ae4d3173f",
+     "name": "intra_H_migration:forward:ae55a03a97a34310",
+     "status": "emitted",
+     "weight": {
+      "T": [
+       300.0,
+       325.0,
+       350.0,
+       375.0,
+       400.0,
+       425.0,
+       450.0,
+       475.0,
+       500.0,
+       525.0,
+       550.0,
+       575.0,
+       600.0,
+       625.0,
+       650.0,
+       675.0,
+       700.0,
+       725.0,
+       750.0,
+       775.0,
+       800.0,
+       825.0,
+       850.0,
+       875.0,
+       900.0,
+       925.0,
+       950.0,
+       975.0,
+       1000.0
+      ],
+      "w": [
+       18.69988020174597,
+       114.2054972033849,
+       542.7990541685353,
+       2109.8391218700217,
+       6961.642076909714,
+       20064.634090721975,
+       51650.337480078764,
+       120859.57208115498,
+       260723.60833354064,
+       524491.3457335859,
+       993175.6466413758,
+       1784072.197337273,
+       3059916.772234866,
+       5038298.74530412,
+       8000939.589556041,
+       12302469.058293788,
+       18378380.118807625,
+       26751907.246003713,
+       38039642.92862374,
+       52955777.34164603,
+       72314911.1118208,
+       97033447.76218699,
+       128129619.11198084,
+       166722233.16982922,
+       214028260.28076473,
+       271359390.40983075,
+       340117703.70834386,
+       421790599.272962,
+       517945124.62123424
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "family": "intra_H_migration",
+   "record_event_id": "evt_829c09fa8539305521349465ec8dcec373959159dbaa92093e1f5ce7515777fb",
+   "reverse_of": "evt_a88de8b544a01cd8e0c1208bb34d6bdefc8ffb62032bb36dd11fd15ff94716ef",
    "templates": [
     {
      "derived": {
       "counts_ratio": 0.5,
       "primary": {
        "key": "e34cd8d621f90ed8f7fc2d4ba437c38df1672e39888e421796f0657a5adb55b0",
-       "record": "evt_1cfafb5c50666473d09a1ba7132142e061c73eb3f17ff154dda04693164bcd11"
+       "record": "evt_a88de8b544a01cd8e0c1208bb34d6bdefc8ffb62032bb36dd11fd15ff94716ef"
       },
       "rule": "primary = of the pair of loaded templates that undo each other, the one of the as_generated record, then of the lesser template key (record ids, which carry the artifact's family list, only break ties); w = w_primary(T) * (N_P / N_D) / (ssa_ratio * Kc(T)), Kc exactly at T",
       "ssa_ratio": 1.0,
@@ -779,17 +2862,17 @@
       ],
       "w": [
        0.4747392610470922,
-       3.724364355215734,
+       3.7243643552157346,
        21.908374784177067,
        102.37156451833124,
        396.7729253028254,
        1318.3739748967578,
        3852.5982757646943,
        10102.502886892604,
-       24158.185472574496,
+       24158.1854725745,
        53374.26010920249,
        110122.9030958533,
-       214063.87081074496,
+       214063.87081074502,
        394942.0568341264,
        695887.3834020875,
        1177142.3704879011,
@@ -800,7 +2883,7 @@
        10128511.591381613,
        14455010.89886315,
        20226154.428920764,
-       27794342.80302057,
+       27794342.803020567,
        37565568.28800586,
        50001909.827923134,
        65623370.21079979,
@@ -814,8 +2897,8 @@
   },
   {
    "family": "intra_H_migration",
-   "record_event_id": "evt_1cfafb5c50666473d09a1ba7132142e061c73eb3f17ff154dda04693164bcd11",
-   "reverse_of": "evt_138032eef4e550c8f03a5bd67f0f44f9b35b982957679f44e9ab797e3a2a78fc",
+   "record_event_id": "evt_a88de8b544a01cd8e0c1208bb34d6bdefc8ffb62032bb36dd11fd15ff94716ef",
+   "reverse_of": "evt_829c09fa8539305521349465ec8dcec373959159dbaa92093e1f5ce7515777fb",
    "templates": [
     {
      "direction": "forward",
@@ -2336,2125 +4419,69 @@
      }
     }
    ]
-  },
-  {
-   "family": "intra_H_migration",
-   "record_event_id": "evt_58ec91ef76d158a94e62b8ea86c5391814845c1dd561ad27f613b45eaa5e56fe",
-   "reverse_of": "evt_c2d6a938bc138caa584f10d4f91b2c2982be2734e6ec2173303d766085fafaec",
-   "templates": [
-    {
-     "derived": {
-      "counts_ratio": 2.0,
-      "primary": {
-       "key": "74dfa6e087277d7146facf45ea8e43d56530e11c927d44e0c2148314c337aafb",
-       "record": "evt_c2d6a938bc138caa584f10d4f91b2c2982be2734e6ec2173303d766085fafaec"
-      },
-      "rule": "primary = of the pair of loaded templates that undo each other, the one of the as_generated record, then of the lesser template key (record ids, which carry the artifact's family list, only break ties); w = w_primary(T) * (N_P / N_D) / (ssa_ratio * Kc(T)), Kc exactly at T",
-      "ssa_ratio": 1.0,
-      "thermo": {
-       "P0": 100000.0,
-       "kind": "ThermoData-Kc/1",
-       "products": [
-        {
-         "Cp0": 33.257888,
-         "CpInf": 1920.6430320000002,
-         "Cpdata": [
-          611.7844799999999,
-          780.8180799999997,
-          930.9818400000005,
-          1058.80304,
-          1257.54304,
-          1400.42664,
-          1624.2706400000004
-         ],
-         "H298": -431885.032,
-         "S298": 1190.6420986426433,
-         "Tdata": [
-          300.0,
-          400.0,
-          500.0,
-          600.0,
-          800.0,
-          1000.0,
-          1500.0
-         ]
-        }
-       ],
-       "reactants": [
-        {
-         "Cp0": 33.257888,
-         "CpInf": 1920.6430320000002,
-         "Cpdata": [
-          614.7969599999999,
-          780.1904799999998,
-          929.0990400000005,
-          1055.6232,
-          1253.35904,
-          1398.0417599999998,
-          1623.4756800000005
-         ],
-         "H298": -440043.83200000005,
-         "S298": 1188.2261458179987,
-         "Tdata": [
-          300.0,
-          400.0,
-          500.0,
-          600.0,
-          800.0,
-          1000.0,
-          1500.0
-         ]
-        }
-       ]
-      }
-     },
-     "direction": "forward",
-     "executable": {
-      "atoms": [
-       {
-        "charge": 0,
-        "element": "C",
-        "exterior": [
-         [
-          1.0,
-          "C",
-          false
-         ],
-         [
-          1.0,
-          "C",
-          false
-         ]
-        ],
-        "final": {},
-        "isotope": null,
-        "kind": "port",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "C",
-        "exterior": [],
-        "final": {
-         "radical": 0
-        },
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 1
-       },
-       {
-        "charge": 0,
-        "element": "C",
-        "exterior": [],
-        "final": {
-         "radical": 1
-        },
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "C",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "C",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "C",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "C",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "C",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "C",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "C",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "C",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       }
-      ],
-      "bonds": [
-       [
-        0,
-        3,
-        1.0,
-        1.0
-       ],
-       [
-        0,
-        12,
-        1.0,
-        1.0
-       ],
-       [
-        1,
-        4,
-        1.0,
-        1.0
-       ],
-       [
-        1,
-        5,
-        1.0,
-        1.0
-       ],
-       [
-        1,
-        11,
-        0.0,
-        1.0
-       ],
-       [
-        1,
-        13,
-        1.0,
-        1.0
-       ],
-       [
-        2,
-        3,
-        1.0,
-        1.0
-       ],
-       [
-        2,
-        6,
-        1.0,
-        1.0
-       ],
-       [
-        2,
-        7,
-        1.0,
-        1.0
-       ],
-       [
-        2,
-        11,
-        1.0,
-        0.0
-       ],
-       [
-        3,
-        14,
-        1.0,
-        1.0
-       ],
-       [
-        3,
-        15,
-        1.0,
-        1.0
-       ],
-       [
-        4,
-        6,
-        1.0,
-        1.0
-       ],
-       [
-        4,
-        8,
-        1.0,
-        1.0
-       ],
-       [
-        4,
-        16,
-        1.0,
-        1.0
-       ],
-       [
-        5,
-        9,
-        1.0,
-        1.0
-       ],
-       [
-        5,
-        10,
-        1.0,
-        1.0
-       ],
-       [
-        5,
-        17,
-        1.0,
-        1.0
-       ],
-       [
-        6,
-        18,
-        1.0,
-        1.0
-       ],
-       [
-        6,
-        19,
-        1.0,
-        1.0
-       ],
-       [
-        7,
-        20,
-        1.0,
-        1.0
-       ],
-       [
-        7,
-        21,
-        1.0,
-        1.0
-       ],
-       [
-        7,
-        22,
-        1.0,
-        1.0
-       ],
-       [
-        8,
-        23,
-        1.0,
-        1.0
-       ],
-       [
-        8,
-        24,
-        1.0,
-        1.0
-       ],
-       [
-        8,
-        25,
-        1.0,
-        1.0
-       ],
-       [
-        9,
-        26,
-        1.0,
-        1.0
-       ],
-       [
-        9,
-        27,
-        1.0,
-        1.0
-       ],
-       [
-        9,
-        28,
-        1.0,
-        1.0
-       ],
-       [
-        10,
-        29,
-        1.0,
-        1.0
-       ],
-       [
-        10,
-        30,
-        1.0,
-        1.0
-       ],
-       [
-        10,
-        31,
-        1.0,
-        1.0
-       ]
-      ],
-      "participants": 1
-     },
-     "family": "intra_H_migration",
-     "key": "ae55a03a97a3431029335c9b1570d0e68af2f6d182abc8443015123ae4d3173f",
-     "name": "intra_H_migration:forward:ae55a03a97a34310",
-     "status": "emitted",
-     "weight": {
-      "T": [
-       300.0,
-       325.0,
-       350.0,
-       375.0,
-       400.0,
-       425.0,
-       450.0,
-       475.0,
-       500.0,
-       525.0,
-       550.0,
-       575.0,
-       600.0,
-       625.0,
-       650.0,
-       675.0,
-       700.0,
-       725.0,
-       750.0,
-       775.0,
-       800.0,
-       825.0,
-       850.0,
-       875.0,
-       900.0,
-       925.0,
-       950.0,
-       975.0,
-       1000.0
-      ],
-      "w": [
-       18.69988020174597,
-       114.2054972033849,
-       542.7990541685353,
-       2109.8391218700217,
-       6961.642076909714,
-       20064.634090721975,
-       51650.337480078764,
-       120859.57208115498,
-       260723.60833354064,
-       524491.3457335859,
-       993175.6466413758,
-       1784072.197337273,
-       3059916.772234866,
-       5038298.74530412,
-       8000939.589556041,
-       12302469.058293788,
-       18378380.118807625,
-       26751907.246003713,
-       38039642.92862374,
-       52955777.34164603,
-       72314911.1118208,
-       97033447.76218699,
-       128129619.11198084,
-       166722233.16982922,
-       214028260.28076473,
-       271359390.40983075,
-       340117703.70834386,
-       421790599.272962,
-       517945124.62123424
-      ]
-     }
-    }
-   ]
-  },
-  {
-   "family": "intra_H_migration",
-   "record_event_id": "evt_c2d6a938bc138caa584f10d4f91b2c2982be2734e6ec2173303d766085fafaec",
-   "reverse_of": "evt_58ec91ef76d158a94e62b8ea86c5391814845c1dd561ad27f613b45eaa5e56fe",
-   "templates": [
-    {
-     "derived": {
-      "counts_ratio": 0.5,
-      "primary": {
-       "key": "704f9884860013569cbaad4bd312897c47771a1a0001644dea0f31531f4ee3f8",
-       "record": "evt_1cfafb5c50666473d09a1ba7132142e061c73eb3f17ff154dda04693164bcd11"
-      },
-      "rule": "primary = of the pair of loaded templates that undo each other, the one of the as_generated record, then of the lesser template key (record ids, which carry the artifact's family list, only break ties); w = w_primary(T) * (N_P / N_D) / (ssa_ratio * Kc(T)), Kc exactly at T",
-      "ssa_ratio": 1.0,
-      "thermo": {
-       "P0": 100000.0,
-       "kind": "ThermoData-Kc/1",
-       "products": [
-        {
-         "Cp0": 33.257888,
-         "CpInf": 2132.662068,
-         "Cpdata": [
-          682.70328,
-          867.1758399999997,
-          1032.9459200000006,
-          1173.57016,
-          1393.1046399999998,
-          1553.5191999999995,
-          1803.3876800000005
-         ],
-         "H298": -504602.95200000005,
-         "S298": 1301.0027575296563,
-         "Tdata": [
-          300.0,
-          400.0,
-          500.0,
-          600.0,
-          800.0,
-          1000.0,
-          1500.0
-         ]
-        }
-       ],
-       "reactants": [
-        {
-         "Cp0": 33.257888,
-         "CpInf": 2132.662068,
-         "Cpdata": [
-          679.6908,
-          867.8034399999996,
-          1034.8287200000007,
-          1176.75,
-          1397.2886399999998,
-          1555.9040799999996,
-          1804.1826400000004
-         ],
-         "H298": -496444.152,
-         "S298": 1303.4187103543009,
-         "Tdata": [
-          300.0,
-          400.0,
-          500.0,
-          600.0,
-          800.0,
-          1000.0,
-          1500.0
-         ]
-        }
-       ]
-      }
-     },
-     "direction": "forward",
-     "executable": {
-      "atoms": [
-       {
-        "charge": 0,
-        "element": "C",
-        "exterior": [
-         [
-          1.0,
-          "C",
-          false
-         ],
-         [
-          1.0,
-          "C",
-          false
-         ]
-        ],
-        "final": {},
-        "isotope": null,
-        "kind": "port",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "C",
-        "exterior": [
-         [
-          1.0,
-          "C",
-          false
-         ],
-         [
-          1.0,
-          "C",
-          false
-         ]
-        ],
-        "final": {},
-        "isotope": null,
-        "kind": "port",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "C",
-        "exterior": [],
-        "final": {
-         "radical": 0
-        },
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 1
-       },
-       {
-        "charge": 0,
-        "element": "C",
-        "exterior": [],
-        "final": {
-         "radical": 1
-        },
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "C",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "C",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "C",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "C",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "C",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "C",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "C",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "C",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       }
-      ],
-      "bonds": [
-       [
-        0,
-        4,
-        1.0,
-        1.0
-       ],
-       [
-        0,
-        13,
-        1.0,
-        1.0
-       ],
-       [
-        1,
-        5,
-        1.0,
-        1.0
-       ],
-       [
-        1,
-        14,
-        1.0,
-        1.0
-       ],
-       [
-        2,
-        4,
-        1.0,
-        1.0
-       ],
-       [
-        2,
-        6,
-        1.0,
-        1.0
-       ],
-       [
-        2,
-        7,
-        1.0,
-        1.0
-       ],
-       [
-        2,
-        12,
-        0.0,
-        1.0
-       ],
-       [
-        3,
-        8,
-        1.0,
-        1.0
-       ],
-       [
-        3,
-        9,
-        1.0,
-        1.0
-       ],
-       [
-        3,
-        12,
-        1.0,
-        0.0
-       ],
-       [
-        3,
-        15,
-        1.0,
-        1.0
-       ],
-       [
-        4,
-        16,
-        1.0,
-        1.0
-       ],
-       [
-        4,
-        17,
-        1.0,
-        1.0
-       ],
-       [
-        5,
-        8,
-        1.0,
-        1.0
-       ],
-       [
-        5,
-        18,
-        1.0,
-        1.0
-       ],
-       [
-        5,
-        19,
-        1.0,
-        1.0
-       ],
-       [
-        6,
-        9,
-        1.0,
-        1.0
-       ],
-       [
-        6,
-        20,
-        1.0,
-        1.0
-       ],
-       [
-        6,
-        21,
-        1.0,
-        1.0
-       ],
-       [
-        7,
-        22,
-        1.0,
-        1.0
-       ],
-       [
-        7,
-        23,
-        1.0,
-        1.0
-       ],
-       [
-        7,
-        24,
-        1.0,
-        1.0
-       ],
-       [
-        8,
-        10,
-        1.0,
-        1.0
-       ],
-       [
-        8,
-        25,
-        1.0,
-        1.0
-       ],
-       [
-        9,
-        11,
-        1.0,
-        1.0
-       ],
-       [
-        9,
-        26,
-        1.0,
-        1.0
-       ],
-       [
-        10,
-        27,
-        1.0,
-        1.0
-       ],
-       [
-        10,
-        28,
-        1.0,
-        1.0
-       ],
-       [
-        10,
-        29,
-        1.0,
-        1.0
-       ],
-       [
-        11,
-        30,
-        1.0,
-        1.0
-       ],
-       [
-        11,
-        31,
-        1.0,
-        1.0
-       ],
-       [
-        11,
-        32,
-        1.0,
-        1.0
-       ]
-      ],
-      "participants": 1
-     },
-     "family": "intra_H_migration",
-     "key": "837b751137c8458fffc0b0805a10236af2d9d2bbc8fd8698c9073254cbd6bd5b",
-     "name": "intra_H_migration:forward:837b751137c8458f",
-     "status": "emitted",
-     "weight": {
-      "T": [
-       300.0,
-       325.0,
-       350.0,
-       375.0,
-       400.0,
-       425.0,
-       450.0,
-       475.0,
-       500.0,
-       525.0,
-       550.0,
-       575.0,
-       600.0,
-       625.0,
-       650.0,
-       675.0,
-       700.0,
-       725.0,
-       750.0,
-       775.0,
-       800.0,
-       825.0,
-       850.0,
-       875.0,
-       900.0,
-       925.0,
-       950.0,
-       975.0,
-       1000.0
-      ],
-      "w": [
-       0.4747392610471143,
-       3.724364355215734,
-       21.908374784178818,
-       102.37156451833124,
-       396.7729253028393,
-       1318.3739748968019,
-       3852.5982757649344,
-       10102.5028868932,
-       24158.18547257585,
-       53374.2601092082,
-       110122.9030958533,
-       214063.87081075547,
-       394942.0568341264,
-       695887.3834020253,
-       1177142.3704879011,
-       1920155.713523728,
-       3031940.6939121378,
-       4649587.492328251,
-       6944822.600542402,
-       10128511.591381613,
-       14455010.89886315,
-       20226154.42891939,
-       27794342.803018745,
-       37565568.28800345,
-       50001909.82791847,
-       65623370.21079583,
-       85009107.07498544,
-       108798051.68701304,
-       137688922.7594703
-      ]
-     }
-    },
-    {
-     "direction": "forward",
-     "executable": {
-      "atoms": [
-       {
-        "charge": 0,
-        "element": "C",
-        "exterior": [
-         [
-          1.0,
-          "C",
-          false
-         ],
-         [
-          1.0,
-          "C",
-          false
-         ]
-        ],
-        "final": {},
-        "isotope": null,
-        "kind": "port",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "C",
-        "exterior": [],
-        "final": {
-         "radical": 0
-        },
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 1
-       },
-       {
-        "charge": 0,
-        "element": "C",
-        "exterior": [],
-        "final": {
-         "radical": 1
-        },
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "C",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "C",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "C",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "C",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "C",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "C",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "C",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "C",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       },
-       {
-        "charge": 0,
-        "element": "H",
-        "exterior": [],
-        "final": {},
-        "isotope": null,
-        "kind": "closed",
-        "lone_pairs": 0,
-        "participant": 0,
-        "radical": 0
-       }
-      ],
-      "bonds": [
-       [
-        0,
-        3,
-        1.0,
-        1.0
-       ],
-       [
-        0,
-        12,
-        1.0,
-        1.0
-       ],
-       [
-        1,
-        3,
-        1.0,
-        1.0
-       ],
-       [
-        1,
-        4,
-        1.0,
-        1.0
-       ],
-       [
-        1,
-        5,
-        1.0,
-        1.0
-       ],
-       [
-        1,
-        11,
-        0.0,
-        1.0
-       ],
-       [
-        2,
-        6,
-        1.0,
-        1.0
-       ],
-       [
-        2,
-        7,
-        1.0,
-        1.0
-       ],
-       [
-        2,
-        11,
-        1.0,
-        0.0
-       ],
-       [
-        2,
-        13,
-        1.0,
-        1.0
-       ],
-       [
-        3,
-        14,
-        1.0,
-        1.0
-       ],
-       [
-        3,
-        15,
-        1.0,
-        1.0
-       ],
-       [
-        4,
-        6,
-        1.0,
-        1.0
-       ],
-       [
-        4,
-        16,
-        1.0,
-        1.0
-       ],
-       [
-        4,
-        17,
-        1.0,
-        1.0
-       ],
-       [
-        5,
-        18,
-        1.0,
-        1.0
-       ],
-       [
-        5,
-        19,
-        1.0,
-        1.0
-       ],
-       [
-        5,
-        20,
-        1.0,
-        1.0
-       ],
-       [
-        6,
-        8,
-        1.0,
-        1.0
-       ],
-       [
-        6,
-        21,
-        1.0,
-        1.0
-       ],
-       [
-        7,
-        9,
-        1.0,
-        1.0
-       ],
-       [
-        7,
-        10,
-        1.0,
-        1.0
-       ],
-       [
-        7,
-        22,
-        1.0,
-        1.0
-       ],
-       [
-        8,
-        23,
-        1.0,
-        1.0
-       ],
-       [
-        8,
-        24,
-        1.0,
-        1.0
-       ],
-       [
-        8,
-        25,
-        1.0,
-        1.0
-       ],
-       [
-        9,
-        26,
-        1.0,
-        1.0
-       ],
-       [
-        9,
-        27,
-        1.0,
-        1.0
-       ],
-       [
-        9,
-        28,
-        1.0,
-        1.0
-       ],
-       [
-        10,
-        29,
-        1.0,
-        1.0
-       ],
-       [
-        10,
-        30,
-        1.0,
-        1.0
-       ],
-       [
-        10,
-        31,
-        1.0,
-        1.0
-       ]
-      ],
-      "participants": 1
-     },
-     "family": "intra_H_migration",
-     "key": "74dfa6e087277d7146facf45ea8e43d56530e11c927d44e0c2148314c337aafb",
-     "name": "intra_H_migration:forward:74dfa6e087277d71",
-     "status": "emitted",
-     "weight": {
-      "T": [
-       300.0,
-       325.0,
-       350.0,
-       375.0,
-       400.0,
-       425.0,
-       450.0,
-       475.0,
-       500.0,
-       525.0,
-       550.0,
-       575.0,
-       600.0,
-       625.0,
-       650.0,
-       675.0,
-       700.0,
-       725.0,
-       750.0,
-       775.0,
-       800.0,
-       825.0,
-       850.0,
-       875.0,
-       900.0,
-       925.0,
-       950.0,
-       975.0,
-       1000.0
-      ],
-      "w": [
-       0.4747392610470922,
-       3.724364355215734,
-       21.908374784177067,
-       102.37156451833124,
-       396.7729253028254,
-       1318.3739748967578,
-       3852.5982757646943,
-       10102.502886892604,
-       24158.185472574496,
-       53374.26010920249,
-       110122.9030958533,
-       214063.87081074496,
-       394942.0568341264,
-       695887.3834020875,
-       1177142.3704879011,
-       1920155.713523808,
-       3031940.6939118956,
-       4649587.492328071,
-       6944822.600542143,
-       10128511.591381613,
-       14455010.89886315,
-       20226154.428920764,
-       27794342.80302057,
-       37565568.28800586,
-       50001909.827923134,
-       65623370.21079979,
-       85009107.07498544,
-       108798051.68701304,
-       137688922.7594703
-      ]
-     }
-    }
-   ]
   }
  ],
  "provenance": {
   "catalog": {
-   "artifact_sha256": "1c502f9a12027a88eb18f3bf9584d767aeb7cc9c2bca7c4275e35df4cd86f02f",
+   "artifact_sha256": "8fc039f55d41b6c6257db96abde455a47e70067ade55c9200ba5e882acd10609",
    "database_content_sha256": "96c45f3a272629e56da367522b7261ce6f038c0ec02819b7f20b6920f00a2181",
-   "path": "~/runs/pk-i276/final/zeus/pp.catalog.json",
-   "sha256": "ea440fbd659856ac1025892893c8549d031dd9ae23a758400c73764e663f7657"
+   "path": "/mnt/hdd/runs/polymer/issues/i363-reverse-pairing-fix/reemit/pp/pp.catalog.json",
+   "sha256": "e109e1f15ff773c7feb2cfd3ae7ce3841762329e88e9a1143ebb09b4f0277294"
   },
-  "extraction_script": "/mnt/hdd/runs/polymer/issues/i362-chain-end-xfail/probe/cut_fixture.py",
-  "payloads": "verbatim catalog payloads, every template, no field dropped or rewritten",
+  "deck": {
+   "path": "/mnt/hdd/runs/polymer/issues/i363-reverse-pairing-fix/reemit/code/test/rmgpy/kmc/fixtures/decks/pp_deck.py",
+   "sha256": "818f5b4522a2e380d42b43e999c672260c886118b129cb984531c10dcff88c67"
+  },
+  "extraction_script": "/mnt/hdd/runs/polymer/issues/i363-reverse-pairing-fix/phase3/cut_i362.py",
+  "left_out": [
+   {
+    "inverted_from": {
+     "key": "837b751137c8458fffc0b0805a10236af2d9d2bbc8fd8698c9073254cbd6bd5b",
+     "record": "evt_5c83217ce6adf58f0ec06356a977bbec6ac1315d673166516b703cee3c53dbbe"
+    },
+    "key": "9d3f72569e5af3cd00876dde79e21d440d8515bd9362d568ae55baa76152e34b",
+    "record": "evt_6f8c8530e43fc1e0e3596edbd5fddc01921ce0c336fadff11889c81768e8b952"
+   },
+   {
+    "inverted_from": {
+     "key": "704f9884860013569cbaad4bd312897c47771a1a0001644dea0f31531f4ee3f8",
+     "record": "evt_a88de8b544a01cd8e0c1208bb34d6bdefc8ffb62032bb36dd11fd15ff94716ef"
+    },
+    "key": "756ba06b1e03db4996da0031d7e65947e4186e8066be98659e8c7bd57cb97249",
+    "record": "evt_829c09fa8539305521349465ec8dcec373959159dbaa92093e1f5ce7515777fb"
+   }
+  ],
+  "payloads": "verbatim catalog payloads, every field and template except the templates carrying inverted_from (left_out)",
   "records_kept": {
-   "138032eef4e5": [
-    "reverse_of of 1cfafb5c5066"
+   "5c83217ce6ad": [
+    "holds key 837b751137c8 (forward)",
+    "reverse_of of 6f8c8530e43f",
+    "its reverse_of is 6f8c8530e43f",
+    "derived link of 6f8c8530e43f:ae55a03a97a3 -> 5c83217ce6ad:74dfa6e08727"
    ],
-   "1cfafb5c5066": [
-    "named template 1cfafb5c5066:704f98848600",
-    "derived link of c2d6a938bc13:837b751137c8 -> 1cfafb5c5066:704f98848600",
-    "reverse_of of 138032eef4e5",
-    "derived link of 138032eef4e5:83360e62d182 -> 1cfafb5c5066:e34cd8d621f9"
+   "6f8c8530e43f": [
+    "reverse_of of 5c83217ce6ad",
+    "its reverse_of is 5c83217ce6ad"
    ],
-   "58ec91ef76d1": [
-    "reverse_of of c2d6a938bc13"
+   "829c09fa8539": [
+    "reverse_of of a88de8b544a0",
+    "its reverse_of is a88de8b544a0"
    ],
-   "c2d6a938bc13": [
-    "named template c2d6a938bc13:837b751137c8",
-    "reverse_of of 58ec91ef76d1",
-    "derived link of 58ec91ef76d1:ae55a03a97a3 -> c2d6a938bc13:74dfa6e08727"
+   "a88de8b544a0": [
+    "holds key 704f98848600 (reverse)",
+    "derived link of 5c83217ce6ad:837b751137c8 -> a88de8b544a0:704f98848600",
+    "reverse_of of 829c09fa8539",
+    "its reverse_of is 829c09fa8539",
+    "derived link of 829c09fa8539:83360e62d182 -> a88de8b544a0:e34cd8d621f9"
    ]
   },
+  "selection": "by template key ['837b751137c8', '704f98848600']; closure: reverse_of both directions and derived primary/partners records (cap 12)",
   "status": "UNTRACKED; needs a 0-term scan before any tracked file holds it",
   "witnesses": "none: the catalog keeps no maps/locality"
  },
  "templates": {
-  "forward": "c2d6a938bc13:837b751137c8",
-  "reverse": "1cfafb5c5066:704f98848600"
+  "forward": "5c83217ce6ad:837b751137c8",
+  "reverse": "a88de8b544a0:704f98848600"
  },
- "what": "records of the PP chain-end reverse gap (I-361): forward c2d6a938bc13:837b751137c8 and its paired reverse 1cfafb5c5066:704f98848600, with the records they link to"
+ "what": "records of the PP chain-end reverse gap (I-361): forward 5c83217ce6ad:837b751137c8 and its paired reverse a88de8b544a0:704f98848600, with the records they link to"
 }

@@ -1,7 +1,7 @@
 """I-362: the PP 1,4-H shift whose acceptor sits 3 bonds from a chain end has no undo.
 
-The forward ``c2d6a938bc13:837b751137c8`` (intra_H_migration) is paired, in the PP
-catalog (sha256 ea440fbd...), with the reverse ``1cfafb5c5066:704f98848600``
+The forward ``5c83217ce6ad:837b751137c8`` (intra_H_migration) is paired, in the PP
+catalog (sha256 e109e1f1...), with the reverse ``a88de8b544a0:704f98848600``
 (the forward's ``derived.primary``).  The reverse reads one backbone atom further
 toward the chain end than the forward (I-361, REPORT.md item 2): past the closed
 CH at backbone 1, its port t1 must be a CH2 with 2 heavy neighbours.  When the
@@ -18,8 +18,12 @@ fix (I-363) adds to the catalog each own-reverse template's inverted reverse
 and 4 bonds from the chain end and on the long chain.
 
 The fixture ``fixtures/i362_chain_end_gap.json`` holds the four catalog records the
-pair links to (``reverse_of`` and ``derived`` links, closed), verbatim; its
-provenance names the catalog and its sha256.  The catalog keeps no witnesses, so
+pair links to, found by template key (record ids are not stable across
+emissions; ``reverse_of`` and ``derived`` links, closed), verbatim except the
+catalog's inverted reverses: they are named in its provenance (``left_out``),
+and ``test_left_out_inverses_are_the_emitters_construction`` checks that they
+are exactly the emitter's inverses of the fixture's templates.  Its provenance
+names the catalog and its sha256.  The catalog keeps no witnesses, so
 the states here are built from SMILES.  The helpers, the undo rule and the flag
 reader are those of ``emitterReversePairingGapTest.py``.
 """
@@ -39,10 +43,10 @@ from rmgpy.kmc.melt_engine import participant_embeddings
 
 HERE = Path(__file__).parent
 FIXTURE = HERE / "fixtures" / "i362_chain_end_gap.json"
-FIXTURE_SHA256 = "b20b0ca92f21aa6fd5f9050796d37fdcc509347ebbe02ea0ee8cc10c266f47ea"
+FIXTURE_SHA256 = "f781582268e4e5bf3a4d380f557d2a158805799e08ad47e2e4546092fb38c0c6"
 FAMILY = "intra_H_migration"
-FORWARD = ("c2d6a938bc13", "837b751137c8")
-REVERSE = ("1cfafb5c5066", "704f98848600")
+FORWARD = ("5c83217ce6ad", "837b751137c8")
+REVERSE = ("a88de8b544a0", "704f98848600")
 ACCEPTOR = 13              # atom id of the radical C in the SMILES below (ids from 1)
 # acceptor 3 bonds from the CH3-CH(CH3)- end (terminal CH3 = atom 18); 18 heavy atoms
 THREE_BOND = "CCCC(C)CC(C)CC(C)C[C](C)CC(C)C"
@@ -50,9 +54,9 @@ THREE_BOND = "CCCC(C)CC(C)CC(C)C[C](C)CC(C)C"
 FOUR_BOND = "CCCC(C)CC(C)CC(C)C[C](C)CC(C)CC"
 # a long-chain witness: two periods more past the acceptor (7 bonds from that end)
 LONG_CHAIN = "CCCC(C)CC(C)CC(C)C[C](C)CC(C)CC(C)CC(C)C"
-GAP = ("I-361 chain-end window gap: the 1,4-H shift c2d6a938bc13:837b751137c8 with its acceptor "
+GAP = ("I-361 chain-end window gap: the 1,4-H shift 5c83217ce6ad:837b751137c8 with its acceptor "
        "3 bonds from a CH3-CH(CH3)- chain end makes 2 transitions that no loaded template undoes: "
-       "its paired reverse 1cfafb5c5066:704f98848600 reads one backbone atom further toward the "
+       "its paired reverse a88de8b544a0:704f98848600 reads one backbone atom further toward the "
        "end (port t1 needs 2 heavy neighbours and lands on the terminal CH3).  derive_weights "
        "tests the pairing only on the stored long-chain witnesses (CHECK_LABELS = ('context', "
        "'emitted')), never at a chain end, so the forward is reported paired")
@@ -188,9 +192,9 @@ def counter():
 def test_fixture_is_the_cleared_catalog_cut(fx, loaded):
     assert hashlib.sha256(FIXTURE.read_bytes()).hexdigest() == FIXTURE_SHA256
     assert fx["provenance"]["catalog"]["sha256"] == \
-        "ea440fbd659856ac1025892893c8549d031dd9ae23a758400c73764e663f7657"
+        "e109e1f15ff773c7feb2cfd3ae7ce3841762329e88e9a1143ebb09b4f0277294"
     assert sorted(p["record_event_id"][4:16] for p in fx["payloads"]) == \
-        ["138032eef4e5", "1cfafb5c5066", "58ec91ef76d1", "c2d6a938bc13"]
+        ["5c83217ce6ad", "6f8c8530e43f", "829c09fa8539", "a88de8b544a0"]
     for p in fx["payloads"]:
         for t in p["templates"]:
             assert te.sha256_json(t["executable"]) == t["key"]
@@ -200,6 +204,27 @@ def test_fixture_is_the_cleared_catalog_cut(fx, loaded):
     # the catalog pairs the forward with the reverse: it is derived from it
     primary = _template(fx["payloads"], FORWARD[1])["derived"]["primary"]
     assert (primary["record"][4:16], primary["key"][:12]) == REVERSE
+
+
+def test_left_out_inverses_are_the_emitters_construction(fx):
+    """The cut leaves out the catalog's inverted reverses (a small cut cannot load
+    them: each defers to every loaded template of its family) and names them in its
+    provenance.  They are exactly the emitter's own construction
+    (``te.invert_template``) of the fixture's templates, less the inverses that are
+    templates of the fixture already (``identical``): same keys, each marked with the
+    record and key it inverts."""
+    left_out = {x["key"]: x["inverted_from"] for x in fx["provenance"]["left_out"]}
+    assert sorted(k[:12] for k in left_out) == ["756ba06b1e03", "9d3f72569e5a"]
+    loaded = {t["key"] for p in fx["payloads"] for t in p["templates"]}
+    built = {}
+    for p in fx["payloads"]:
+        for t in p["templates"]:
+            assert not t.get("inverted_from")
+            inv = te.invert_template(dict(t, family=t.get("family") or p["family"]),
+                                     record=p["record_event_id"])
+            if inv["key"] not in loaded:
+                built[inv["key"]] = inv["inverted_from"]
+    assert built == left_out
 
 
 # --------------------------------------------------------------------------

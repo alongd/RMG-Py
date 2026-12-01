@@ -339,9 +339,12 @@ def test_the_cycle_check_is_unchanged(counter, i357, i362, name):
     if name == "i362":
         (row,) = [r for r in rows if r["rows"]]
         assert row["status"] == "ok" and row["bijection_failures"] == 0
-        assert row["temperatures"] > len(_template(after, row["reverse"], [
-            t["key"] for p in after if p["record_event_id"] == row["reverse"]
-            for t in p["templates"] if t["key"][:12] == CHAIN_END_FORWARD[1]][0])["weight"]["T"])
+        # check_cycles names a pair's records by sorted id (forward < reverse), so the
+        # record holding the I-361 forward is whichever of the two holds its key
+        ((rec, key),) = [(p["record_event_id"], t["key"]) for p in after
+                         if p["record_event_id"] in (row["forward"], row["reverse"])
+                         for t in p["templates"] if t["key"][:12] == CHAIN_END_FORWARD[1]]
+        assert row["temperatures"] > len(_template(after, rec, key)["weight"]["T"])
         assert max(row["max_grid_error"], row["max_offgrid_error"]) <= RTOL
 
 

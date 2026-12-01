@@ -21,7 +21,10 @@ The minimal case (PP catalog sha256 ea440fbd..., the pp_table runs' catalog):
 
 The fixture ``fixtures/i357_emitter_gap.json`` is cut from the catalog by
 ``emitter_gap_fixture.py`` (its provenance block names every source and its
-sha256).  The tests use the emitter's own matcher (``_Loaded.matchers``,
+sha256).  It stays cut from the old catalog on purpose: the new catalog
+(e109e1f1...) moves these reverse channels into merged records (I-363 phase 3b),
+and the whole-PP reverse-pairing check covers it (0 unpaired of 108,930).
+The tests use the emitter's own matcher (``_Loaded.matchers``,
 ``loaded_transitions``) and its own check (``derive_weights``, and
 ``_inverse_counts``, the bijection count ``check_cycles`` runs).  The fix
 (I-363) adds to the catalog each own-reverse template's inverted reverse
