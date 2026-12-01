@@ -23,9 +23,11 @@ The fixture ``fixtures/i357_emitter_gap.json`` is cut from the catalog by
 ``emitter_gap_fixture.py`` (its provenance block names every source and its
 sha256).  The tests use the emitter's own matcher (``_Loaded.matchers``,
 ``loaded_transitions``) and its own check (``derive_weights``, and
-``_inverse_counts``, the bijection count ``check_cycles`` runs).  The fix is
-out of scope; ``test_a_correct_check_flags_the_forward_on_the_minimal_donor``
-states what it must do, as a strict xfail.
+``_inverse_counts``, the bijection count ``check_cycles`` runs).  The fix
+(I-363) adds to the catalog each own-reverse template's inverted reverse
+(``add_inverted_reverses``), deferring to every loaded template;
+``test_each_forward_transition_is_undone_exactly_once`` states the property on
+the minimal and the 5-period donor.
 """
 
 import json
@@ -272,15 +274,38 @@ def test_emitter_check_reports_the_forward_paired(fx, counter):
 
 
 # --------------------------------------------------------------------------
-# (c) the property a correct check must have
+# (c) the property the emitted catalog must have (I-363)
 # --------------------------------------------------------------------------
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason=GAP)
-def test_a_correct_check_flags_the_forward_on_the_minimal_donor(fx, matchers, counter):
-    """The forward's transitions on the minimal donor are undone by nothing loaded,
-    so the emitter's check must flag the forward (a ``refused:*`` field on it)."""
-    firings = _firings(fx, matchers, MINIMAL_PERIODS)
-    if not firings or any(f["undo"] for f in firings):
-        # the premise of the property, not the property: never an AssertionError
-        raise RuntimeError(f"the minimal case does not hold: {firings}")
+@pytest.mark.parametrize("periods", [MINIMAL_PERIODS, MINIMAL_PERIODS + 1])
+def test_each_forward_transition_is_undone_exactly_once(fx, matchers, counter, periods):
+    """After the emitter's balance stages (``derive_weights``, then
+    ``add_inverted_reverses``) each transition of the forward is undone by exactly
+    one loaded transition (``_inverse_counts``, every loaded template of the
+    family): on the minimal donor by the forward's inverted reverse, which embeds
+    wherever the forward fired; on the 5-period donor by the catalog's own reverse,
+    to which the inverted reverse defers (1, not 2)."""
+    firings = _firings(fx, matchers, periods)
+    if len(firings) != 2 or any(f["undo"] != (periods > MINIMAL_PERIODS) for f in firings):
+        # the premise (the gap on the minimal donor, none on the longer), not the property
+        raise RuntimeError(f"the {periods}-period case does not hold: {firings}")
     out = te.derive_weights(fx["payloads"], counter=counter)
-    assert _flags(_template(out, FORWARD)), GAP
+    out, _table = te.add_inverted_reverses(out, counter=counter)
+    loaded = te._Loaded(out)
+    entries = loaded.by[(FAMILY, "forward")]
+    ms = loaded.matchers(FAMILY, entries)
+    (fwd,) = [m for e, m in zip(entries, ms)
+              if e["key"][:12] == FORWARD and not e.get("inverted_from")]
+    rows = _rows([fx["probes"]["radical_side"]["smiles"]], 1)
+    rows.update(_rows([_donor(fx, periods)["smiles"]], DONOR_ID0))
+    state = te.melt_state(rows)
+    trs = te.loaded_transitions([fwd], state)
+    assert len(trs) == 2
+    assert te._inverse_counts(loaded, counter, rows, state, trs, {"family": FAMILY},
+                              "forward") == [1, 1]
+    undone_by = {loaded.index[ref].get("inverted_from", {}).get("key", "")[:12] or ref[1][:12]
+                 for ref in te._inverse_partners(loaded, counter, rows, state, trs,
+                                                 {"family": FAMILY}, "forward")}
+    if periods == MINIMAL_PERIODS:
+        assert undone_by == {FORWARD}          # the forward's own inverted reverse
+    else:
+        assert len(undone_by) == 1 and undone_by <= set(REVERSES)

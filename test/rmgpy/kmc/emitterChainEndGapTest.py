@@ -12,8 +12,10 @@ nothing undoes the forward.  With one backbone atom more (acceptor 4 bonds from 
 
 ``derive_weights`` and ``check_cycles`` test the pairing only on the stored
 ``context``/``emitted`` witnesses (long chains), so the gap is never seen.  The
-fix is out of scope; ``test_a_correct_check_flags_the_forward_at_the_chain_end``
-states what it must do, as a strict xfail.
+fix (I-363) adds to the catalog each own-reverse template's inverted reverse
+(``add_inverted_reverses``), deferring to every loaded template;
+``test_each_forward_transition_is_undone_exactly_once`` states the property 3
+and 4 bonds from the chain end and on the long chain.
 
 The fixture ``fixtures/i362_chain_end_gap.json`` holds the four catalog records the
 pair links to (``reverse_of`` and ``derived`` links, closed), verbatim; its
@@ -256,18 +258,41 @@ def test_emitter_check_pairs_the_forward_on_a_long_chain_witness(fx, counter):
 
 
 # --------------------------------------------------------------------------
-# (c) the property a correct check must have
+# (c) the property the emitted catalog must have (I-363)
 # --------------------------------------------------------------------------
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason=GAP)
-def test_a_correct_check_flags_the_forward_at_the_chain_end(fx, loaded, counter):
-    """The forward's transitions at the chain end are undone by nothing loaded, so the
-    emitter's check must flag the forward (a ``refused:*`` field on it)."""
+@pytest.mark.parametrize("smiles, by", [(THREE_BOND, "inverted"), (FOUR_BOND, REVERSE[1]),
+                                        (LONG_CHAIN, REVERSE[1])])
+def test_each_forward_transition_is_undone_exactly_once(fx, loaded, counter, smiles, by):
+    """After the emitter's balance stages (``derive_weights``, then
+    ``add_inverted_reverses``) each transition of the forward is undone by exactly
+    one loaded transition (``_inverse_counts``, every loaded template of the
+    family): 3 bonds from the chain end by the forward's inverted reverse, which
+    embeds wherever the forward fired; 4 bonds from it and on the long chain by the
+    paired reverse, to which the inverted reverse defers (1, not 2).  The payloads
+    are ``_with_witness``'s with the forward's catalog derivation kept (the
+    fixture's primaries carry no thermo, so ``derive_weights`` cannot re-derive it)."""
     _rows3, firings = _firings(loaded, THREE_BOND)
     if len(firings) != 2 or any(f["undo"] or f["inverse_count"] for f in firings):
-        # the premise of the property, not the property: never an AssertionError
+        # the premise of the property, not the property
         raise RuntimeError(f"the chain-end case does not hold: {firings}")
     payloads = _with_witness(fx, LONG_CHAIN)
-    if _partners_on_witness(payloads, counter) != {REVERSE}:
-        raise RuntimeError("the check did not run: the witness pairs nothing")
+    _template(payloads, FORWARD[1])["derived"] = copy.deepcopy(
+        _template(fx["payloads"], FORWARD[1])["derived"])
     out = te.derive_weights(payloads, counter=counter)
-    assert _flags(_template(out, FORWARD[1])), GAP
+    out, _table = te.add_inverted_reverses(out, counter=counter)
+    after = te._Loaded(out)
+    fwd = _matcher(after, FORWARD[1])
+    rows = _rows([smiles], 1)
+    state = te.melt_state(rows)
+    trs = te.loaded_transitions([fwd], state)
+    assert len(trs) == (4 if smiles == LONG_CHAIN else 2)     # two acceptors on the long chain
+    assert te._inverse_counts(after, counter, rows, state, trs, {"family": FAMILY},
+                              "forward") == [1] * len(trs)
+    undone_by = {"inverted" if after.index[ref].get("inverted_from") else ref[1][:12]
+                 for ref in te._inverse_partners(after, counter, rows, state, trs,
+                                                 {"family": FAMILY}, "forward")}
+    assert undone_by == {by}
+    if by == "inverted":
+        (inv,) = [t for p in out for t in p["templates"] if t.get("inverted_from") and
+                  t["inverted_from"]["key"][:12] == FORWARD[1] and t.get("status") == "emitted"]
+        assert inv["inverted_from"]["record"][4:16] == FORWARD[0]
