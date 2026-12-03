@@ -1105,6 +1105,16 @@ class KMCState:
             old_ref = self._ref(atom_uuid)
             new_ref = self._ref(heavy_neighbors[0])
             if old_ref.strand_id == new_ref.strand_id:
+                if old_ref.position != new_ref.position:
+                    strand = self.strands[old_ref.strand_id]
+                    key = next(
+                        key
+                        for key, ref in strand.atom_refs.items()
+                        if ref.uuid == atom_uuid
+                    )
+                    strand.atom_refs[key] = self._moved_ref(
+                        old_ref, old_ref.strand_id, new_ref.position
+                    )
                 continue
             old_strand, new_strand = (
                 self.strands[old_ref.strand_id],
