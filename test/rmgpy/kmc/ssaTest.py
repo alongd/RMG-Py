@@ -97,13 +97,40 @@ def _git_head(path):
     ).strip()
 
 
+# Full-catalogue record count per real PS artifact, keyed by the artifact file's
+# SHA256 (its content-addressed stem). 0883a129... is the I-038 artifact the
+# 14,998 pin of e182b22b5 was written against (named in 68743e49b,
+# test/rmgpy/kmc/fixtures/I038_incremental_propensity.md:27); d3d66ea2... is
+# the v03 recompile-fix5 artifact.
+FULL_CATALOGUE_RECORD_COUNTS = {
+    "0883a1292e20708a17ee8dc7960cf5648b354e0c24ce3373dee83813cea85c9d": 14_998,
+    "d3d66ea27d8b27a72e98c4597c6004b6668dcb6a6af451cddbaddeb7411dfe11": 27_790,
+}
+
+
+def _check_full_catalogue_record_count(artifact_sha256, records):
+    """Fail in one line, never printing ``records``, unless the count is pinned."""
+    n = len(records)
+    expected = FULL_CATALOGUE_RECORD_COUNTS.get(artifact_sha256)
+    if expected is None:
+        pytest.fail(
+            f"no pinned record count for artifact {artifact_sha256}", pytrace=False
+        )
+    if n != expected:
+        pytest.fail(
+            f"artifact {artifact_sha256} has {n} records, pinned {expected}",
+            pytrace=False,
+        )
+
+
 @pytest.fixture(scope="session")
-def real_ps_artifact():
+def real_ps_artifact_entry():
+    """Return ``(sha256, artifact)``; the hash is the verified file stem."""
     from cache_provenance import supplied_artifact
 
     supplied = supplied_artifact()
     if supplied:
-        return supplied[1]
+        return supplied[0].stem, supplied[1]
     cache_key = f"{_git_head(REPO_ROOT)}-{_git_head(REAL_DATABASE_PATH)}-{compiler_source_hash()}"
     cache_dir = REAL_CACHE_ROOT / cache_key
     cache_dir.mkdir(parents=True, exist_ok=True)
@@ -141,7 +168,17 @@ def real_ps_artifact():
     assert hashlib.sha256(payload).hexdigest() == artifacts[0].stem
     artifact = json.loads(payload)
     validate_artifact(artifact)
-    return artifact
+    return artifacts[0].stem, artifact
+
+
+@pytest.fixture(scope="session")
+def real_ps_artifact(real_ps_artifact_entry):
+    return real_ps_artifact_entry[1]
+
+
+@pytest.fixture(scope="session")
+def real_ps_artifact_sha256(real_ps_artifact_entry):
+    return real_ps_artifact_entry[0]
 
 
 @pytest.fixture(scope="session")
@@ -1312,15 +1349,35 @@ def test_incremental_met_replay_invalidates_temperature_and_bound(
     )
 
 
+def test_full_catalogue_record_count_is_keyed_by_artifact_hash():
+    records = ("RECORD-SENTINEL",) * 3
+    unknown_hash = "f" * 64
+    with pytest.raises(pytest.fail.Exception) as unknown:
+        _check_full_catalogue_record_count(unknown_hash, records)
+    assert str(unknown.value) == f"no pinned record count for artifact {unknown_hash}"
+    assert unknown.value.pytrace is False
+
+    pinned_hash = "d3d66ea27d8b27a72e98c4597c6004b6668dcb6a6af451cddbaddeb7411dfe11"
+    with pytest.raises(pytest.fail.Exception) as mismatch:
+        _check_full_catalogue_record_count(pinned_hash, records)
+    assert str(mismatch.value) == f"artifact {pinned_hash} has 3 records, pinned 27790"
+    assert mismatch.value.pytrace is False
+    assert "RECORD-SENTINEL" not in str(mismatch.value)
+
+    _check_full_catalogue_record_count(pinned_hash, ("RECORD-SENTINEL",) * 27_790)
+    old_hash = "0883a1292e20708a17ee8dc7960cf5648b354e0c24ce3373dee83813cea85c9d"
+    _check_full_catalogue_record_count(old_hash, ("RECORD-SENTINEL",) * 14_998)
+
+
 @slow
 @pytest.mark.parametrize(
     "seed,pristine", ((8_013_700, False), (8_013_701, False), (35_000_002, True))
 )
 def test_incremental_full_catalogue_bit_identical_2000_events(
-    real_ps_artifact, independent_state_oracle, seed, pristine
+    real_ps_artifact, real_ps_artifact_sha256, independent_state_oracle, seed, pristine
 ):
     records = tuple(EventRecord.from_dict(data) for data in real_ps_artifact["records"])
-    assert len(records) == 14_998
+    _check_full_catalogue_record_count(real_ps_artifact_sha256, records)
     if pristine:
         state, _, volume = _mixed_pristine_melt_state(
             real_ps_artifact, independent_state_oracle
