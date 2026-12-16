@@ -12,6 +12,7 @@ two templates that make branches.
 """
 
 import base64
+import hashlib
 import json
 import math
 import zlib
@@ -144,6 +145,22 @@ def test_the_command_line_writes_the_table_beside_the_catalog(tmp_path, capsys):
     table = json.loads((tmp_path / "pe.catalog.kernel_rates.json").read_text())
     assert table["schema"] == kr_.SCHEMA and "homolysis:substrate=chain" in table["kernels"]
     assert "written" in capsys.readouterr().out
+
+
+def test_the_command_line_records_the_catalog_files_sha256_and_absolute_path(tmp_path, monkeypatch):
+    """I-371: the table names the catalog file it was built from, by the sha256 of its bytes and
+    its absolute path (given relative on the command line)."""
+    catalog = tmp_path / "pe.catalog.json"
+    catalog.write_text(json.dumps(pe_catalog()))
+    monkeypatch.chdir(tmp_path)
+    out = tmp_path / "table.json"
+    code = kr_.main([str(FIXTURES / "i213_pe_toy_deck.py"), "pe.catalog.json", "--temperature", "700",
+                     "--out", str(out)])
+    assert code == 0
+    record = json.loads(out.read_text())["catalog"]
+    assert record["sha256"] == hashlib.sha256(catalog.read_bytes()).hexdigest()
+    assert record["path"] == str(catalog.resolve())
+    assert Path(record["path"]).is_absolute()
 
 
 def test_a_catalog_of_another_chemistry_is_refused(tmp_path, capsys):

@@ -5666,9 +5666,15 @@ def produce(deck_path, *, checkout, temperature: float, end: float, snapshots: i
     # a copolymer table's named limitations (limited:composition_drift): what one pool cannot follow
     for limitation in ((facts.get("kernels") or {}).get("record") or {}).get("limitations") or ():
         flags[limitation["name"]] = limitation
+    if kernel_source is None:
+        catalog_records = [{"path": str(p), "sha256": _sha256(Path(p).read_bytes())} for p in catalogs]
+    else:
+        # the table's catalog record as it stands; a table older than I-371 has no sha256 or path (null)
+        record = kernel_source["table"].get("catalog") or {}
+        catalog_records = [{**record, "path": record.get("path"), "sha256": record.get("sha256")}]
     manifest = {"schema": SCHEMA, "status": "written", "mode": mode,
                 "deck": {"path": deck.path, "sha256": deck.sha256, **deck.digests()},
-                "catalogs": [{"path": str(p), "sha256": _sha256(Path(p).read_bytes())} for p in catalogs],
+                "catalogs": catalog_records,
                 "family_check": family, "temperature_K": temperature, "times_s": times,
                 "mom_checkout": checkout_identity(checkout), "input_sha256": _sha256(text.encode()),
                 "facts": facts, "flags": flags}

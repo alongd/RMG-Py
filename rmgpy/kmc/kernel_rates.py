@@ -2723,10 +2723,14 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     try:
         deck = kr.read_deck(args.deck)
-        doc = json.loads(Path(args.catalog).read_text())
+        raw = Path(args.catalog).read_bytes()
+        doc = json.loads(raw)
         run = json.loads(Path(args.run).read_text()) if args.run else None
         table = kernel_rates(doc, deck.spec, args.temperature, run=run,
                              allow_unbound=args.allow_unbound_catalog)
+        # the catalog file itself, by the sha256 of the bytes parsed above (I-371)
+        table["catalog"]["sha256"] = hashlib.sha256(raw).hexdigest()
+        table["catalog"]["path"] = str(Path(args.catalog).resolve())
     except (KernelRatesError, kr.RunError, OSError, ValueError) as error:
         print(f"refused: {error}", file=sys.stderr)
         return 2

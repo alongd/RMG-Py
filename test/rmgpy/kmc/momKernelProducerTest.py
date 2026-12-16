@@ -184,6 +184,34 @@ def test_kernel_mode_writes_a_kernel_only_input(setup):
     assert {"kernels", "kernel_phi", "kernel_volume"} <= names
 
 
+def test_kernel_mode_records_the_tables_catalog_in_catalogs(setup):
+    """I-371: kernel mode's one catalogs[] entry is the table's catalog record, under the
+    member names family mode uses (path, sha256)."""
+    doc = table()
+    doc["catalog"] = dict(doc["catalog"], sha256="ab" * 32, path="/synthetic/pe.catalog.json")
+    copy = setup["tmp"] / "table_with_sha.json"
+    copy.write_text(json.dumps(doc))
+    manifest = produce_kernels(setup, setup["tmp"] / "out", kernel_rates=str(copy))
+    assert len(manifest["catalogs"]) == 1
+    (entry,) = manifest["catalogs"]
+    assert entry["sha256"] == "ab" * 32
+    assert entry["path"] == "/synthetic/pe.catalog.json"
+    assert entry["chemistry_sha256"] == doc["catalog"]["chemistry_sha256"]
+    written = json.loads((setup["tmp"] / "out" / "producer.json").read_text())
+    assert written["catalogs"] == manifest["catalogs"]
+
+
+def test_kernel_mode_writes_a_null_sha256_for_a_table_without_one(setup):
+    """I-371: a table written before the catalog sha256 existed is read, not refused; its entry
+    says the sha256 and path are unknown rather than computing one."""
+    assert "sha256" not in table()["catalog"]
+    manifest = produce_kernels(setup, setup["tmp"] / "out")
+    assert len(manifest["catalogs"]) == 1
+    assert manifest["catalogs"][0]["sha256"] is None
+    assert manifest["catalogs"][0]["path"] is None
+    assert manifest["catalogs"][0]["chemistry_sha256"] == table()["catalog"]["chemistry_sha256"]
+
+
 def test_kernel_mode_writes_no_families(setup):
     with pytest.raises(mp.ProducerError, match="kernel mode writes no families"):
         produce_kernels(setup, setup["tmp"] / "out", families=["toy_homolysis"])
