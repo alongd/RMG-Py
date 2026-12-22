@@ -389,9 +389,12 @@ def restored(disproportionation):
                 continue
             assert t["refusal"]["status"] == "refused:non_transferable"
             row, _locality = rerun[t["key"][:16]]
-            rows = [row if x["label"] == row["label"] else x for x in t["locality"]["rows"]]
+            # the re-run row as emit_candidate stores it: its witness lives in the maps
+            fresh = {k: v for k, v in row.items() if k != "witness"}
+            rows = [fresh if x["label"] == row["label"] else x for x in t["locality"]["rows"]]
             assert not [x for x in rows if (x.get("orbit") or {}).get("problem")]
             assert t["locality"]["accepted"]
+            t["locality"]["rows"] = rows
             t["status"], t["refusal"] = "emitted", None
             t["orbit_waiver"] = te.orbit_waiver(rows, t["status"])
         p["status"], p["refusal"] = te.record_status(p["templates"])
