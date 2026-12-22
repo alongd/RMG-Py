@@ -1782,7 +1782,24 @@ def emit_candidate(cand, *, record, family, direction, pathway, cpath, reverse, 
             "reason": f"log10 w spread {worst:.4g} > {LOCALITY_TOLERANCE_LOG10}"})
     else:
         entry.update(status="emitted", refusal=None)
+    waiver = orbit_waiver(rows, entry["status"])
+    if waiver is not None:
+        entry["orbit_waiver"] = waiver
     return entry
+
+
+def orbit_waiver(rows, status) -> Optional[dict]:
+    """The template's flag for a class emitted by ``RMG_ALIKE_RULE`` (None:
+    none of its rows needed it, or the template is not emitted): the rule,
+    the node RMG reads every transition at, and the locality rows whose
+    channel is not one orbit."""
+    waived = [r for r in rows if (r.get("orbit") or {}).get("rmg_alike")]
+    if status != "emitted" or not waived:
+        return None
+    nodes = sorted({tuple(r["orbit"]["node"]) for r in waived})
+    if len(nodes) != 1:
+        raise EmissionError(f"one template's waived rows read different nodes: {nodes}")
+    return {"rule": "rmg_alike", "node": list(nodes[0]), "rows": [r["label"] for r in waived]}
 
 
 def depository_row(family, reactant_rows, product_rows) -> Optional[dict]:
@@ -1898,9 +1915,16 @@ def witness_row(template, witness, *, label, vector, family, direction, pathway,
     w = weight_table(result.temperatures, result.k, result.ssa_multiplier, count.matcher)
     if True:
         # transferability: the channel's T_ch transitions share one weight, so
-        # they must be one orbit of the reactants' automorphism group
-        row["orbit"] = {"transitions": len(inside),
-                        "problem": channel_orbit_problem(r, [tr for tr, _k in inside])}
+        # they must be one orbit of the reactants' automorphism group, or be
+        # rated alike by RMG itself (``RMG_ALIKE_RULE``)
+        orbit = channel_orbit_problem(r, [tr for tr, _k in inside])
+        row["orbit"] = {"transitions": len(inside), "problem": orbit}
+        if orbit is not None and rmg_alike_problem(
+                lambda: counter.moves(family, molecules_of(r), direction),
+                [k for _tr, k in inside], pathway,
+                (result.provenance or {}).get("selection")) is None:
+            row["orbit"].update(problem=None, automorphism=orbit, rmg_alike=RMG_ALIKE_RULE,
+                                node=list(pathway))
     row.update(status="ok", T=list(result.temperatures), k=list(result.k),
                ssa=result.ssa_multiplier, w=w,
                witness={"r": rows_json(r), "p": rows_json(p)},
@@ -2334,6 +2358,46 @@ def channel_orbit_problem(rows, transitions) -> Optional[str]:
     on the witness reactants ``rows``, each in the resonance form it was matched in."""
     return orbit_problem(rows, [tr.edits for tr in transitions],
                          [(tr.form_bonds, tr.form_radicals) for tr in transitions])
+
+
+RMG_ALIKE_RULE = (
+    "a channel whose transitions are not one orbit of the witness's automorphism group is still "
+    "transferable when RMG itself rates every transition alike: each transition's mapped product "
+    "is reached, in the count's direction, only by RMG moves reading the record's node, and the "
+    "row's rate is that node's estimate (or its reference-thermo reverse); the transitions share "
+    "reactant and product species, so RMG makes them one reaction whose degeneracy counts each "
+    "once at the one node rate, and w = ssa * k / T_ch is each transition's own rate")
+
+
+def rmg_alike_problem(moves, keys, pathway, selection) -> Optional[str]:
+    """Why RMG's own rate does not give each of a channel's transitions the
+    same rate (None: it does; ``RMG_ALIKE_RULE``).  ``moves``: a callable
+    giving RMG's moves on the witness reactants in the count's direction
+    (``RmgCounter.moves``), called only after the rate and pathway checks
+    pass; ``keys``: the mapped product keys of the channel's transitions;
+    ``pathway``: the count's node filter (``count_pathway``); ``selection``:
+    the row's rate selection.  A rate RMG gives the whole reaction (a library
+    or other non-estimate rate), and a count that reads no node of its own
+    (no pathway, or one read through the inverse), are never alike.  Nodes
+    are compared by identity, never by rate: two nodes with equal numbers are
+    still two nodes."""
+    if rate_kind(selection) != "estimate":
+        return (f"the rate ({(selection or {}).get('kind')!r}) is not a family node's estimate: "
+                "RMG rates the whole reaction, not each transition")
+    if pathway is None or isinstance(pathway, InversePathway):
+        return "the count reads no node of its own on these reactants"
+    keyset, nodes = set(keys), defaultdict(set)
+    for m in moves():
+        if m.status in ("kept", "unchanged_species") and m.products is not None \
+                and m.template is not None:
+            k = rm.product_key(m)
+            if k in keyset:
+                nodes[k].add(tuple(m.template))
+    for i, k in enumerate(keys):
+        if nodes.get(k) != {tuple(pathway)}:
+            return (f"transition {i} is read by RMG at node(s) {sorted(nodes.get(k, ()))}, "
+                    f"not only at the record's {tuple(pathway)}")
+    return None
 
 
 def _grid_problem(a, b) -> Optional[str]:
