@@ -206,3 +206,93 @@ def test_an_emitted_template_without_a_locality_table_is_an_emission_error(augme
     next(t for t in p["templates"] if not t.get("inverted_from")).pop("locality")
     with pytest.raises(te.EmissionError):
         te.validate_payload(te.finish(p))
+
+
+# --------------------------------------------------------------------------
+# I-392: every field the loader reads is part of the validated contract
+# --------------------------------------------------------------------------
+def _inverse_of(p):
+    return next(t for t in p["templates"] if t.get("inverted_from"))
+
+
+def _drop(path):
+    def mutate(inv):
+        *head, last = path
+        node = inv
+        for k in head:
+            node = node[k]
+        node.pop(last)
+    return mutate
+
+
+def _set(path, value):
+    def mutate(inv):
+        *head, last = path
+        node = inv
+        for k in head:
+            node = node[k]
+        node[last] = value
+    return mutate
+
+
+RECIPROCAL_CASES = {
+    "primary.record missing": (_drop(["derived", "primary", "record"]), "record"),
+    "counts_ratio missing": (_drop(["derived", "counts_ratio"]), "counts_ratio"),
+    "ssa_ratio missing": (_drop(["derived", "ssa_ratio"]), "ssa_ratio"),
+    "thermo missing": (_drop(["derived", "thermo"]), "thermo"),
+    "counts.inverted empty": (_set(["counts", "inverted"], {}), "counts.inverted"),
+}
+for _field in ("counts_ratio", "ssa_ratio"):
+    for _label, _bad in (("zero", 0.0), ("negative", -1.0), ("inf", float("inf")),
+                         ("nan", float("nan")), ("string", "1.0")):
+        RECIPROCAL_CASES[f"{_field} {_label}"] = (_set(["derived", _field], _bad), _field)
+
+
+def _mutated(payload, mutate):
+    # json round-trip keeps nan/inf (Python json allows them); finish re-seals, so
+    # the sha256 check cannot be what raises
+    p = json.loads(json.dumps(payload))
+    mutate(_inverse_of(p))
+    return te.finish(p)
+
+
+@pytest.mark.parametrize("case", sorted(RECIPROCAL_CASES))
+def test_an_incomplete_inverted_contract_is_an_emission_error(augmented, case):
+    """A reciprocal inverted reverse missing a field ``loaded_templates`` or
+    ``weight_at`` reads, or carrying a zero, negative, non-finite or non-numeric
+    ratio, is an ``EmissionError`` naming the field (before I-392 it validated,
+    then the loader raised a bare ``KeyError``)."""
+    mutate, field = RECIPROCAL_CASES[case]
+    p = _mutated(augmented, mutate)
+    with pytest.raises(te.EmissionError, match=field.replace(".", r"\.")):
+        te.validate_payload(p)
+
+
+@pytest.fixture(scope="module")
+def same_side():
+    """The ``augmented`` record with a same-side inverted reverse
+    (``_same_side_inverse``: ``scale`` only, as ``_inverted_weight`` writes for a
+    derived forward) in place of the reciprocal one."""
+    payloads = _fixture()
+    (p,) = [p for p in payloads if p["record_event_id"].startswith("evt_d89ab32993d5")]
+    (src_p,) = [q for q in payloads if q["record_event_id"] == p["reverse_of"]]
+    forward = dict(next(t for t in src_p["templates"] if t["key"].startswith(FORWARD_KEY)),
+                   family=FAMILY)
+    rid = src_p["record_event_id"]
+    inv = _same_side_inverse(forward, rid, [{"record": rid, "key": forward["key"]}])
+    out = json.loads(json.dumps(p))
+    out["templates"].append(inv)
+    return te.finish(out)
+
+
+def test_a_same_side_inverted_reverse_validates(same_side):
+    inv = _inverse_of(same_side)
+    assert set(inv["derived"]) == {"primary", "scale", "rule"}
+    te.validate_payload(same_side)
+
+
+@pytest.mark.parametrize("bad", [0.0, -1.0, float("inf"), float("nan"), "1.0"])
+def test_a_same_side_inverted_reverse_with_a_bad_scale_is_an_emission_error(same_side, bad):
+    p = _mutated(same_side, _set(["derived", "scale"], bad))
+    with pytest.raises(te.EmissionError, match="scale"):
+        te.validate_payload(p)
