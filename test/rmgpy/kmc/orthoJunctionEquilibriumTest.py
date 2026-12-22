@@ -23,6 +23,11 @@ DATABASE_PATH = Path(
 )
 GRID = (600.0, 800.0)
 
+pytestmark = pytest.mark.skipif(
+    not (DATABASE_PATH / "input" / "thermo").is_dir(),
+    reason=f"needs the RMG database at {DATABASE_PATH}",
+)
+
 
 def slow(test_function):
     """Mark a test slow and skip it unless ``RMG_KMC_SLOW=1``."""
