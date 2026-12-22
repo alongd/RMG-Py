@@ -2124,9 +2124,21 @@ def validate_payload(payload: dict) -> None:
                     not o["reaction"]["reactants"] or not o["reaction"]["products"]:
                 raise EmissionError("a depository override needs a reaction and a finite, "
                                     "positive weight")
-        loc = t["locality"]
-        if not loc["accepted"] or loc["max_spread_log10"] > LOCALITY_TOLERANCE_LOG10:
-            raise EmissionError("an emitted template without an accepted locality table")
+        if t.get("inverted_from") is not None:
+            # an inverted reverse (INVERTED_RULE) has no witnesses of its own: its
+            # weight is its forward's by detailed balance, so it carries its
+            # forward, its derivation and its counts in place of a locality table
+            src, d = t["inverted_from"] or {}, t.get("derived") or {}
+            if not src.get("key") or not (d.get("primary") or {}).get("key") or \
+                    "inverted" not in (t.get("counts") or {}):
+                raise EmissionError("an inverted reverse needs its forward, its derivation and "
+                                    "its counts")
+        else:
+            loc = t.get("locality")
+            if not isinstance(loc, dict) or not loc.get("accepted") or \
+                    loc.get("max_spread_log10") is None or \
+                    loc["max_spread_log10"] > LOCALITY_TOLERANCE_LOG10:
+                raise EmissionError("an emitted template without an accepted locality table")
         counts = (t.get("counts") or {}).get("context") or {}
         if counts and counts.get("matcher") != counts.get("rmg"):
             raise EmissionError("an emitted template with unequal counts")
