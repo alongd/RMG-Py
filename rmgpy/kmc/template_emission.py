@@ -2133,6 +2133,20 @@ def validate_payload(payload: dict) -> None:
                     "inverted" not in (t.get("counts") or {}):
                 raise EmissionError("an inverted reverse needs its forward, its derivation and "
                                     "its counts")
+            # every field the loader and weight_at read: the primary's record, and
+            # scale (a same-side copy) or the reciprocal form's ratios and thermo
+            if not d["primary"].get("record"):
+                raise EmissionError("an inverted reverse needs derived.primary.record")
+            for field in (("scale",) if "scale" in d else ("counts_ratio", "ssa_ratio")):
+                x = d.get(field)
+                if isinstance(x, bool) or not isinstance(x, (int, float)) or \
+                        not math.isfinite(x) or x <= 0:
+                    raise EmissionError(f"an inverted reverse needs a finite, positive "
+                                        f"derived.{field}, not {x!r}")
+            if "scale" not in d and not d.get("thermo"):
+                raise EmissionError("an inverted reverse needs derived.thermo")
+            if not t["counts"]["inverted"]:
+                raise EmissionError("an inverted reverse needs a non-empty counts.inverted")
         else:
             loc = t.get("locality")
             if not isinstance(loc, dict) or not loc.get("accepted") or \

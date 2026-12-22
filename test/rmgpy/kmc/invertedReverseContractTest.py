@@ -243,14 +243,12 @@ RECIPROCAL_CASES = {
     "counts.inverted empty": (_set(["counts", "inverted"], {}), "counts.inverted"),
 }
 for _field in ("counts_ratio", "ssa_ratio"):
-    for _label, _bad in (("zero", 0.0), ("negative", -1.0), ("inf", float("inf")),
-                         ("nan", float("nan")), ("string", "1.0")):
+    for _label, _bad in (("zero", 0.0), ("negative", -1.0), ("string", "1.0")):
         RECIPROCAL_CASES[f"{_field} {_label}"] = (_set(["derived", _field], _bad), _field)
 
 
 def _mutated(payload, mutate):
-    # json round-trip keeps nan/inf (Python json allows them); finish re-seals, so
-    # the sha256 check cannot be what raises
+    # finish re-seals, so the sha256 check cannot be what raises
     p = json.loads(json.dumps(payload))
     mutate(_inverse_of(p))
     return te.finish(p)
@@ -291,8 +289,23 @@ def test_a_same_side_inverted_reverse_validates(same_side):
     te.validate_payload(same_side)
 
 
-@pytest.mark.parametrize("bad", [0.0, -1.0, float("inf"), float("nan"), "1.0"])
+@pytest.mark.parametrize("bad", [0.0, -1.0, "1.0"])
 def test_a_same_side_inverted_reverse_with_a_bad_scale_is_an_emission_error(same_side, bad):
     p = _mutated(same_side, _set(["derived", "scale"], bad))
     with pytest.raises(te.EmissionError, match="scale"):
+        te.validate_payload(p)
+
+
+@pytest.mark.parametrize("field", ["counts_ratio", "ssa_ratio"])
+@pytest.mark.parametrize("bad", [float("inf"), float("nan")])
+def test_a_non_finite_ratio_cannot_be_sealed(augmented, field, bad):
+    """A non-finite ratio never reaches the contract check: the canonical JSON
+    the seal hashes refuses it, in ``finish`` and in ``validate_payload``'s seal
+    check alike (``validate_payload`` still refuses one, for a caller that
+    bypasses the seal)."""
+    p = json.loads(json.dumps(augmented))
+    _inverse_of(p)["derived"][field] = bad
+    with pytest.raises(ValueError, match="JSON compliant"):
+        te.finish(p)
+    with pytest.raises(ValueError, match="JSON compliant"):
         te.validate_payload(p)
