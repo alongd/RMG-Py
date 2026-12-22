@@ -3914,7 +3914,10 @@ def check_cycles(payloads, *, counter, kc, complete: bool = True, rtol: float = 
     pair that fails only for templates a class overlap refused (its reverse
     record loads nothing because of them, or a witness has loaded
     transitions once they load again) is ``refused:class_overlap``, by name;
-    so are the templates it refuses.  Returns (new payloads, one row per
+    so are the templates it refuses.  Each round's refusals drop the
+    deferrals to the refused templates from the templates that still load
+    (``prune_deferrals``), so the next round, and the loaded catalog, read
+    only loaded templates.  Returns (new payloads, one row per
     reciprocal record pair)."""
     out = [json.loads(canonical_json(p)) for p in payloads]
     by_record = {p.get("record_event_id"): i for i, p in enumerate(out)}
@@ -4154,6 +4157,7 @@ def check_cycles(payloads, *, counter, kc, complete: bool = True, rtol: float = 
                 t.pop("merged_into", None)
                 t.pop("covered_by", None)
                 changed.add(i)
+        changed |= prune_deferrals(out)
         for i in sorted(changed):
             out[i]["status"], out[i]["refusal"] = record_status(out[i]["templates"])
             out[i] = finish(out[i])
@@ -4163,6 +4167,33 @@ def check_cycles(payloads, *, counter, kc, complete: bool = True, rtol: float = 
                 final[pair] = row
             return out, [final[k] for k in sorted(final)]
     raise EmissionError(f"the cycle check did not settle in {max_rounds} rounds")
+
+
+def prune_deferrals(payloads) -> set:
+    """Drop from every loaded template's ``defers_to`` the templates that no
+    longer load (``check_cycles`` refused them), in place; a template left
+    deferring to nothing loses the field.  A deferral says "a transition that
+    template also makes is theirs"; a refused template makes none, so the
+    deferring template (an inverted reverse, ``INVERTED_RULE``, or the reversed
+    side of a deduplicated class, ``DEDUPLICATION_RULE``) makes it, and
+    ``loaded_templates`` loads the catalog.  Returns the indices of the payloads
+    changed (the cycle check runs another round on them)."""
+    live = {(p.get("record_event_id"), t["key"]) for p in payloads
+            for t in p.get("templates", []) if t.get("status") == "emitted"}
+    changed = set()
+    for i, p in enumerate(payloads):
+        for t in p.get("templates", []):
+            if t.get("status") != "emitted" or not t.get("defers_to"):
+                continue
+            kept = [d for d in t["defers_to"] if (d["record"], d["key"]) in live]
+            if len(kept) == len(t["defers_to"]):
+                continue
+            if kept:
+                t["defers_to"] = kept
+            else:
+                t.pop("defers_to")
+            changed.add(i)
+    return changed
 
 
 # a pair refused for a reason the catalog names, not a balance failure:
