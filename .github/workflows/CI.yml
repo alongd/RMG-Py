@@ -52,6 +52,9 @@ env:
   # if running on RMG-Py but requiring changes on an un-merged branch of RMG-database, replace
   # main with the name of the branch
   RMG_DATABASE_BRANCH: main
+  # fork only: commit of alongd/RMG-database that the tests use. Remove it and restore the clone of
+  # the official main before an upstream pull request. (RMG_DATABASE_BRANCH still serves the Docker job.)
+  RMG_DATABASE_COMMIT: ef58339bbfa9476ca3bcf4895556f617f17cb6f0
   # RMS branch to use for ReactionMechanismSimulator installation
   RMS_BRANCH: for_rmg
   # RMS mode used for install_rms.sh
@@ -98,10 +101,14 @@ jobs:
           conda list
 
       # Clone RMG-database
+      # fork only: restore the clone of the official main before an upstream pull request
       - name: Clone RMG-database
         run: |
+          set -e  # the job shell has no -e, so a failed checkout would otherwise pass
           cd ..
-          git clone -b $RMG_DATABASE_BRANCH https://github.com/ReactionMechanismGenerator/RMG-database.git
+          git clone https://github.com/alongd/RMG-database.git
+          git -C RMG-database checkout --detach "$RMG_DATABASE_COMMIT"
+          echo "RMG_DATABASE_PATH=$(pwd)/RMG-database" >> "$GITHUB_ENV"
 
       # RMG build step
       - run: make install
@@ -123,6 +130,9 @@ jobs:
 
       # non-regression testing
       - name: Run Unit, Functional, and Database Tests
+        # fork only: some kMC tests compile for hours. Remove this limit when you restore the
+        # official main, before an upstream pull request.
+        timeout-minutes: 60
         run: make test-all
 
   regression-test:
@@ -159,10 +169,14 @@ jobs:
           conda list
 
       # Clone RMG-database
+      # fork only: restore the clone of the official main before an upstream pull request
       - name: Clone RMG-database
         run: |
+          set -e  # the job shell has no -e, so a failed checkout would otherwise pass
           cd ..
-          git clone -b $RMG_DATABASE_BRANCH https://github.com/ReactionMechanismGenerator/RMG-database.git
+          git clone https://github.com/alongd/RMG-database.git
+          git -C RMG-database checkout --detach "$RMG_DATABASE_COMMIT"
+          echo "RMG_DATABASE_PATH=$(pwd)/RMG-database" >> "$GITHUB_ENV"
 
       # RMG build step
       - run: make install
