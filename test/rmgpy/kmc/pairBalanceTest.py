@@ -170,12 +170,48 @@ def test_archived_para_pair_emitted_by_the_compiler_is_balanced():
     assert reverse.rate_source["pair_balance"]["role"] == "derived"
 
 
-def test_archived_ortho_pairs_emitted_by_the_compiler_are_balanced_without_the_factor_2():
+def test_archived_ortho_reverses_are_balanced_against_the_summed_labelled_captures():
+    """Each labelled J_ortho reverse is k_f,total/Kc; the captures keep their half rates.
+
+    S6 and S7 each make one microstate of the ortho junction, and each junction
+    returns only through its own labelled reverse, so the species balance is
+    (k_S6 + k_S7)/k_r = Kc for every labelled reverse.
+    """
     records = _junction_compiler(_Provider())._ortho_junction_records({})
     assert len(records) == 4
-    for forward, reverse in (records[0:2], records[2:4]):
-        assert _convention_error(forward, reverse) <= 1e-12
+    forwards, reverses = records[0::2], records[1::2]
+    assert [r.orientation for r in reverses] == ["reversed", "reversed"]
+    total = [math.fsum(rates) for rates in zip(*(f.k_table["k"] for f in forwards))]
+    for forward, reverse in zip(forwards, reverses):
         assert forward.degeneracy == 1.0
+        assert forward.k_table["k"] == pytest.approx([k / 2.0 for k in total], rel=1e-15)
+        assert reverse.reverse_of == forward.event_id
+        for t, k_total, k_r in zip(GRID, total, reverse.k_table["k"]):
+            assert k_total / k_r == pytest.approx(_kc(t), rel=1e-12)
+        # per record, the labelled pair carries half the species Kc
+        for t, k_f, k_r in zip(GRID, forward.k_table["k"], reverse.k_table["k"]):
+            assert k_f / k_r == pytest.approx(_kc(t) / 2.0, rel=1e-12)
+        note = reverse.rate_source["pair_balance"]
+        assert note["role"] == "derived"
+        assert note["forward_total_k"] == pytest.approx(total, rel=1e-15)
+        assert reverse.rate_source["reference"] == "k_forward_total / Kc"
+
+
+def test_split_forward_total_derives_and_checks_the_species_balance():
+    """``forward_total`` gives k_d = forward_total/Kc and refuses a total below the primary."""
+    k_f = [1.0e7, 2.0e7, 3.0e7]
+    primary, partner = _pair(["[CH3]", "CC"], ["CCCC"], k_f, [1.0] * 3)
+    total = [3.0 * k for k in k_f]
+    _, partner2 = compiler_module.balance_reciprocal_pair(
+        primary, partner, _Provider(), GRID, forward_total=total
+    )
+    assert partner2.k_table["k"] == pytest.approx(
+        [k / _kc(t) for k, t in zip(total, GRID)], rel=1e-14
+    )
+    with pytest.raises(ValueError, match="does not contain the primary"):
+        compiler_module.balance_reciprocal_pair(
+            primary, partner, _Provider(), GRID, forward_total=[k / 2.0 for k in k_f]
+        )
 
 
 def test_finite_huge_kc_does_not_overflow_the_ssa_scaling():

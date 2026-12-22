@@ -1941,6 +1941,100 @@ def template_payload(cut: CutTemplate, witness=None, window_atoms=None) -> dict:
             "whole_species": cut.whole_species, "maps": maps, "window": window}
 
 
+# ---------------------------------------------------------------------------
+# I-363: the inverted reverse of an own-reverse template
+# ---------------------------------------------------------------------------
+INVERTED_RULE = (
+    "every loaded template of an own-reverse family loads with its inverted reverse: its own "
+    "executable inverted (bond orders before <-> after, each edited atom's attributes <-> its "
+    "final ones, the participants re-split on the product side, canonical atom order), the "
+    "forward's own window on its product, which embeds wherever the forward fired; it defers "
+    "to every loaded template of its family and direction (defers_to), so it fires only where "
+    "none of them makes the same transition; inverted_from names its forward")
+INVERTED_DERIVED_RULE = (
+    "inverted reverse of a primary forward: w = w_forward(T) * (N_F / N_I) / (ssa_ratio * "
+    "Kc(T)), the forward's own stored thermo form, N_F and N_I the forward's and the inverted "
+    "reverse's channel transitions on the forward's stored witness and its product")
+SAME_SIDE_RULE = (
+    "inverted reverse of a derived forward (same-side copy): w = w_primary(T) * scale, scale = "
+    "counts_ratio_forward * N_F / N_I (N_F and N_I the forward's and the inverted reverse's "
+    "channel transitions on the forward's stored witness and its product); the forward runs "
+    "its primary's reverse, so the inverted reverse runs the primary's direction and balances "
+    "the forward exactly at every T with no Kc")
+INVERTED_REFUSAL = "refused:inverted_reverse"
+
+
+def canonical_executable(executable) -> dict:
+    """``executable`` (atoms, bonds, participants) in ``cut_template``'s canonical
+    atom order and participant numbering (``_canonical_order`` over the
+    executable labels; no metadata), so that equal executables get one key."""
+    atoms, n = executable["atoms"], len(executable["atoms"])
+    participants = executable["participants"]
+    edges = {(i, j): json.dumps([x, y]) for i, j, x, y in executable["bonds"]}
+    best = None
+    for perm in ([(0,)] if participants == 1 else [(0, 1), (1, 0)]):
+        labels = [json.dumps(dict(a, participant=perm[a["participant"]]), sort_keys=True)
+                  for a in atoms]
+        order, ser = _canonical_order(n, labels, [""] * n, edges)
+        if best is None or ser < best[0]:
+            best = (ser, perm, order)
+    _ser, perm, order = best
+    pos = {v: k for k, v in enumerate(order)}
+    return {"atoms": [dict(atoms[v], participant=perm[atoms[v]["participant"]]) for v in order],
+            "bonds": sorted([min(pos[i], pos[j]), max(pos[i], pos[j]), x, y]
+                            for i, j, x, y in executable["bonds"]),
+            "participants": participants}
+
+
+def invert_template(template, *, record=None, defers_to=()) -> dict:
+    """The inverted reverse of ``template`` (``INVERTED_RULE``): its executable
+    with bond orders before <-> after and each edited atom's attributes <-> its
+    final ones, the participants re-split into the product's components (raises
+    ``EmissionError`` when they are not as many as the template's participants),
+    in canonical order; its own ``key``, ``inverted_from`` (``record``, the
+    template's key) and ``defers_to``.  No weight: ``add_inverted_reverses``
+    derives it."""
+    ex = json.loads(canonical_json(template["executable"]))
+    for a in ex["atoms"]:
+        final = a["final"]
+        a["final"] = {k: a[k] for k in final}
+        a.update(final)
+    bonds = [[i, j, after, before] for i, j, before, after in ex["bonds"]]
+    n = len(ex["atoms"])
+    parent = list(range(n))
+
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+    for i, j, before, _after in bonds:
+        if before:
+            parent[find(i)] = find(j)
+    roots = sorted({find(i) for i in range(n)}, key=lambda r: min(
+        i for i in range(n) if find(i) == r))
+    if len(roots) != ex["participants"]:
+        raise EmissionError(f"template {template['key'][:12]}: its product window has "
+                            f"{len(roots)} components, the template {ex['participants']} "
+                            f"participants")
+    for a, i in zip(ex["atoms"], range(n)):
+        a["participant"] = roots.index(find(i))
+    executable = canonical_executable({"atoms": ex["atoms"], "bonds": bonds,
+                                       "participants": ex["participants"]})
+    key = sha256_json(executable)
+    family, direction = template.get("family"), template["direction"]
+    out = {"name": f"{family}:{direction}:{key[:16]}", "key": key, "family": family,
+           "direction": direction, "status": "emitted", "base": False, "executable": executable,
+           "inverted_from": {"record": record, "key": template["key"]},
+           "defers_to": [dict(d) for d in defers_to]}
+    try:
+        matcher_from_payload(out, 0.0, weight=1.0)
+    except wm.WindowMatcherError as error:
+        raise EmissionError(f"template {template['key'][:12]}: its inverted executable does "
+                            f"not load: {error}") from None
+    return out
+
+
 def finish(payload: dict) -> dict:
     """Seal a payload: sha256 over everything but the maps and the hash."""
     payload = json.loads(canonical_json(payload))
@@ -2052,8 +2146,9 @@ def weight_at(template: dict, temperature: float, primary=None) -> float:
     its weight is ``w_primary(T) * (N_P / N_D) / (ssa_ratio * Kc(T))`` with
     ``w_primary`` interpolated as above, ``Kc(T)`` evaluated exactly at ``T``
     from the stored thermo form (``kc_at``), so detailed balance holds at
-    every temperature, not only on the grid.  Outside the template's own grid:
-    refused."""
+    every temperature, not only on the grid.  A same-side copy (``scale`` in
+    ``derived``, an inverted reverse of a derived template: ``SAME_SIDE_RULE``)
+    is ``w_primary(T) * scale``.  Outside the template's own grid: refused."""
     t = float(temperature)
     own = template["weight"]
     d = template.get("derived")
@@ -2065,6 +2160,9 @@ def weight_at(template: dict, temperature: float, primary=None) -> float:
     if t < ts[0] or t > ts[-1]:
         raise EmissionError(f"temperature {t} K outside the weight table (extrapolation refused)")
     wp = _interpolate(primary["weight"]["T"], primary["weight"]["w"], t)
+    if "scale" in d:
+        # a same-side copy (SAME_SIDE_RULE): the primary's direction, no Kc
+        return wp * d["scale"]
     return wp * d["counts_ratio"] / (d["ssa_ratio"] * kc_at(d["thermo"], t))
 
 
@@ -3519,6 +3617,177 @@ def _split_reason(t, derivations, loaded) -> str:
             return (f"template {t['key'][:12]} is undone by {keys}, whose derivations of it "
                     f"differ by {bad:.3g} (> {CYCLE_RTOL:.3g}): no one derived weight")
     return ""
+
+
+def _channel_keys(counter, rows, payload, direction, target_rows) -> set:
+    """The product keys of ``payload``'s channel on ``rows`` to the species of
+    ``target_rows`` (the channel ``_Loaded.total`` filters on)."""
+    fam = counter.family(payload["family"])
+    return set(counter.channel(
+        fam, molecules_of(rows), direction,
+        count_pathway(fam, tuple(payload.get("pathway") or ()), template_on_products(payload)),
+        counter.species_of_rows(target_rows)).keys)
+
+
+def _channel_count(counter, template, rows, payload, direction, target_rows) -> int:
+    """Transitions of ``template`` alone on ``rows`` in ``payload``'s channel to
+    the species of ``target_rows`` (``_Loaded.total``'s channel)."""
+    keys = _channel_keys(counter, rows, payload, direction, target_rows)
+    state = melt_state(rows)
+    m = matcher_from_payload(template, 0.0, weight=1.0, name="X")
+    return sum(1 for tr in loaded_transitions([m], state)
+               if rm.product_key(wm.product_rows(state, tr)) in keys)
+
+
+def _inverted_weight(p, t, inv, q, loaded, counter):
+    """Set ``inv``'s ``derived``, ``counts`` and ``weight`` (its forward ``t`` of
+    record ``p``; ``q`` the reverse record it loads in); raises ``EmissionError``
+    when it cannot balance ``t``."""
+    family = t.get("family") or p["family"]
+    for lab in ("emitted", "context"):
+        wit = ((t.get("maps") or {}).get("witnesses") or {}).get(lab)
+        if wit is not None and any(r.get("label") == lab and r.get("status") == "ok"
+                                   for r in (t.get("locality") or {}).get("rows", [])):
+            break
+    else:
+        raise EmissionError("no stored witness with an ok locality row to count the forward "
+                            "and its inverted reverse on")
+    r_rows, p_rows = rows_from_json(wit["r"]), rows_from_json(wit["p"])
+    n_f = _channel_count(counter, dict(t, family=family), r_rows, p, t["direction"], p_rows)
+    n_i = _channel_count(counter, inv, p_rows, q, q["direction"], r_rows)
+    if not n_f or not n_i:
+        raise EmissionError(f"on its {lab} witness the forward makes {n_f} and its inverted "
+                            f"reverse {n_i} transitions of the channel")
+    d = t.get("derived")
+    if d is None:
+        th = t.get("thermo")
+        if not th or "error" in th or "form" not in th:
+            raise EmissionError("a forward that is not derived and has no stored thermo form")
+        primary = t
+        derived = {"primary": {"record": p.get("record_event_id"), "key": t["key"]},
+                   "counts_ratio": n_f / n_i, "ssa_ratio": th["ssa_ratio"],
+                   "thermo": th["form"], "rule": INVERTED_DERIVED_RULE}
+    else:
+        primary = loaded.index.get((d["primary"]["record"], d["primary"]["key"]))
+        if primary is None or primary.get("derived") or "counts_ratio" not in d:
+            raise EmissionError("the forward's primary is not a loaded primary template")
+        derived = {"primary": dict(d["primary"]), "scale": d["counts_ratio"] * n_f / n_i,
+                   "rule": SAME_SIDE_RULE}
+    grid = list(t["weight"]["T"])
+    inv["derived"] = derived
+    inv["counts"] = {"inverted": {"witness": lab, "forward": n_f, "inverse": n_i}}
+    inv["weight"] = {"T": grid, "w": [weight_at(dict(inv, weight={"T": grid}), T, primary)
+                                      for T in grid]}
+    if not all(math.isfinite(x) and x > 0 for x in inv["weight"]["w"]):
+        raise EmissionError("non-finite or non-positive inverted weight")
+
+
+def own_reverse_families(payloads) -> set:
+    """The families whose records run as their own reverse, read from the
+    payloads as ``record_direction`` wrote them: an own-reverse family runs
+    every record ``forward``, so a record and its ``reverse_of`` record of one
+    family both run ``forward``; any other family runs one record of each pair
+    ``reverse``."""
+    by_record = {p.get("record_event_id"): p for p in payloads}
+    own, other = set(), set()
+    for p in payloads:
+        family, q = p.get("family"), by_record.get(p.get("reverse_of"))
+        if p.get("direction") == "reverse":
+            other.add(family)
+        elif p.get("direction") == "forward" and q is not None and \
+                q.get("family") == family and q.get("direction") == "forward":
+            own.add(family)
+    return own - other
+
+
+def inverted_reverses(payloads, families) -> tuple:
+    """(built, identical, refused): the construction ``add_inverted_reverses``
+    weighs, for every loaded (``emitted``) template of ``families`` (own-reverse
+    family labels).  ``built``: (payload, template, reverse payload, inverted
+    reverse) per template, the inverted reverse (``invert_template``) deferring
+    to every loaded template of its family and direction, the reverse payload
+    the record ``derive_weights`` searches the template's partners in
+    (``_reverse_side``); ``identical``: {record, key, inverse} per template whose
+    inverted executable is a loaded template's (that template already undoes
+    it wherever it fires); ``refused``: (payload, template, reason) per template
+    whose inverted reverse cannot be built or placed.  The objects are those of
+    ``payloads`` (nothing is copied or changed)."""
+    loaded = _Loaded(payloads)
+    by_record = {p.get("record_event_id"): p for p in payloads}
+    owner = {id(t): p for p in payloads for t in p.get("templates", [])}
+    built, identical, refused, seen = [], [], [], set()
+    for (family, direction), entries in sorted(loaded.by.items()):
+        if family not in families:
+            continue
+        refs = sorted(loaded.owner[id(t)] for t in entries)
+        keys = {t["key"] for t in entries}
+        for t in entries:
+            p = owner[id(t)]
+            rid = p.get("record_event_id")
+            try:
+                q = _reverse_side(p, t, by_record)
+                if q is None:
+                    raise EmissionError("no loaded reverse record to load it in")
+                inv = invert_template(dict(t, family=family), record=rid,
+                                      defers_to=[{"record": r, "key": k} for r, k in refs])
+                if inv["key"] in keys:
+                    identical.append({"record": rid, "key": t["key"], "inverse": inv["key"]})
+                    continue
+                if inv["key"] in seen:
+                    raise EmissionError(f"its inverted executable {inv['key'][:12]} is "
+                                        f"another template's inverted executable")
+            except EmissionError as error:
+                refused.append((p, t, str(error)))
+                continue
+            seen.add(inv["key"])
+            built.append((p, t, q, inv))
+    return built, identical, refused
+
+
+def add_inverted_reverses(payloads, *, counter) -> tuple:
+    """(payloads, table): every loaded (``emitted``) template of an own-reverse
+    family (``own_reverse_families``; ``counter`` is read only to weigh them)
+    gets its inverted reverse (``inverted_reverses``, ``INVERTED_RULE``),
+    loaded in the forward's reverse record, deferring to every loaded template of
+    its family and direction, weighed against the forward by detailed balance on
+    the forward's stored witness (``INVERTED_DERIVED_RULE``, ``SAME_SIDE_RULE``).
+    A template whose inverted reverse cannot be built, placed or weighed carries
+    ``inverted_reverse`` (``INVERTED_REFUSAL``, the reason) and is listed in
+    ``refused``; ``inverted_gates`` names it.  ``table``: the rule, the count of
+    inverted reverses added (``templates``, ``by_family``), ``identical`` and
+    ``refused``.  Run after ``derive_weights`` (it reads the forwards'
+    derivations) and before ``check_cycles``."""
+    out = [json.loads(canonical_json(p)) for p in payloads]
+    loaded = _Loaded(out)
+    built, identical, refused = inverted_reverses(out, own_reverse_families(out))
+    added, changed, by_family = [], set(), Counter()
+    for p, t, q, inv in built:
+        try:
+            _inverted_weight(p, t, inv, q, loaded, counter)
+        except EmissionError as error:
+            refused.append((p, t, str(error)))
+            continue
+        added.append((q, inv))
+        by_family[inv["family"]] += 1
+    table = {"rule": INVERTED_RULE, "templates": len(added), "identical": identical,
+             "refused": [], "by_family": dict(sorted(by_family.items()))}
+    for p, t, why in refused:
+        t["inverted_reverse"] = {"status": INVERTED_REFUSAL, "reason": why[:500]}
+        table["refused"].append({"record": p.get("record_event_id"), "key": t["key"],
+                                 "family": t.get("family") or p.get("family"),
+                                 "status": INVERTED_REFUSAL, "reason": why[:500]})
+        changed.add(id(p))
+    for q, inv in added:
+        q["templates"].append(inv)
+        changed.add(id(q))
+    return [finish(p) if id(p) in changed else p for p in out], table
+
+
+def inverted_gates(table) -> list:
+    """Acceptance gates: every template whose inverted reverse was refused (its
+    transitions where no loaded template undoes them would stay unpaired)."""
+    return [f"inverted reverse {str(r['record'])[:16]}:{r['key'][:12]}: {r['status']}: "
+            f"{r['reason']}"[:500] for r in table.get("refused", ())]
 
 
 OFFGRID_RANDOM = 5

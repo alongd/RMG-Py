@@ -18,6 +18,7 @@ import math
 import os
 import subprocess
 import tempfile
+import threading
 import time
 from dataclasses import dataclass, field, replace
 from itertools import combinations, permutations, product
@@ -554,13 +555,251 @@ class KeptDirectionUndecided(ValueError):
     """The direction RMG keeps depends on dG298 and no reference thermo was given."""
 
 
+class OwnReverseUnidentified(KeptDirectionUndecided):
+    """No reverse candidate of an own-reverse reaction is its own transition."""
+
+
+def _side_molecule(participant):
+    """The molecule of a reaction participant (a Species or a Molecule)."""
+    return participant.molecule[0] if hasattr(participant, "molecule") else participant
+
+
+def _moved_hydrogen(reaction):
+    """(donor id, H id, acceptor id) of the one hydrogen ``reaction`` moves
+    from one heavy atom to another, read from the atom ids its two sides
+    share; None when the ids do not identify exactly one such hydrogen."""
+
+    def hydrogens(side):
+        atoms = [atom for p in side for atom in _side_molecule(p).atoms]
+        if len({atom.id for atom in atoms}) != len(atoms):
+            return None
+        return {
+            atom.id: tuple(neighbour.id for neighbour in atom.bonds)
+            for atom in atoms
+            if atom.is_hydrogen()
+        }
+
+    before, after = hydrogens(reaction.reactants), hydrogens(reaction.products)
+    if before is None or after is None or set(before) != set(after):
+        return None
+    moved = [
+        (before[h][0], h, after[h][0])
+        for h in before
+        if before[h] != after[h] and len(before[h]) == 1 and len(after[h]) == 1
+    ]
+    return moved[0] if len(moved) == 1 else None
+
+
+def _resonance_forms(molecule):
+    """Copies of ``molecule`` and of its resonance forms (isomorphic ones
+    kept), atom ids kept."""
+    from rmgpy.species import Species
+
+    species = Species(molecule=[molecule.copy(deep=True)])
+    species.generate_resonance_structures(keep_isomorphic=True)
+    return list(species.molecule)
+
+
+def _same_transition(roles, target, participants):
+    """Whether the hydrogen transfer ``roles`` (donor, H, acceptor atom ids in
+    ``participants``) is ``target`` up to an automorphism of the participants'
+    resonance hybrids."""
+    if roles[0] == target[0] and roles[2] == target[2]:
+        # hydrogens on one heavy atom are equivalent
+        return True
+    molecules = [_side_molecule(p) for p in participants]
+
+    def owner(atom_id):
+        return next(
+            (m for m in molecules if any(atom.id == atom_id for atom in m.atoms)), None
+        )
+
+    if any(owner(atom_id) is None for atom_id in roles + target):
+        return False
+    if (owner(roles[0]) is owner(roles[2])) != (owner(target[0]) is owner(target[2])):
+        return False
+    if owner(roles[0]) is owner(roles[2]):
+        groups = [(roles, target)]
+    else:
+        groups = [(roles[:2], target[:2]), (roles[2:], target[2:])]
+    for role_ids, target_ids in groups:
+        molecule = owner(role_ids[0])
+        by_id = {atom.id: atom for atom in molecule.atoms}
+        mapped = False
+        for form in _resonance_forms(owner(target_ids[0])):
+            form_by_id = {atom.id: atom for atom in form.atoms}
+            initial = {by_id[r]: form_by_id[t] for r, t in zip(role_ids, target_ids)}
+            if molecule.is_isomorphic(form, initial_map=initial):
+                mapped = True
+                break
+        if not mapped:
+            return False
+    return True
+
+
+def _reverse_candidates(family, reaction):
+    """The reverse reactions ``KineticsFamily.add_reverse_attribute`` chooses
+    among for ``reaction``, generated as it generates them."""
+    from rmgpy.data.kinetics.common import find_degenerate_reactions
+
+    products = reaction.products
+    same_reactants = 0
+    if len(products) == 2 and products[0].is_isomorphic(products[1]):
+        same_reactants = 2
+    elif len(products) == 3:
+        same_01 = products[0].is_isomorphic(products[1])
+        same_02 = products[0].is_isomorphic(products[2])
+        if same_01 and same_02:
+            same_reactants = 3
+        elif same_01 or same_02 or products[1].is_isomorphic(products[2]):
+            same_reactants = 2
+    generated = family._generate_reactions(
+        [species.molecule for species in products],
+        products=reaction.reactants,
+        forward=True,
+        react_non_reactive=True,
+    )
+    return find_degenerate_reactions(generated, same_reactants, kinetics_family=family)
+
+
+_OWN_REVERSE_PICK_LOCK = threading.Lock()
+_OWN_REVERSE_PICKS: dict[tuple[str, str], int] = {}
+_OWN_REVERSE_PICK_CASES: dict[tuple[str, str, str, str, str], int] = {}
+_OWN_REVERSE_CASE_PATHS = ("no_single_moved_h", "refused")
+
+
+def _side_smiles(side) -> str:
+    """The SMILES of a reaction side's molecules, joined by '.'; a molecule
+    without one is named by its formula, as ``?<formula>``."""
+
+    def smiles(molecule):
+        """The molecule's SMILES, or ``?<formula>`` when it has none."""
+        try:
+            return molecule.to_smiles()
+        except Exception as error:
+            reraise_resource(error)
+            return "?" + molecule.get_formula()
+
+    return ".".join(smiles(_side_molecule(p)) for p in side)
+
+
+def _count_own_reverse_pick(family, reaction, path) -> None:
+    """Count one return of ``own_transition_reverse`` under ``(family label,
+    path)``; a ``no_single_moved_h`` or ``refused`` pick also counts its
+    reaction (reactant and product SMILES and template)."""
+    label = getattr(family, "label", str(family))
+    case = None
+    if path in _OWN_REVERSE_CASE_PATHS:
+        case = (
+            label,
+            path,
+            _side_smiles(reaction.reactants),
+            _side_smiles(reaction.products),
+            ";".join(getattr(reaction, "template", None) or []),
+        )
+    with _OWN_REVERSE_PICK_LOCK:
+        _OWN_REVERSE_PICKS[label, path] = _OWN_REVERSE_PICKS.get((label, path), 0) + 1
+        if case is not None:
+            _OWN_REVERSE_PICK_CASES[case] = _OWN_REVERSE_PICK_CASES.get(case, 0) + 1
+
+
+def own_reverse_pick_counts() -> dict[tuple[str, str], int]:
+    """A copy of the ``own_transition_reverse`` counts since the last reset,
+    keyed (family label, path).  The paths: ``attached_own``,
+    ``single_candidate``, ``swapped``, ``no_single_moved_h`` and ``refused``."""
+    with _OWN_REVERSE_PICK_LOCK:
+        return dict(_OWN_REVERSE_PICKS)
+
+
+def own_reverse_pick_cases() -> list[dict[str, Any]]:
+    """The ``no_single_moved_h`` and ``refused`` reactions since the last
+    reset, in first-seen order, each with its number of picks."""
+    with _OWN_REVERSE_PICK_LOCK:
+        cases = list(_OWN_REVERSE_PICK_CASES.items())
+    return [
+        {
+            "family": family,
+            "path": path,
+            "reactants": reactants,
+            "products": products,
+            "template": template,
+            "count": count,
+        }
+        for (family, path, reactants, products, template), count in cases
+    ]
+
+
+def reset_own_reverse_picks() -> None:
+    """Empty the ``own_transition_reverse`` counts and cases."""
+    with _OWN_REVERSE_PICK_LOCK:
+        _OWN_REVERSE_PICKS.clear()
+        _OWN_REVERSE_PICK_CASES.clear()
+
+
+def log_own_reverse_picks() -> None:
+    """Log one ``own-reverse-pick`` line per (family, path) count and one per
+    ``no_single_moved_h`` or ``refused`` reaction."""
+    logger = logging.getLogger(__name__)
+    counts = own_reverse_pick_counts()
+    if not counts:
+        logger.info("own-reverse-pick none")
+    for (family, path), count in sorted(counts.items()):
+        logger.info("own-reverse-pick %s %s %d", family, path, count)
+    for case in own_reverse_pick_cases():
+        logger.info(
+            "own-reverse-pick case %s %s %s -> %s template=%s calls=%d",
+            case["family"], case["path"], case["reactants"], case["products"],
+            case["template"], case["count"],
+        )
+
+
+def own_transition_reverse(family, reaction):
+    """The reverse of ``reaction``'s own transition: the reverse that moves
+    the same hydrogen back, from the forward's acceptor to its donor, up to
+    the products' symmetry.
+
+    RMG attaches the first of its species-isomorphic reverse candidates
+    (``add_reverse_attribute``), which belongs to another transition when
+    several join one species pair.  The attached reverse is returned when it
+    is the reaction's own, when it is the only candidate, or when the
+    reaction moves no single hydrogen by atom id; otherwise the own one among
+    the candidates, attached to ``reaction`` in its place.  Raises
+    ``OwnReverseUnidentified`` when no candidate is the reaction's own.  Each
+    return and refusal is counted by path (``own_reverse_pick_counts``)."""
+    attached = reaction.reverse
+    forward = _moved_hydrogen(reaction)
+    if forward is None:
+        _count_own_reverse_pick(family, reaction, "no_single_moved_h")
+        return attached
+    target = (forward[2], forward[1], forward[0])
+    roles = _moved_hydrogen(attached)
+    if roles is not None and _same_transition(roles, target, attached.reactants):
+        _count_own_reverse_pick(family, reaction, "attached_own")
+        return attached
+    candidates = _reverse_candidates(family, reaction)
+    if len(candidates) <= 1:
+        _count_own_reverse_pick(family, reaction, "single_candidate")
+        return attached
+    for candidate in candidates:
+        roles = _moved_hydrogen(candidate)
+        if roles is not None and _same_transition(roles, target, candidate.reactants):
+            reaction.reverse = candidate
+            _count_own_reverse_pick(family, reaction, "swapped")
+            return candidate
+    _count_own_reverse_pick(family, reaction, "refused")
+    raise OwnReverseUnidentified(
+        f"none of the {len(candidates)} reverse candidates of this {family.label} "
+        "reaction moves its hydrogen back"
+    )
+
+
 def kept_own_reverse_kinetics(family, reaction, kinetics, source, entry, is_forward,
                               thermo_assignment):
     """The kinetics RMG's model keeps for ``reaction``
     (``CoreEdgeReactionModel.generate_kinetics``), given its generated
     direction's ``family.get_kinetics`` result: a family that is its own
-    reverse estimates the reaction in both directions (its ``reverse``,
-    attached by ``generate_reactions_from_families``) and keeps one by
+    reverse estimates the reaction in both directions (the reverse of its own
+    transition, ``own_transition_reverse``) and keeps one by
     ``own_reverse_keeps_reverse`` (an exact entry, then the lower rank, then
     the exergonic direction at 298 K, on ``thermo_assignment``, the reference
     thermo).  A kept reverse returns with ``is_forward`` False and
@@ -574,7 +813,8 @@ def kept_own_reverse_kinetics(family, reaction, kinetics, source, entry, is_forw
     ``G298 > -1e-8`` counts it endergonic, so the reverse of the generated
     direction is kept.  ``thermo_assignment`` None decides only a reaction
     whose choice does not read the thermo (an entry or a rank decides it)
-    and raises ``KeptDirectionUndecided`` otherwise."""
+    and raises ``KeptDirectionUndecided`` otherwise, or
+    ``OwnReverseUnidentified`` when the reaction's own reverse is not found."""
     reverse = getattr(reaction, "reverse", None)
     if (
         not getattr(family, "own_reverse", False)
@@ -583,6 +823,8 @@ def kept_own_reverse_kinetics(family, reaction, kinetics, source, entry, is_forw
     ):
         return kinetics, source, entry, is_forward
     from rmgpy.rmg.model import own_reverse_keeps_reverse
+
+    reverse = own_transition_reverse(family, reaction)
 
     rev_kinetics, rev_source, rev_entry, rev_is_forward = family.get_kinetics(
         reverse,
@@ -4684,6 +4926,8 @@ def balance_reciprocal_pair(
     partner: EventRecord,
     provider: ReferenceThermoProvider,
     temperatures: Sequence[float],
+    *,
+    forward_total: Sequence[float] | None = None,
 ) -> tuple[EventRecord, EventRecord]:
     """Detailed balance by construction: keep ``primary``'s k, derive ``partner``.
 
@@ -4692,10 +4936,25 @@ def balance_reciprocal_pair(
     emission cycle check uses (``provider``), under the convention
     ``S_f/S_r = (ssa_f/ssa_r) * Kc``, ``S = ssa_multiplier * k``.  The pair is
     refused, with a reason on both records, if the thermo cannot be evaluated.
+
+    ``forward_total`` is for a channel split into labelled records that each
+    make one microstate of the same product species, where each product
+    microstate can only return through its own labelled reverse.  It is the
+    k table of the primary summed with its labelled siblings, on the primary's
+    grid.  Species-level balance then needs ``k_d = forward_total / Kc`` for
+    every labelled reverse, and that is what is derived and checked.
     """
     if primary.k_table is None:
         return _refuse_pair(primary, partner, "the primary record has no rate table")
     grid = [float(t) for t in primary.k_table["T"]]
+    if forward_total is None:
+        forward = [float(rate) for rate in primary.k_table["k"]]
+    else:
+        forward = [float(rate) for rate in forward_total]
+        if len(forward) != len(grid) or any(
+            not total >= rate for total, rate in zip(forward, primary.k_table["k"])
+        ):
+            raise ValueError("the split forward total does not contain the primary")
     try:
         reaction = _reaction_from_record(primary)
         if hasattr(provider, "evaluate"):
@@ -4716,15 +4975,15 @@ def balance_reciprocal_pair(
         )
     ssa_p, ssa_d = float(primary.ssa_multiplier), float(partner.ssa_multiplier)
     derived = []
-    for rate, constant in zip(primary.k_table["k"], constants):
+    for rate, constant in zip(forward, constants):
         # S_d = S_p/((ssa_p/ssa_d)*Kc) and k_d = S_d/ssa_d: the ssa factors
-        # cancel, so k_d = k_p/Kc (no intermediate can overflow).
+        # cancel, so k_d = k_forward/Kc (no intermediate can overflow).
         derived.append(rate / constant)
     if any(not math.isfinite(rate) or rate <= 0 for rate in derived):
         return _refuse_pair(
             primary, partner, "derived reverse rates are not positive and finite"
         )
-    for rate_p, rate_d, constant in zip(primary.k_table["k"], derived, constants):
+    for rate_p, rate_d, constant in zip(forward, derived, constants):
         # the convention in logs: ln S_p - ln S_d - (ln ssa_p - ln ssa_d) - ln Kc
         miss = (
             (math.log(ssa_p) + math.log(rate_p))
@@ -4754,6 +5013,14 @@ def balance_reciprocal_pair(
         "primary_orientation": primary.orientation,
         "ssa_primary": ssa_p,
         "ssa_derived": ssa_d,
+        **(
+            {}
+            if forward_total is None
+            else {
+                "balance_level": "species: k_d = k_forward_total/Kc",
+                "forward_total_k": list(forward),
+            }
+        ),
     }
     stale = {"equilibrium_constant_table", "reference", "error"}
     partner_source = {
@@ -4771,7 +5038,9 @@ def balance_reciprocal_pair(
         rate_source={
             **partner_source,
             "available": True,
-            "reference": "k_primary / Kc",
+            "reference": (
+                "k_primary / Kc" if forward_total is None else "k_forward_total / Kc"
+            ),
             "pair_balance": {**note, "role": "derived"},
         },
         thermo_provenance=copy.deepcopy(thermo),
@@ -5880,32 +6149,66 @@ class EventSetCompiler:
             forward if initiated_forward else reverse,
         )
 
-    def _balanced_junction_pair(self, forward, reverse):
-        """Balance an archived junction pair against the reference thermo."""
+    def _balanced_junction_pair(self, forward, reverse, forward_total=None):
+        """Balance an archived junction pair against the reference thermo.
+
+        ``forward_total`` is the summed k table of a split channel's labelled
+        forwards; see ``balance_reciprocal_pair``.
+        """
         return balance_reciprocal_pair(
-            forward, reverse, self.reference_thermo_provider, self.temperature_grid
+            forward,
+            reverse,
+            self.reference_thermo_provider,
+            self.temperature_grid,
+            forward_total=forward_total,
         )
+
+    def _ortho_forward(
+        self,
+        proxy: SiteProxy,
+        reaction,
+        provenance: dict[str, Any],
+    ) -> EventRecord:
+        """Compile one labelled half-rate ortho capture, not yet linked."""
+        with _reaction_frame_scope(reaction):
+            forward = _partition_degeneracy(
+                self._record(proxy, reaction, provenance), 2
+            )
+        if forward.inventory_class != "R1:J_ring":
+            raise ValueError("archived J_ortho reaction is not a ring capture")
+        return forward
 
     def _linked_ortho_pair(
         self,
         proxy: SiteProxy,
         reaction,
         provenance: dict[str, Any],
+        forward_total: Sequence[float],
     ) -> tuple[EventRecord, EventRecord]:
-        """Compile one half-rate ortho capture and its exact dissociation."""
+        """Compile one half-rate ortho capture and its exact dissociation.
+
+        ``forward_total`` is the k table summed over the labelled captures.
+        """
         # The capture and its dissociation share one frame (inverse maps).
         with _reaction_frame_scope(reaction):
-            return self._linked_ortho_pair_in_frame(proxy, reaction, provenance)
+            return self._linked_ortho_pair_in_frame(
+                proxy, reaction, provenance, forward_total
+            )
 
     def _linked_ortho_pair_in_frame(
         self,
         proxy: SiteProxy,
         reaction,
         provenance: dict[str, Any],
+        forward_total: Sequence[float],
     ) -> tuple[EventRecord, EventRecord]:
-        forward = _partition_degeneracy(self._record(proxy, reaction, provenance), 2)
-        if forward.inventory_class != "R1:J_ring":
-            raise ValueError("archived J_ortho reaction is not a ring capture")
+        """Build, link and balance one labelled ortho pair inside its frame.
+
+        The capture keeps its half-rate k.  Its dissociation is the only way
+        back for the junction it made, so it is derived from the summed
+        labelled captures: k_r = ``forward_total`` / Kc.
+        """
+        forward = self._ortho_forward(proxy, reaction, provenance)
         forward = replace(forward, reverse_of=LINK_PLACEHOLDER, event_id="")
         reverse_proxy = SiteProxy(
             "J_ring",
@@ -5918,8 +6221,6 @@ class EventSetCompiler:
                 "attacker_site_label": "P9",
             },
         )
-        # The reverse is never rated on its own: the forward keeps its half-rate
-        # k and the reverse is derived from it against the reference thermo.
         reverse = self._record(
             reverse_proxy,
             _reverse_view(reaction),
@@ -5948,7 +6249,9 @@ class EventSetCompiler:
             reverse_of=forward.event_id,
             event_id="",
         )
-        forward, reverse = self._balanced_junction_pair(forward, reverse)
+        forward, reverse = self._balanced_junction_pair(
+            forward, reverse, forward_total
+        )
         forward = replace(
             forward,
             junction_ops=_junction_ops(
@@ -6150,27 +6453,36 @@ class EventSetCompiler:
         )
 
     def _ortho_junction_records(self, provenance: dict[str, Any]) -> list[EventRecord]:
-        """Compile the archived g=2 ortho channel as S6/S7 half-rate records."""
+        """Compile the archived g=2 ortho channel as S6/S7 half-rate records.
+
+        Each labelled dissociation is balanced against the sum of the labelled
+        captures, so the ortho junction species sits at Kc.
+        """
         if "R_Recombination" not in self.families or not self.archived_junctions:
             return []
         proxy = _ortho_junction_proxy()
         reaction = _archived_ortho_reaction(proxy)
-
-        records = []
-        for junction_kind in ("J_ortho_S7", "J_ortho_S6"):
-            localised_proxy = replace(
-                proxy,
-                metadata={**proxy.metadata, "junction_kind": junction_kind},
+        labelled = [
+            (
+                replace(proxy, metadata={**proxy.metadata, "junction_kind": kind}),
+                reaction if kind == "J_ortho_S7" else _reflect_ortho_reaction(reaction),
             )
+            for kind in ("J_ortho_S7", "J_ortho_S6")
+        ]
+        tables = [
+            self._ortho_forward(localised, labelled_reaction, provenance).k_table
+            for localised, labelled_reaction in labelled
+        ]
+        if any(table is None for table in tables) or any(
+            table["T"] != tables[0]["T"] for table in tables
+        ):
+            raise ValueError("J_ortho labelled captures need rate tables on one grid")
+        forward_total = [math.fsum(rates) for rates in zip(*(t["k"] for t in tables))]
+        records = []
+        for localised, labelled_reaction in labelled:
             records.extend(
                 self._linked_ortho_pair(
-                    localised_proxy,
-                    (
-                        reaction
-                        if junction_kind == "J_ortho_S7"
-                        else _reflect_ortho_reaction(reaction)
-                    ),
-                    provenance,
+                    localised, labelled_reaction, provenance, forward_total
                 )
             )
         return records

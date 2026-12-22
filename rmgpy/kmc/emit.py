@@ -86,7 +86,9 @@ Shards bound to different chemistries do not assemble into a complete catalog,
 and an unbound emission writes no digest.
 
 **Assemble.** Merge the shards, then ``resolve_collisions``, ``resolve_overlaps``,
-``derive_weights`` and ``check_cycles`` over the whole set.  The catalog is written even when a gate
+``derive_weights``, ``add_inverted_reverses`` (each own-reverse template's inverted reverse,
+I-363; counted in ``gates.inverted`` and the ``INVERTED`` log line) and ``check_cycles`` over the
+whole set.  The catalog is written even when a gate
 fails; ``complete`` is true only when every gate passes and no record errored.
 """
 
@@ -127,7 +129,7 @@ ROSTER_SCHEMA_V4 = "kmc-reference-roster/4"
 REFERENCE_THERMO_LABEL = "i147-reference"
 REFERENCE_RATES_LABEL = "i138-reference"
 PAYLOAD_FIELDS = ("key", "name", "family", "status", "direction", "executable", "weight", "derived",
-                  "overrides", "defers_to")
+                  "overrides", "defers_to", "inverted_from")
 # the declaration digests an artifact compiled from a deck carries in
 # ``provenance.proxy_source`` and a deck or roster must match
 BINDING_KEYS = ("chemistry_sha256", "declaration_sha256")
@@ -2029,11 +2031,15 @@ def assemble(paths, *, database=None, services=None) -> dict:
     failures += te.overlap_gates(overlaps)
     payloads = merged
     cycle_table = []
+    inverted = {"templates": 0, "identical": [], "refused": [], "by_family": {}}
     if payloads:
         try:
             services = services or load_services(database or first.get("database_path"),
                                                  first.get("families", []))
             payloads = te.derive_weights(payloads, counter=services.counter)
+            # I-363: each own-reverse template's inverted reverse, before the cycle check
+            payloads, inverted = te.add_inverted_reverses(payloads, counter=services.counter)
+            failures += te.inverted_gates(inverted)
             payloads, cycle_table = te.check_cycles(payloads, counter=services.counter,
                                                     kc=services.kc, complete=complete_coverage)
         except Exception as error:   # reported, never hidden
@@ -2145,6 +2151,11 @@ def assemble(paths, *, database=None, services=None) -> dict:
                        "not_evaluable": len(te.cycle_not_evaluable(cycle_table)),
                        "by_status": dict(Counter(r.get("status") for r in cycle_table))},
             "balance": balance,
+            "inverted": {"templates": inverted["templates"],
+                         "identical": len(inverted["identical"]),
+                         "refused": len(inverted["refused"]),
+                         "by_family": dict(inverted["by_family"]),
+                         "refusals": inverted["refused"]},
             "overrides": {"overrides": len(override_table),
                           "refused": sum(1 for r in override_table if r.get("status") != "ok"),
                           "table": override_table},
@@ -2168,6 +2179,10 @@ def run_assemble(args):
     Path(args.out).write_text(dumps(catalog))
     print("CATALOG", args.out, "complete" if catalog["complete"] else "INCOMPLETE",
           len(catalog["payloads"]), "payloads", flush=True)
+    inv = catalog["gates"]["inverted"]
+    print("INVERTED", inv["templates"], "derived reverses (inverted_from),", inv["identical"],
+          "identical to a loaded template,", inv["refused"], "refused", inv["by_family"],
+          flush=True)
     for failure in catalog["gates"]["failures"]:
         print("GATE", failure, flush=True)
     return 0 if catalog["complete"] else 1

@@ -664,6 +664,7 @@ def test_real_r1_runtime_binding_uses_persistent_uuids_and_fails_closed(
 def test_real_compiled_j_para_matches_archive_reverse_kc_and_rejects_old_rate(
     compiled_artifact,
 ):
+    """The J_para forward keeps the pack rate; its Kc is the live group-additivity value."""
     _, artifact = compiled_artifact
     para_forwards = _record_groups(artifact)[("J_para", "create")]
     assert len(para_forwards) == 1
@@ -687,11 +688,11 @@ def test_real_compiled_j_para_matches_archive_reverse_kc_and_rejects_old_rate(
     reverse = _record_groups(artifact)[("J_para", "dissociate")][0]
     reverse_rate = RateTable.from_mapping(reverse["k_table"])
     expected_kc = (
-        1.045410027912e8,
-        4.663224384510e6,
-        3.284349406621e5,
-        3.330607208101e4,
-        4.538409537754e3,
+        1.0379530506396556e8,
+        4.626773120278925e6,
+        3.2565367234527285e5,
+        3.300217463646015e4,
+        4.494028516659756e3,
     )
     observed_kc = [
         compiled_rate(temperature) / reverse_rate(temperature)

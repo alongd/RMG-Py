@@ -1,0 +1,3110 @@
+{
+ "artifact_id": "732d263368d8dcc5dcda5ea80d99f7903852624804e3730199eea70a0f4280cb",
+ "artifact_note": "compiled at rmgpy f25ab39640cfecc16c073909895300e5eb457a94; not the tag artifact",
+ "database_sha": "ef58339bbfa9476ca3bcf4895556f617f17cb6f0",
+ "description": "The six archived junction pack records as compiled with the reverse rates balanced against live group-additivity Kc and each J_ortho reverse balanced against the summed captures. Keyed by the pinned archived event id.",
+ "entries": [
+  {
+   "action": "dissociate",
+   "artifact_event_id": "evt_eb1bdc1887b59d71202bf08a53a46fb78002ad40db69b6efa423129e51dc5f5c",
+   "junction_kind": "J_para",
+   "pinned_event_id": "evt_16eef4f25e21b91eaf71e9e99b1442421d71c971962030170571e48edb781e90",
+   "record": {
+    "arity": 1,
+    "atom_map": {
+     "0": 3,
+     "1": 4,
+     "10": 15,
+     "11": 16,
+     "12": 7,
+     "13": 17,
+     "14": 8,
+     "15": 0,
+     "16": 9,
+     "17": 10,
+     "18": 18,
+     "2": 5,
+     "3": 6,
+     "4": 1,
+     "5": 2,
+     "6": 11,
+     "7": 12,
+     "8": 13,
+     "9": 14
+    },
+    "bond_ops": [
+     {
+      "action": "break",
+      "atoms": [
+       39,
+       41
+      ],
+      "order": "1.0"
+     },
+     {
+      "action": "set_radical",
+      "atom": 39,
+      "value": 1
+     },
+     {
+      "action": "set_radical",
+      "atom": 41,
+      "value": 1
+     }
+    ],
+    "canonical_index": 25544,
+    "coproducts": [
+     {
+      "formula": {
+       "C": 9,
+       "H": 11
+      }
+     }
+    ],
+    "cut_offset": null,
+    "degeneracy": 1.0,
+    "element_delta": {
+     "C": 0,
+     "H": 0
+    },
+    "event_id": "evt_eb1bdc1887b59d71202bf08a53a46fb78002ad40db69b6efa423129e51dc5f5c",
+    "family": "R_Recombination",
+    "feature_ops": [
+     {
+      "action": "set_radical",
+      "atom": 39,
+      "value": 1
+     },
+     {
+      "action": "set_radical",
+      "atom": 41,
+      "value": 1
+     }
+    ],
+    "formula_delta": {
+     "C": 0,
+     "H": 0
+    },
+    "implicit_h_delta": 0,
+    "inheritance": null,
+    "inventory_class": "R1:J_ring",
+    "junction_ops": [
+     {
+      "action": "dissociate",
+      "aromaticity": "restore",
+      "attacked_atom_label": "S9",
+      "attacker_site_label": "P9",
+      "chosen_resonance_localisation": "para:S9",
+      "eligibility_refresh": true,
+      "exact_inverse_rewrite": [
+       {
+        "action": "form",
+        "atoms": [
+         "S9",
+         "P9"
+        ],
+        "order": "1.0"
+       },
+       {
+        "action": "set_radical",
+        "atom": "S9",
+        "value": 0
+       },
+       {
+        "action": "set_radical",
+        "atom": "P9",
+        "value": 0
+       }
+      ],
+      "formed_bond": {
+       "label_pair": [
+        "S9",
+        "P9"
+       ],
+       "order": "1.0"
+      },
+      "junction_kind": "J_para",
+      "reflection": null,
+      "reverse_event_handle": "evt_c33fe3e3a9ccc6931ef3da9fb7aa96e4c0815f21bd390ceb54ee5c8dc83a60b9",
+      "subsequent_chemistry_eligible": true
+     }
+    ],
+    "k_table": {
+     "T": [
+      300.0,
+      325.0,
+      350.0,
+      375.0,
+      400.0,
+      425.0,
+      450.0,
+      475.0,
+      500.0,
+      525.0,
+      550.0,
+      575.0,
+      600.0,
+      625.0,
+      650.0,
+      675.0,
+      700.0,
+      725.0,
+      750.0,
+      775.0,
+      800.0,
+      825.0,
+      850.0,
+      875.0,
+      900.0,
+      925.0,
+      950.0,
+      975.0,
+      1000.0
+     ],
+     "extrapolation": "refuse",
+     "interpolation": "linear-ln-k",
+     "k": [
+      7.351184603393995e-19,
+      4.009600133973477e-16,
+      8.769638746713837e-14,
+      9.23630707228272e-12,
+      5.373528156348949e-10,
+      1.9179872303051672e-08,
+      4.5575705133940705e-07,
+      7.690002796483242e-06,
+      9.70102703090898e-05,
+      0.000953980156506402,
+      0.007567778653206922,
+      0.0498190309547957,
+      0.27864527636250314,
+      1.3505984213708886,
+      5.7688324709928445,
+      22.025411710168996,
+      76.09074041440385,
+      240.36573364409944,
+      700.6398189865138,
+      1899.475321971737,
+      4822.711277462185,
+      11537.24437148506,
+      26144.78541295467,
+      56388.59331785778,
+      116236.32086218825,
+      229857.93402139167,
+      437516.56325915037,
+      803983.3323737014,
+      1430164.7801320862
+     ]
+    },
+    "mass_delta": 0,
+    "orientation": "reversed",
+    "participant_site_types": [
+     "J_ring"
+    ],
+    "product_graphs": [
+     "multiplicity 2\n1  H u0 p0 c0 {14,S}\n2  H u0 p0 c0 {15,S}\n3  H u0 p0 c0 {16,S}\n4  H u0 p0 c0 {17,S}\n5  H u0 p0 c0 {18,S}\n6  H u0 p0 c0 {20,S}\n7  H u0 p0 c0 {21,S}\n8  H u0 p0 c0 {21,S}\n9  H u0 p0 c0 {21,S}\n10 H u0 p0 c0 {22,S}\n11 H u0 p0 c0 {22,S}\n12 H u0 p0 c0 {23,S}\n13 H u0 p0 c0 {23,S}\n14 C u1 p0 c0 {1,S} {15,S} {16,S}\n15 C u0 p0 c0 {2,S} {14,S} {17,D}\n16 C u0 p0 c0 {3,S} {14,S} {18,D}\n17 C u0 p0 c0 {4,S} {15,D} {19,S}\n18 C u0 p0 c0 {5,S} {16,D} {19,S}\n19 C u0 p0 c0 {17,S} {18,S} {20,D}\n20 C u0 p0 c0 {6,S} {19,D} {22,S}\n21 C u0 p0 c0 {7,S} {8,S} {9,S} {23,S}\n22 C u0 p0 c0 {10,S} {11,S} {20,S} {23,S}\n23 C u0 p0 c0 {12,S} {13,S} {21,S} {22,S}\n",
+     "multiplicity 2\n1  H u0 p0 c0 {12,S}\n2  H u0 p0 c0 {12,S}\n3  H u0 p0 c0 {13,S}\n4  H u0 p0 c0 {14,S}\n5  H u0 p0 c0 {15,S}\n6  H u0 p0 c0 {16,S}\n7  H u0 p0 c0 {17,S}\n8  H u0 p0 c0 {19,S}\n9  H u0 p0 c0 {19,S}\n10 H u0 p0 c0 {19,S}\n11 H u0 p0 c0 {20,S}\n12 C u1 p0 c0 {1,S} {2,S} {20,S}\n13 C u0 p0 c0 {3,S} {14,B} {15,B}\n14 C u0 p0 c0 {4,S} {13,B} {16,B}\n15 C u0 p0 c0 {5,S} {13,B} {17,B}\n16 C u0 p0 c0 {6,S} {14,B} {18,B}\n17 C u0 p0 c0 {7,S} {15,B} {18,B}\n18 C u0 p0 c0 {16,B} {17,B} {20,S}\n19 C u0 p0 c0 {8,S} {9,S} {10,S} {20,S}\n20 C u0 p0 c0 {11,S} {12,S} {18,S} {19,S}\n"
+    ],
+    "provenance": {
+     "applicability_policy_version": "persistent-carbene-applicability/2",
+     "archived_j_para_rate": {
+      "archive_record": "polymer-pm/reports/R-009_sources/R-009_v8_rmg_archive.txt",
+      "arrhenius": {
+       "A_m3_mol_s": 17679300000.0,
+       "Ea_J_mol": 0.0,
+       "T0_K": 1.0,
+       "n": -1.00291
+      },
+      "channel_id": "J_para",
+      "compile_database_sha": "cd86d4e1c187a132109e16cd86f624ed9fb217df",
+      "degeneracy": 1.0,
+      "direction": "forward",
+      "extraction_database_sha": "4a12d36fcdc193ede82c8d1ab5c1653495d445bc",
+      "extraction_script": "polymer-pm/reports/R-009_sources/R-009_v8_rmg_archive.py",
+      "family": "R_Recombination",
+      "reaction_label": "para J_ring",
+      "rule_entry_index": 176,
+      "rule_entry_label": "Root_N-1R->H_N-1CNOS->N_N-1COS->O_1CS->C_1C-inRing_Ext-1C-R_Sp-3R!H-1C_N-2R-inRing_Ext-2R-R",
+      "rule_rank": 11
+     },
+     "compiler_sha256": "3a51c73ab27eeba52c2e0835230c168a2cda08a80bca48588063331efcdcde5a",
+     "compiler_sources_sha256": "3ea47362485671fef75db7c17cd351dd7424d279d0ad7317ec56d4f00b624eed",
+     "family_filter_sha256": "91b3196e18dff7da66e5b7abeabcb6a906aac54bc9523ab9aa8ed6515daddb68",
+     "family_list_sha256": "91b3196e18dff7da66e5b7abeabcb6a906aac54bc9523ab9aa8ed6515daddb68",
+     "kinetics_libraries": {
+      "styrene_plpsec": {
+       "enabled": true,
+       "entry": {
+        "arrhenius": {
+         "A": 42700000.0,
+         "A_units": "L/(mol*s)",
+         "Ea": 32.5,
+         "Ea_units": "kJ/mol",
+         "n": 0.0
+        },
+        "citation": {
+         "authors": "Buback et al.",
+         "doi": "10.1002/macp.1995.021961016",
+         "journal": "Macromolecular Chemistry and Physics",
+         "pages": "3267-3280",
+         "title": "Critically evaluated rate coefficients for free-radical polymerization, 1. Propagation rate coefficient for styrene",
+         "url": "https://doi.org/10.1002/macp.1995.021961016",
+         "volume": 196,
+         "year": 1995
+        },
+        "entry_id": "styrene_head_to_tail_propagation",
+        "extrapolation_note": "Use at 600-800 K is an Arrhenius extrapolation beyond the measured range; not a high-temperature measurement.",
+        "library": "styrene_plpsec",
+        "matching_scope": "Exact ordinary H-capped alternating PS chain (at least two repeat units), terminal CH*(Ph) attacking unsubstituted styrene CH2, retaining terminal CH*(Ph).",
+        "measured_temperature_range_K": [
+         261.15,
+         366.15
+        ],
+        "method": "IUPAC benchmark PLP-SEC, bulk styrene, low conversion, ambient pressure",
+        "output_units": "m^3/(mol*s)",
+        "reaction": "R-CH2-CH*(Ph) + CH2=CHPh -> R-CH2-CH(Ph)-CH2-CH*(Ph)",
+        "sensitivity_alternative": "Displaced RMG family estimate is recorded per matched record; disable with use_plpsec_library=False or RMG_KMC_PLPSEC_LIBRARY=0."
+       },
+       "entry_sha256": "87d5a27f5a45262127f6911b8873e57a472c1c2114d6d0c56dfb7339622e9228",
+       "precedence": "exact forward chemical rewrite replaces RMG family estimate; inverse remains k_forward/Kc"
+      }
+     },
+     "proxy_set_sha256": "f25ee66f492f17d9bdcf6009ac237adfc0bd25a39a61e22c7ae5076c40ee7a04",
+     "proxy_source": {
+      "kind": "built-in",
+      "proxy_set": "rmgpy.kmc.compiler.ps_proxy_set",
+      "proxy_units": 3,
+      "reason": "no deck was given"
+     },
+     "rate_rule_preparation": {
+      "auto_generated_families_untouched": [
+       "Disproportionation",
+       "R_Recombination"
+      ],
+      "database_sha": "ef58339bbfa9476ca3bcf4895556f617f17cb6f0",
+      "families": {
+       "H_Abstraction": {
+        "policy": {
+         "training_requested": true,
+         "verbose": false
+        },
+        "rules_after_averaging": 9263,
+        "rules_after_training": 3121,
+        "rules_before": 2,
+        "training_rules_added": true
+       },
+       "R_Addition_MultipleBond": {
+        "policy": {
+         "training_requested": true,
+         "verbose": false
+        },
+        "rules_after_averaging": 7392,
+        "rules_after_training": 2963,
+        "rules_before": 1,
+        "training_rules_added": true
+       },
+       "intra_H_migration": {
+        "policy": {
+         "training_requested": true,
+         "verbose": false
+        },
+        "rules_after_averaging": 6686,
+        "rules_after_training": 451,
+        "rules_before": 12,
+        "training_rules_added": true
+       }
+      },
+      "procedure": "RMG add_rules_from_training then fill_rules_by_averaging_up"
+     },
+     "rmg_database_content_manifest": "artifact.provenance.rmg_database_content_files",
+     "rmg_database_content_sha256": "71e23b5d274fcb2b61e51b43e3cf840f67ae047e8da4bfe1c887eb402080dd16",
+     "rmg_database_has_git_metadata": true,
+     "rmg_database_sha": "ef58339bbfa9476ca3bcf4895556f617f17cb6f0",
+     "rmg_database_sha_actual": "ef58339bbfa9476ca3bcf4895556f617f17cb6f0",
+     "rmg_database_sha_declared": "ef58339bbfa9476ca3bcf4895556f617f17cb6f0",
+     "rmg_database_sha_matches_declared": true,
+     "rmg_database_tree_clean": true,
+     "rmgpy_sha": "f25ab39640cfecc16c073909895300e5eb457a94"
+    },
+    "radical_delta": 2,
+    "rate_order": 1,
+    "rate_source": {
+     "archive_record": "polymer-pm/reports/R-009_sources/R-009_v8_rmg_archive.txt",
+     "arrhenius": {
+      "A_m3_mol_s": 17679300000.0,
+      "Ea_J_mol": 0.0,
+      "T0_K": 1.0,
+      "n": -1.00291
+     },
+     "available": true,
+     "channel_id": "J_para",
+     "compile_database_sha": "cd86d4e1c187a132109e16cd86f624ed9fb217df",
+     "degeneracy": 1.0,
+     "direction": "reverse through Kc",
+     "entry": "Root_N-1R->H_N-1CNOS->N_N-1COS->O_1CS->C_1C-inRing_Ext-1C-R_Sp-3R!H-1C_N-2R-inRing_Ext-2R-R",
+     "extraction_database_sha": "4a12d36fcdc193ede82c8d1ab5c1653495d445bc",
+     "extraction_script": "polymer-pm/reports/R-009_sources/R-009_v8_rmg_archive.py",
+     "family": "R_Recombination",
+     "kind": "R-009 archived RMG gas-phase reverse",
+     "pair_balance": {
+      "convention": "S_f/S_r = (ssa_f/ssa_r)*Kc with S = ssa_multiplier*k and Kc from the reference thermo in the primary direction; the derived record takes S_d = S_p/((ssa_p/ssa_d)*Kc), k_d = S_d/ssa_d",
+      "primary_orientation": "as_generated",
+      "primary_rule": "the primary record is the direction RMG generated and rated from its own family estimate, rate rule or archived rule; it keeps its k",
+      "role": "derived",
+      "ssa_derived": 1.0,
+      "ssa_primary": 1.0
+     },
+     "rank": 11,
+     "reaction_label": "para J_ring",
+     "reference": "k_primary / Kc",
+     "rule_entry_index": 176,
+     "rule_entry_label": "Root_N-1R->H_N-1CNOS->N_N-1COS->O_1CS->C_1C-inRing_Ext-1C-R_Sp-3R!H-1C_N-2R-inRing_Ext-2R-R",
+     "rule_rank": 11,
+     "source": "polymer-pm/reports/R-009_sources/R-009_v8_rmg_archive.txt",
+     "units": "s^-1"
+    },
+    "rate_units": "s^-1",
+    "raw_path_degeneracy": 1.0,
+    "reactant_graphs": [
+     "1  H u0 p0 c0 {25,S}\n2  H u0 p0 c0 {26,S}\n3  H u0 p0 c0 {28,S}\n4  H u0 p0 c0 {29,S}\n5  H u0 p0 c0 {30,S}\n6  H u0 p0 c0 {31,S}\n7  H u0 p0 c0 {32,S}\n8  H u0 p0 c0 {33,S}\n9  H u0 p0 c0 {34,S}\n10 H u0 p0 c0 {35,S}\n11 H u0 p0 c0 {37,S}\n12 H u0 p0 c0 {37,S}\n13 H u0 p0 c0 {37,S}\n14 H u0 p0 c0 {38,S}\n15 H u0 p0 c0 {38,S}\n16 H u0 p0 c0 {38,S}\n17 H u0 p0 c0 {39,S}\n18 H u0 p0 c0 {39,S}\n19 H u0 p0 c0 {40,S}\n20 H u0 p0 c0 {41,S}\n21 H u0 p0 c0 {41,S}\n22 H u0 p0 c0 {42,S}\n23 H u0 p0 c0 {42,S}\n24 H u0 p0 c0 {43,S}\n25 C u0 p0 c0 {1,S} {27,S} {29,D}\n26 C u0 p0 c0 {2,S} {27,S} {30,D}\n27 C u0 p0 c0 {25,S} {26,S} {28,D}\n28 C u0 p0 c0 {3,S} {27,D} {39,S}\n29 C u0 p0 c0 {4,S} {25,D} {40,S}\n30 C u0 p0 c0 {5,S} {26,D} {40,S}\n31 C u0 p0 c0 {6,S} {32,B} {33,B}\n32 C u0 p0 c0 {7,S} {31,B} {34,B}\n33 C u0 p0 c0 {8,S} {31,B} {35,B}\n34 C u0 p0 c0 {9,S} {32,B} {36,B}\n35 C u0 p0 c0 {10,S} {33,B} {36,B}\n36 C u0 p0 c0 {34,B} {35,B} {43,S}\n37 C u0 p0 c0 {11,S} {12,S} {13,S} {41,S}\n38 C u0 p0 c0 {14,S} {15,S} {16,S} {43,S}\n39 C u0 p0 c0 {17,S} {18,S} {28,S} {41,S}\n40 C u0 p0 c0 {19,S} {29,S} {30,S} {42,S}\n41 C u0 p0 c0 {20,S} {21,S} {37,S} {39,S}\n42 C u0 p0 c0 {22,S} {23,S} {40,S} {43,S}\n43 C u0 p0 c0 {24,S} {36,S} {38,S} {42,S}\n"
+    ],
+    "reactant_multiplicities": [
+     1
+    ],
+    "reactant_pair_convention": "ordered-unimolecular",
+    "resonance_derived": false,
+    "reverse_of": "evt_c33fe3e3a9ccc6931ef3da9fb7aa96e4c0815f21bd390ceb54ee5c8dc83a60b9",
+    "schema_version": "rewrite_record/0.1",
+    "site_type": "J_ring",
+    "ssa_multiplier": 1.0,
+    "status": "enabled",
+    "status_reason": "",
+    "template": "Root_N-1R->H_N-1CNOS->N_N-1COS->O_1CS->C_1C-inRing_Ext-1C-R_Sp-3R!H-1C_N-2R-inRing_Ext-2R-R",
+    "thermo_provenance": {
+     "assignment_version": "kmc_shared_thermo/1",
+     "condensed_phase_constraint": "UNKNOWN",
+     "equilibrium_constant_table": {
+      "Kc": [
+       7.884570829609959e+25,
+       1.3340467834226813e+23,
+       5.662550386715708e+20,
+       5.017010426220625e+18,
+       8.08301808830101e+16,
+       2130991965100949.2,
+       84683403929015.08,
+       4753962806873.993,
+       357950805182.6856,
+       34661771687.101616,
+       4170225114.457511,
+       605858648.3394868,
+       103795305.06396554,
+       20555251.716800075,
+       4626773.120278925,
+       1166820.3192159983,
+       325653.67234527285,
+       99524.70986412122,
+       33002.17463646015,
+       11779.36392013435,
+       4494.028516659756,
+       1821.470510019629,
+       780.0751602504961,
+       351.321321949985,
+       165.68525295371106,
+       81.51402932809303,
+       41.694789489229876,
+       22.10626648096876,
+       12.115713267879476
+      ],
+      "T": [
+       300.0,
+       325.0,
+       350.0,
+       375.0,
+       400.0,
+       425.0,
+       450.0,
+       475.0,
+       500.0,
+       525.0,
+       550.0,
+       575.0,
+       600.0,
+       625.0,
+       650.0,
+       675.0,
+       700.0,
+       725.0,
+       750.0,
+       775.0,
+       800.0,
+       825.0,
+       850.0,
+       875.0,
+       900.0,
+       925.0,
+       950.0,
+       975.0,
+       1000.0
+      ]
+     },
+     "reaction_enthalpy_298_J_per_mol": -209580.74399999986,
+     "reference_thermo": "RMG gas-phase Kc",
+     "rmg_database_content_manifest": "artifact.provenance.rmg_database_content_files",
+     "rmg_database_content_sha256": "71e23b5d274fcb2b61e51b43e3cf840f67ae047e8da4bfe1c887eb402080dd16",
+     "rmg_database_has_git_metadata": true,
+     "rmg_database_sha": "ef58339bbfa9476ca3bcf4895556f617f17cb6f0",
+     "rmg_database_sha_actual": "ef58339bbfa9476ca3bcf4895556f617f17cb6f0",
+     "rmg_database_sha_declared": "ef58339bbfa9476ca3bcf4895556f617f17cb6f0",
+     "rmg_database_sha_matches_declared": true,
+     "rmg_database_tree_clean": true,
+     "species_thermo_assignments": [
+      {
+       "E0_J_per_mol": null,
+       "H298_J_per_mol": 138285.38399999993,
+       "chemical_identity_sha256": "2d02de8a7234160a9950fdd3dd57bbbc3f21cd5332bb80bb7c4a175c782d723e",
+       "frozen_archive": false,
+       "index": 0,
+       "label": "",
+       "multiplicity": 2,
+       "resonance_structure_count": 4,
+       "role": "reactant",
+       "source_graph_sha256": "77b516d8757d77b86dac063f74af47ef9ff1484fd08f23c5a15b71d95f1bd682",
+       "thermo_source": {
+        "kind": "group-additivity"
+       }
+      },
+      {
+       "E0_J_per_mol": null,
+       "H298_J_per_mol": 207639.36799999993,
+       "chemical_identity_sha256": "65fcb5fb7c172a9f84ec7c7589583552683b44b48d625539ced581a55685d73f",
+       "frozen_archive": false,
+       "index": 1,
+       "label": "",
+       "multiplicity": 2,
+       "resonance_structure_count": 1,
+       "role": "reactant",
+       "source_graph_sha256": "865cd80226be3b8244dc025f7df8da3e8a544dd21764d1e0a81c1381134ccf76",
+       "thermo_source": {
+        "kind": "group-additivity"
+       }
+      },
+      {
+       "E0_J_per_mol": null,
+       "H298_J_per_mol": 136344.008,
+       "chemical_identity_sha256": "6985bbac262d86025f0b90193c750798f475ab0dab83eae0ee0d1f8498dd78ea",
+       "frozen_archive": false,
+       "index": 0,
+       "label": "",
+       "multiplicity": 1,
+       "resonance_structure_count": 1,
+       "role": "product",
+       "source_graph_sha256": "6aeaa64421f008433448c080684be06a0bd72b40268e4e0cad6ac014baee91a5",
+       "thermo_source": {
+        "kind": "group-additivity"
+       }
+      }
+     ],
+     "thermo_library_order": [
+      "primaryThermoLibrary"
+     ],
+     "thermo_provider": "rmgpy.data.thermo.ThermoDatabase"
+    }
+   }
+  },
+  {
+   "action": "create",
+   "artifact_event_id": "evt_c33fe3e3a9ccc6931ef3da9fb7aa96e4c0815f21bd390ceb54ee5c8dc83a60b9",
+   "junction_kind": "J_para",
+   "pinned_event_id": "evt_230f8f7e0de2176cc15eb832cdc83ad350eebf271ebb1f08541c6d9830d945c7",
+   "record": {
+    "arity": 2,
+    "atom_map": {
+     "0": 15,
+     "1": 4,
+     "10": 17,
+     "11": 6,
+     "12": 7,
+     "13": 8,
+     "14": 9,
+     "15": 10,
+     "16": 11,
+     "17": 13,
+     "18": 18,
+     "2": 5,
+     "3": 0,
+     "4": 1,
+     "5": 2,
+     "6": 3,
+     "7": 12,
+     "8": 14,
+     "9": 16
+    },
+    "bond_ops": [
+     {
+      "action": "form",
+      "atoms": [
+       13,
+       34
+      ],
+      "order": "1.0"
+     },
+     {
+      "action": "set_radical",
+      "atom": 13,
+      "value": 0
+     },
+     {
+      "action": "set_radical",
+      "atom": 34,
+      "value": 0
+     }
+    ],
+    "canonical_index": 21278,
+    "coproducts": [],
+    "cut_offset": null,
+    "degeneracy": 1.0,
+    "element_delta": {
+     "C": 0,
+     "H": 0
+    },
+    "event_id": "evt_c33fe3e3a9ccc6931ef3da9fb7aa96e4c0815f21bd390ceb54ee5c8dc83a60b9",
+    "family": "R_Recombination",
+    "feature_ops": [
+     {
+      "action": "set_radical",
+      "atom": 13,
+      "value": 0
+     },
+     {
+      "action": "set_radical",
+      "atom": 34,
+      "value": 0
+     }
+    ],
+    "formula_delta": {
+     "C": 0,
+     "H": 0
+    },
+    "implicit_h_delta": 0,
+    "inheritance": null,
+    "inventory_class": "R1:J_ring",
+    "junction_ops": [
+     {
+      "action": "create",
+      "aromaticity": "dearomatised",
+      "attacked_atom_label": "S9",
+      "attacker_site_label": "P9",
+      "chosen_resonance_localisation": "para:S9",
+      "eligibility_refresh": true,
+      "exact_inverse_rewrite": [
+       {
+        "action": "break",
+        "atoms": [
+         "S9",
+         "P9"
+        ],
+        "order": "1.0"
+       },
+       {
+        "action": "set_radical",
+        "atom": "S9",
+        "value": 1
+       },
+       {
+        "action": "set_radical",
+        "atom": "P9",
+        "value": 1
+       }
+      ],
+      "formed_bond": {
+       "label_pair": [
+        "S9",
+        "P9"
+       ],
+       "order": "1.0"
+      },
+      "junction_kind": "J_para",
+      "reflection": null,
+      "reverse_event_handle": "evt_eb1bdc1887b59d71202bf08a53a46fb78002ad40db69b6efa423129e51dc5f5c",
+      "subsequent_chemistry_eligible": true
+     }
+    ],
+    "k_table": {
+     "T": [
+      300.0,
+      325.0,
+      350.0,
+      375.0,
+      400.0,
+      425.0,
+      450.0,
+      475.0,
+      500.0,
+      525.0,
+      550.0,
+      575.0,
+      600.0,
+      625.0,
+      650.0,
+      675.0,
+      700.0,
+      725.0,
+      750.0,
+      775.0,
+      800.0,
+      825.0,
+      850.0,
+      875.0,
+      900.0,
+      925.0,
+      950.0,
+      975.0,
+      1000.0
+     ],
+     "extrapolation": "refuse",
+     "interpolation": "linear-ln-k",
+     "k": [
+      57960935.68699815,
+      53489941.61538469,
+      49658521.27656149,
+      46338648.8814177,
+      43434325.28576333,
+      40872153.76946535,
+      38595058.47207187,
+      36557987.27923833,
+      34724904.36812867,
+      33066642.378850374,
+      31559340.600258946,
+      30183290.75585558,
+      28922071.464679003,
+      27761890.51959143,
+      26691079.01218194,
+      25699697.922523174,
+      24779229.04742148,
+      23922329.90220564,
+      23122637.663450755,
+      22374611.074819457,
+      21673402.00853166,
+      21014750.389549986,
+      20394897.670725446,
+      19810515.14732989,
+      19258644.224460382,
+      18736646.375114594,
+      18242161.0031416,
+      17773069.79171032,
+      17327466.40190025
+     ]
+    },
+    "mass_delta": 0,
+    "orientation": "as_generated",
+    "participant_site_types": [
+     "junction_radical",
+     "end_radical"
+    ],
+    "product_graphs": [
+     "1  H u0 p0 c0 {25,S}\n2  H u0 p0 c0 {26,S}\n3  H u0 p0 c0 {28,S}\n4  H u0 p0 c0 {29,S}\n5  H u0 p0 c0 {30,S}\n6  H u0 p0 c0 {31,S}\n7  H u0 p0 c0 {32,S}\n8  H u0 p0 c0 {33,S}\n9  H u0 p0 c0 {34,S}\n10 H u0 p0 c0 {35,S}\n11 H u0 p0 c0 {37,S}\n12 H u0 p0 c0 {37,S}\n13 H u0 p0 c0 {37,S}\n14 H u0 p0 c0 {38,S}\n15 H u0 p0 c0 {38,S}\n16 H u0 p0 c0 {38,S}\n17 H u0 p0 c0 {39,S}\n18 H u0 p0 c0 {39,S}\n19 H u0 p0 c0 {40,S}\n20 H u0 p0 c0 {41,S}\n21 H u0 p0 c0 {41,S}\n22 H u0 p0 c0 {42,S}\n23 H u0 p0 c0 {42,S}\n24 H u0 p0 c0 {43,S}\n25 C u0 p0 c0 {1,S} {27,S} {29,D}\n26 C u0 p0 c0 {2,S} {27,S} {30,D}\n27 C u0 p0 c0 {25,S} {26,S} {28,D}\n28 C u0 p0 c0 {3,S} {27,D} {39,S}\n29 C u0 p0 c0 {4,S} {25,D} {40,S}\n30 C u0 p0 c0 {5,S} {26,D} {40,S}\n31 C u0 p0 c0 {6,S} {32,B} {33,B}\n32 C u0 p0 c0 {7,S} {31,B} {34,B}\n33 C u0 p0 c0 {8,S} {31,B} {35,B}\n34 C u0 p0 c0 {9,S} {32,B} {36,B}\n35 C u0 p0 c0 {10,S} {33,B} {36,B}\n36 C u0 p0 c0 {34,B} {35,B} {43,S}\n37 C u0 p0 c0 {11,S} {12,S} {13,S} {41,S}\n38 C u0 p0 c0 {14,S} {15,S} {16,S} {43,S}\n39 C u0 p0 c0 {17,S} {18,S} {28,S} {41,S}\n40 C u0 p0 c0 {19,S} {29,S} {30,S} {42,S}\n41 C u0 p0 c0 {20,S} {21,S} {37,S} {39,S}\n42 C u0 p0 c0 {22,S} {23,S} {40,S} {43,S}\n43 C u0 p0 c0 {24,S} {36,S} {38,S} {42,S}\n"
+    ],
+    "provenance": {
+     "applicability_policy_version": "persistent-carbene-applicability/2",
+     "archived_j_para_rate": {
+      "archive_record": "polymer-pm/reports/R-009_sources/R-009_v8_rmg_archive.txt",
+      "arrhenius": {
+       "A_m3_mol_s": 17679300000.0,
+       "Ea_J_mol": 0.0,
+       "T0_K": 1.0,
+       "n": -1.00291
+      },
+      "channel_id": "J_para",
+      "compile_database_sha": "cd86d4e1c187a132109e16cd86f624ed9fb217df",
+      "degeneracy": 1.0,
+      "direction": "forward",
+      "extraction_database_sha": "4a12d36fcdc193ede82c8d1ab5c1653495d445bc",
+      "extraction_script": "polymer-pm/reports/R-009_sources/R-009_v8_rmg_archive.py",
+      "family": "R_Recombination",
+      "reaction_label": "para J_ring",
+      "rule_entry_index": 176,
+      "rule_entry_label": "Root_N-1R->H_N-1CNOS->N_N-1COS->O_1CS->C_1C-inRing_Ext-1C-R_Sp-3R!H-1C_N-2R-inRing_Ext-2R-R",
+      "rule_rank": 11
+     },
+     "compiler_sha256": "3a51c73ab27eeba52c2e0835230c168a2cda08a80bca48588063331efcdcde5a",
+     "compiler_sources_sha256": "3ea47362485671fef75db7c17cd351dd7424d279d0ad7317ec56d4f00b624eed",
+     "family_filter_sha256": "91b3196e18dff7da66e5b7abeabcb6a906aac54bc9523ab9aa8ed6515daddb68",
+     "family_list_sha256": "91b3196e18dff7da66e5b7abeabcb6a906aac54bc9523ab9aa8ed6515daddb68",
+     "kinetics_libraries": {
+      "styrene_plpsec": {
+       "enabled": true,
+       "entry": {
+        "arrhenius": {
+         "A": 42700000.0,
+         "A_units": "L/(mol*s)",
+         "Ea": 32.5,
+         "Ea_units": "kJ/mol",
+         "n": 0.0
+        },
+        "citation": {
+         "authors": "Buback et al.",
+         "doi": "10.1002/macp.1995.021961016",
+         "journal": "Macromolecular Chemistry and Physics",
+         "pages": "3267-3280",
+         "title": "Critically evaluated rate coefficients for free-radical polymerization, 1. Propagation rate coefficient for styrene",
+         "url": "https://doi.org/10.1002/macp.1995.021961016",
+         "volume": 196,
+         "year": 1995
+        },
+        "entry_id": "styrene_head_to_tail_propagation",
+        "extrapolation_note": "Use at 600-800 K is an Arrhenius extrapolation beyond the measured range; not a high-temperature measurement.",
+        "library": "styrene_plpsec",
+        "matching_scope": "Exact ordinary H-capped alternating PS chain (at least two repeat units), terminal CH*(Ph) attacking unsubstituted styrene CH2, retaining terminal CH*(Ph).",
+        "measured_temperature_range_K": [
+         261.15,
+         366.15
+        ],
+        "method": "IUPAC benchmark PLP-SEC, bulk styrene, low conversion, ambient pressure",
+        "output_units": "m^3/(mol*s)",
+        "reaction": "R-CH2-CH*(Ph) + CH2=CHPh -> R-CH2-CH(Ph)-CH2-CH*(Ph)",
+        "sensitivity_alternative": "Displaced RMG family estimate is recorded per matched record; disable with use_plpsec_library=False or RMG_KMC_PLPSEC_LIBRARY=0."
+       },
+       "entry_sha256": "87d5a27f5a45262127f6911b8873e57a472c1c2114d6d0c56dfb7339622e9228",
+       "precedence": "exact forward chemical rewrite replaces RMG family estimate; inverse remains k_forward/Kc"
+      }
+     },
+     "proxy_set_sha256": "f25ee66f492f17d9bdcf6009ac237adfc0bd25a39a61e22c7ae5076c40ee7a04",
+     "proxy_source": {
+      "kind": "built-in",
+      "proxy_set": "rmgpy.kmc.compiler.ps_proxy_set",
+      "proxy_units": 3,
+      "reason": "no deck was given"
+     },
+     "rate_rule_preparation": {
+      "auto_generated_families_untouched": [
+       "Disproportionation",
+       "R_Recombination"
+      ],
+      "database_sha": "ef58339bbfa9476ca3bcf4895556f617f17cb6f0",
+      "families": {
+       "H_Abstraction": {
+        "policy": {
+         "training_requested": true,
+         "verbose": false
+        },
+        "rules_after_averaging": 9263,
+        "rules_after_training": 3121,
+        "rules_before": 2,
+        "training_rules_added": true
+       },
+       "R_Addition_MultipleBond": {
+        "policy": {
+         "training_requested": true,
+         "verbose": false
+        },
+        "rules_after_averaging": 7392,
+        "rules_after_training": 2963,
+        "rules_before": 1,
+        "training_rules_added": true
+       },
+       "intra_H_migration": {
+        "policy": {
+         "training_requested": true,
+         "verbose": false
+        },
+        "rules_after_averaging": 6686,
+        "rules_after_training": 451,
+        "rules_before": 12,
+        "training_rules_added": true
+       }
+      },
+      "procedure": "RMG add_rules_from_training then fill_rules_by_averaging_up"
+     },
+     "rmg_database_content_manifest": "artifact.provenance.rmg_database_content_files",
+     "rmg_database_content_sha256": "71e23b5d274fcb2b61e51b43e3cf840f67ae047e8da4bfe1c887eb402080dd16",
+     "rmg_database_has_git_metadata": true,
+     "rmg_database_sha": "ef58339bbfa9476ca3bcf4895556f617f17cb6f0",
+     "rmg_database_sha_actual": "ef58339bbfa9476ca3bcf4895556f617f17cb6f0",
+     "rmg_database_sha_declared": "ef58339bbfa9476ca3bcf4895556f617f17cb6f0",
+     "rmg_database_sha_matches_declared": true,
+     "rmg_database_tree_clean": true,
+     "rmgpy_sha": "f25ab39640cfecc16c073909895300e5eb457a94"
+    },
+    "radical_delta": -2,
+    "rate_order": 2,
+    "rate_source": {
+     "archive_record": "polymer-pm/reports/R-009_sources/R-009_v8_rmg_archive.txt",
+     "arrhenius": {
+      "A_m3_mol_s": 17679300000.0,
+      "Ea_J_mol": 0.0,
+      "T0_K": 1.0,
+      "n": -1.00291
+     },
+     "available": true,
+     "channel_id": "J_para",
+     "compile_database_sha": "cd86d4e1c187a132109e16cd86f624ed9fb217df",
+     "degeneracy": 1.0,
+     "direction": "forward",
+     "entry": "Root_N-1R->H_N-1CNOS->N_N-1COS->O_1CS->C_1C-inRing_Ext-1C-R_Sp-3R!H-1C_N-2R-inRing_Ext-2R-R",
+     "equilibrium_constant_table": null,
+     "extraction_database_sha": "4a12d36fcdc193ede82c8d1ab5c1653495d445bc",
+     "extraction_script": "polymer-pm/reports/R-009_sources/R-009_v8_rmg_archive.py",
+     "family": "R_Recombination",
+     "kind": "R-009 archived RMG rate rule",
+     "lifetime_s": null,
+     "pair_balance": {
+      "convention": "S_f/S_r = (ssa_f/ssa_r)*Kc with S = ssa_multiplier*k and Kc from the reference thermo in the primary direction; the derived record takes S_d = S_p/((ssa_p/ssa_d)*Kc), k_d = S_d/ssa_d",
+      "primary_orientation": "as_generated",
+      "primary_rule": "the primary record is the direction RMG generated and rated from its own family estimate, rate rule or archived rule; it keeps its k",
+      "role": "primary",
+      "ssa_derived": 1.0,
+      "ssa_primary": 1.0
+     },
+     "rank": 11,
+     "reaction_label": "para J_ring",
+     "reference": "forward RMG family estimate",
+     "rule_entry_index": 176,
+     "rule_entry_label": "Root_N-1R->H_N-1CNOS->N_N-1COS->O_1CS->C_1C-inRing_Ext-1C-R_Sp-3R!H-1C_N-2R-inRing_Ext-2R-R",
+     "rule_rank": 11,
+     "source": "polymer-pm/reports/R-009_sources/R-009_v8_rmg_archive.txt",
+     "source_temperature_range_K": [
+      null,
+      null
+     ],
+     "uncertainty": "UNKNOWN",
+     "units": "m^3/(mol*s)"
+    },
+    "rate_units": "m^3/(mol*s)",
+    "raw_path_degeneracy": 1.0,
+    "reactant_graphs": [
+     "multiplicity 2\n1  H u0 p0 c0 {14,S}\n2  H u0 p0 c0 {15,S}\n3  H u0 p0 c0 {16,S}\n4  H u0 p0 c0 {17,S}\n5  H u0 p0 c0 {18,S}\n6  H u0 p0 c0 {20,S}\n7  H u0 p0 c0 {21,S}\n8  H u0 p0 c0 {21,S}\n9  H u0 p0 c0 {21,S}\n10 H u0 p0 c0 {22,S}\n11 H u0 p0 c0 {22,S}\n12 H u0 p0 c0 {23,S}\n13 H u0 p0 c0 {23,S}\n14 C u1 p0 c0 {1,S} {15,S} {16,S}\n15 C u0 p0 c0 {2,S} {14,S} {17,D}\n16 C u0 p0 c0 {3,S} {14,S} {18,D}\n17 C u0 p0 c0 {4,S} {15,D} {19,S}\n18 C u0 p0 c0 {5,S} {16,D} {19,S}\n19 C u0 p0 c0 {17,S} {18,S} {20,D}\n20 C u0 p0 c0 {6,S} {19,D} {22,S}\n21 C u0 p0 c0 {7,S} {8,S} {9,S} {23,S}\n22 C u0 p0 c0 {10,S} {11,S} {20,S} {23,S}\n23 C u0 p0 c0 {12,S} {13,S} {21,S} {22,S}\n",
+     "multiplicity 2\n1  H u0 p0 c0 {12,S}\n2  H u0 p0 c0 {12,S}\n3  H u0 p0 c0 {13,S}\n4  H u0 p0 c0 {14,S}\n5  H u0 p0 c0 {15,S}\n6  H u0 p0 c0 {16,S}\n7  H u0 p0 c0 {17,S}\n8  H u0 p0 c0 {19,S}\n9  H u0 p0 c0 {19,S}\n10 H u0 p0 c0 {19,S}\n11 H u0 p0 c0 {20,S}\n12 C u1 p0 c0 {1,S} {2,S} {20,S}\n13 C u0 p0 c0 {3,S} {14,B} {15,B}\n14 C u0 p0 c0 {4,S} {13,B} {16,B}\n15 C u0 p0 c0 {5,S} {13,B} {17,B}\n16 C u0 p0 c0 {6,S} {14,B} {18,B}\n17 C u0 p0 c0 {7,S} {15,B} {18,B}\n18 C u0 p0 c0 {16,B} {17,B} {20,S}\n19 C u0 p0 c0 {8,S} {9,S} {10,S} {20,S}\n20 C u0 p0 c0 {11,S} {12,S} {18,S} {19,S}\n"
+    ],
+    "reactant_multiplicities": [
+     1,
+     1
+    ],
+    "reactant_pair_convention": "distinct-pair N_A*N_B",
+    "resonance_derived": false,
+    "reverse_of": "evt_eb1bdc1887b59d71202bf08a53a46fb78002ad40db69b6efa423129e51dc5f5c",
+    "schema_version": "rewrite_record/0.1",
+    "site_type": "junction_radical+end_radical",
+    "ssa_multiplier": 1.0,
+    "status": "enabled",
+    "status_reason": "",
+    "template": "Root_N-1R->H_N-1CNOS->N_N-1COS->O_1CS->C_1C-inRing_Ext-1C-R_Sp-3R!H-1C_N-2R-inRing_Ext-2R-R",
+    "thermo_provenance": {
+     "assignment_version": "kmc_shared_thermo/1",
+     "condensed_phase_constraint": "UNKNOWN",
+     "equilibrium_constant_table": {
+      "Kc": [
+       7.884570829609959e+25,
+       1.3340467834226813e+23,
+       5.662550386715708e+20,
+       5.017010426220625e+18,
+       8.08301808830101e+16,
+       2130991965100949.2,
+       84683403929015.08,
+       4753962806873.993,
+       357950805182.6856,
+       34661771687.101616,
+       4170225114.457511,
+       605858648.3394868,
+       103795305.06396554,
+       20555251.716800075,
+       4626773.120278925,
+       1166820.3192159983,
+       325653.67234527285,
+       99524.70986412122,
+       33002.17463646015,
+       11779.36392013435,
+       4494.028516659756,
+       1821.470510019629,
+       780.0751602504961,
+       351.321321949985,
+       165.68525295371106,
+       81.51402932809303,
+       41.694789489229876,
+       22.10626648096876,
+       12.115713267879476
+      ],
+      "T": [
+       300.0,
+       325.0,
+       350.0,
+       375.0,
+       400.0,
+       425.0,
+       450.0,
+       475.0,
+       500.0,
+       525.0,
+       550.0,
+       575.0,
+       600.0,
+       625.0,
+       650.0,
+       675.0,
+       700.0,
+       725.0,
+       750.0,
+       775.0,
+       800.0,
+       825.0,
+       850.0,
+       875.0,
+       900.0,
+       925.0,
+       950.0,
+       975.0,
+       1000.0
+      ]
+     },
+     "reaction_enthalpy_298_J_per_mol": -209580.74399999986,
+     "reference_thermo": "RMG gas-phase Kc",
+     "rmg_database_content_manifest": "artifact.provenance.rmg_database_content_files",
+     "rmg_database_content_sha256": "71e23b5d274fcb2b61e51b43e3cf840f67ae047e8da4bfe1c887eb402080dd16",
+     "rmg_database_has_git_metadata": true,
+     "rmg_database_sha": "ef58339bbfa9476ca3bcf4895556f617f17cb6f0",
+     "rmg_database_sha_actual": "ef58339bbfa9476ca3bcf4895556f617f17cb6f0",
+     "rmg_database_sha_declared": "ef58339bbfa9476ca3bcf4895556f617f17cb6f0",
+     "rmg_database_sha_matches_declared": true,
+     "rmg_database_tree_clean": true,
+     "species_thermo_assignments": [
+      {
+       "E0_J_per_mol": null,
+       "H298_J_per_mol": 138285.38399999993,
+       "chemical_identity_sha256": "2d02de8a7234160a9950fdd3dd57bbbc3f21cd5332bb80bb7c4a175c782d723e",
+       "frozen_archive": false,
+       "index": 0,
+       "label": "",
+       "multiplicity": 2,
+       "resonance_structure_count": 4,
+       "role": "reactant",
+       "source_graph_sha256": "77b516d8757d77b86dac063f74af47ef9ff1484fd08f23c5a15b71d95f1bd682",
+       "thermo_source": {
+        "kind": "group-additivity"
+       }
+      },
+      {
+       "E0_J_per_mol": null,
+       "H298_J_per_mol": 207639.36799999993,
+       "chemical_identity_sha256": "65fcb5fb7c172a9f84ec7c7589583552683b44b48d625539ced581a55685d73f",
+       "frozen_archive": false,
+       "index": 1,
+       "label": "",
+       "multiplicity": 2,
+       "resonance_structure_count": 1,
+       "role": "reactant",
+       "source_graph_sha256": "865cd80226be3b8244dc025f7df8da3e8a544dd21764d1e0a81c1381134ccf76",
+       "thermo_source": {
+        "kind": "group-additivity"
+       }
+      },
+      {
+       "E0_J_per_mol": null,
+       "H298_J_per_mol": 136344.008,
+       "chemical_identity_sha256": "6985bbac262d86025f0b90193c750798f475ab0dab83eae0ee0d1f8498dd78ea",
+       "frozen_archive": false,
+       "index": 0,
+       "label": "",
+       "multiplicity": 1,
+       "resonance_structure_count": 1,
+       "role": "product",
+       "source_graph_sha256": "6aeaa64421f008433448c080684be06a0bd72b40268e4e0cad6ac014baee91a5",
+       "thermo_source": {
+        "kind": "group-additivity"
+       }
+      }
+     ],
+     "thermo_library_order": [
+      "primaryThermoLibrary"
+     ],
+     "thermo_provider": "rmgpy.data.thermo.ThermoDatabase"
+    }
+   }
+  },
+  {
+   "action": "create",
+   "artifact_event_id": "evt_5fad1e795cdd62b39799137699f2c26e458d1aa6048b555f813a74746d5ef299",
+   "junction_kind": "J_ortho_S7",
+   "pinned_event_id": "evt_3700408a3c4cfbf91f2d9ae151a6c513349c28c1ced68257c7ce9836f3dd2a04",
+   "record": {
+    "arity": 2,
+    "atom_map": {
+     "0": 15,
+     "1": 4,
+     "10": 17,
+     "11": 6,
+     "12": 7,
+     "13": 8,
+     "14": 9,
+     "15": 10,
+     "16": 11,
+     "17": 13,
+     "18": 18,
+     "2": 2,
+     "3": 0,
+     "4": 1,
+     "5": 5,
+     "6": 3,
+     "7": 12,
+     "8": 14,
+     "9": 16
+    },
+    "bond_ops": [
+     {
+      "action": "form",
+      "atoms": [
+       13,
+       34
+      ],
+      "order": "1.0"
+     },
+     {
+      "action": "set_radical",
+      "atom": 13,
+      "value": 0
+     },
+     {
+      "action": "set_radical",
+      "atom": 34,
+      "value": 0
+     }
+    ],
+    "canonical_index": 27786,
+    "coproducts": [],
+    "cut_offset": null,
+    "degeneracy": 1.0,
+    "element_delta": {
+     "C": 0,
+     "H": 0
+    },
+    "event_id": "evt_5fad1e795cdd62b39799137699f2c26e458d1aa6048b555f813a74746d5ef299",
+    "family": "R_Recombination",
+    "feature_ops": [
+     {
+      "action": "set_radical",
+      "atom": 13,
+      "value": 0
+     },
+     {
+      "action": "set_radical",
+      "atom": 34,
+      "value": 0
+     }
+    ],
+    "formula_delta": {
+     "C": 0,
+     "H": 0
+    },
+    "implicit_h_delta": 0,
+    "inheritance": null,
+    "inventory_class": "R1:J_ring",
+    "junction_ops": [
+     {
+      "action": "create",
+      "aromaticity": "dearomatised",
+      "attacked_atom_label": "S7",
+      "attacker_site_label": "P9",
+      "chosen_resonance_localisation": "ortho:S7",
+      "eligibility_refresh": true,
+      "exact_inverse_rewrite": [
+       {
+        "action": "break",
+        "atoms": [
+         "S7",
+         "P9"
+        ],
+        "order": "1.0"
+       },
+       {
+        "action": "set_radical",
+        "atom": "S7",
+        "value": 1
+       },
+       {
+        "action": "set_radical",
+        "atom": "P9",
+        "value": 1
+       }
+      ],
+      "formed_bond": {
+       "label_pair": [
+        "S7",
+        "P9"
+       ],
+       "order": "1.0"
+      },
+      "junction_kind": "J_ortho_S7",
+      "reflection": null,
+      "reverse_event_handle": "evt_d09a725fd2294edbce2c865dc8917756acbba28b22f6d3c74a48244dce6a79a7",
+      "subsequent_chemistry_eligible": true
+     }
+    ],
+    "k_table": {
+     "T": [
+      300.0,
+      325.0,
+      350.0,
+      375.0,
+      400.0,
+      425.0,
+      450.0,
+      475.0,
+      500.0,
+      525.0,
+      550.0,
+      575.0,
+      600.0,
+      625.0,
+      650.0,
+      675.0,
+      700.0,
+      725.0,
+      750.0,
+      775.0,
+      800.0,
+      825.0,
+      850.0,
+      875.0,
+      900.0,
+      925.0,
+      950.0,
+      975.0,
+      1000.0
+     ],
+     "extrapolation": "refuse",
+     "interpolation": "linear-ln-k",
+     "k": [
+      57960935.68699815,
+      53489941.61538469,
+      49658521.27656149,
+      46338648.8814177,
+      43434325.28576333,
+      40872153.76946535,
+      38595058.47207187,
+      36557987.27923833,
+      34724904.36812867,
+      33066642.378850374,
+      31559340.600258946,
+      30183290.75585558,
+      28922071.464679003,
+      27761890.51959143,
+      26691079.01218194,
+      25699697.922523174,
+      24779229.04742148,
+      23922329.90220564,
+      23122637.663450755,
+      22374611.074819457,
+      21673402.00853166,
+      21014750.389549986,
+      20394897.670725446,
+      19810515.14732989,
+      19258644.224460382,
+      18736646.375114594,
+      18242161.0031416,
+      17773069.79171032,
+      17327466.40190025
+     ]
+    },
+    "mass_delta": 0,
+    "orientation": "as_generated",
+    "participant_site_types": [
+     "junction_radical",
+     "end_radical"
+    ],
+    "product_graphs": [
+     "1  H u0 p0 c0 {25,S}\n2  H u0 p0 c0 {26,S}\n3  H u0 p0 c0 {27,S}\n4  H u0 p0 c0 {28,S}\n5  H u0 p0 c0 {29,S}\n6  H u0 p0 c0 {31,S}\n7  H u0 p0 c0 {32,S}\n8  H u0 p0 c0 {33,S}\n9  H u0 p0 c0 {34,S}\n10 H u0 p0 c0 {35,S}\n11 H u0 p0 c0 {37,S}\n12 H u0 p0 c0 {37,S}\n13 H u0 p0 c0 {37,S}\n14 H u0 p0 c0 {38,S}\n15 H u0 p0 c0 {38,S}\n16 H u0 p0 c0 {38,S}\n17 H u0 p0 c0 {39,S}\n18 H u0 p0 c0 {39,S}\n19 H u0 p0 c0 {40,S}\n20 H u0 p0 c0 {41,S}\n21 H u0 p0 c0 {41,S}\n22 H u0 p0 c0 {42,S}\n23 H u0 p0 c0 {42,S}\n24 H u0 p0 c0 {43,S}\n25 C u0 p0 c0 {1,S} {26,D} {27,S}\n26 C u0 p0 c0 {2,S} {25,D} {30,S}\n27 C u0 p0 c0 {3,S} {25,S} {29,D}\n28 C u0 p0 c0 {4,S} {30,D} {39,S}\n29 C u0 p0 c0 {5,S} {27,D} {40,S}\n30 C u0 p0 c0 {26,S} {28,D} {40,S}\n31 C u0 p0 c0 {6,S} {32,B} {33,B}\n32 C u0 p0 c0 {7,S} {31,B} {34,B}\n33 C u0 p0 c0 {8,S} {31,B} {35,B}\n34 C u0 p0 c0 {9,S} {32,B} {36,B}\n35 C u0 p0 c0 {10,S} {33,B} {36,B}\n36 C u0 p0 c0 {34,B} {35,B} {43,S}\n37 C u0 p0 c0 {11,S} {12,S} {13,S} {41,S}\n38 C u0 p0 c0 {14,S} {15,S} {16,S} {43,S}\n39 C u0 p0 c0 {17,S} {18,S} {28,S} {41,S}\n40 C u0 p0 c0 {19,S} {29,S} {30,S} {42,S}\n41 C u0 p0 c0 {20,S} {21,S} {37,S} {39,S}\n42 C u0 p0 c0 {22,S} {23,S} {40,S} {43,S}\n43 C u0 p0 c0 {24,S} {36,S} {38,S} {42,S}\n"
+    ],
+    "provenance": {
+     "applicability_policy_version": "persistent-carbene-applicability/2",
+     "archived_j_para_rate": {
+      "archive_record": "polymer-pm/reports/R-009_sources/R-009_v8_rmg_archive.txt",
+      "arrhenius": {
+       "A_m3_mol_s": 17679300000.0,
+       "Ea_J_mol": 0.0,
+       "T0_K": 1.0,
+       "n": -1.00291
+      },
+      "channel_id": "J_para",
+      "compile_database_sha": "cd86d4e1c187a132109e16cd86f624ed9fb217df",
+      "degeneracy": 1.0,
+      "direction": "forward",
+      "extraction_database_sha": "4a12d36fcdc193ede82c8d1ab5c1653495d445bc",
+      "extraction_script": "polymer-pm/reports/R-009_sources/R-009_v8_rmg_archive.py",
+      "family": "R_Recombination",
+      "reaction_label": "para J_ring",
+      "rule_entry_index": 176,
+      "rule_entry_label": "Root_N-1R->H_N-1CNOS->N_N-1COS->O_1CS->C_1C-inRing_Ext-1C-R_Sp-3R!H-1C_N-2R-inRing_Ext-2R-R",
+      "rule_rank": 11
+     },
+     "compiler_sha256": "3a51c73ab27eeba52c2e0835230c168a2cda08a80bca48588063331efcdcde5a",
+     "compiler_sources_sha256": "3ea47362485671fef75db7c17cd351dd7424d279d0ad7317ec56d4f00b624eed",
+     "family_filter_sha256": "91b3196e18dff7da66e5b7abeabcb6a906aac54bc9523ab9aa8ed6515daddb68",
+     "family_list_sha256": "91b3196e18dff7da66e5b7abeabcb6a906aac54bc9523ab9aa8ed6515daddb68",
+     "kinetics_libraries": {
+      "styrene_plpsec": {
+       "enabled": true,
+       "entry": {
+        "arrhenius": {
+         "A": 42700000.0,
+         "A_units": "L/(mol*s)",
+         "Ea": 32.5,
+         "Ea_units": "kJ/mol",
+         "n": 0.0
+        },
+        "citation": {
+         "authors": "Buback et al.",
+         "doi": "10.1002/macp.1995.021961016",
+         "journal": "Macromolecular Chemistry and Physics",
+         "pages": "3267-3280",
+         "title": "Critically evaluated rate coefficients for free-radical polymerization, 1. Propagation rate coefficient for styrene",
+         "url": "https://doi.org/10.1002/macp.1995.021961016",
+         "volume": 196,
+         "year": 1995
+        },
+        "entry_id": "styrene_head_to_tail_propagation",
+        "extrapolation_note": "Use at 600-800 K is an Arrhenius extrapolation beyond the measured range; not a high-temperature measurement.",
+        "library": "styrene_plpsec",
+        "matching_scope": "Exact ordinary H-capped alternating PS chain (at least two repeat units), terminal CH*(Ph) attacking unsubstituted styrene CH2, retaining terminal CH*(Ph).",
+        "measured_temperature_range_K": [
+         261.15,
+         366.15
+        ],
+        "method": "IUPAC benchmark PLP-SEC, bulk styrene, low conversion, ambient pressure",
+        "output_units": "m^3/(mol*s)",
+        "reaction": "R-CH2-CH*(Ph) + CH2=CHPh -> R-CH2-CH(Ph)-CH2-CH*(Ph)",
+        "sensitivity_alternative": "Displaced RMG family estimate is recorded per matched record; disable with use_plpsec_library=False or RMG_KMC_PLPSEC_LIBRARY=0."
+       },
+       "entry_sha256": "87d5a27f5a45262127f6911b8873e57a472c1c2114d6d0c56dfb7339622e9228",
+       "precedence": "exact forward chemical rewrite replaces RMG family estimate; inverse remains k_forward/Kc"
+      }
+     },
+     "proxy_set_sha256": "f25ee66f492f17d9bdcf6009ac237adfc0bd25a39a61e22c7ae5076c40ee7a04",
+     "proxy_source": {
+      "kind": "built-in",
+      "proxy_set": "rmgpy.kmc.compiler.ps_proxy_set",
+      "proxy_units": 3,
+      "reason": "no deck was given"
+     },
+     "rate_rule_preparation": {
+      "auto_generated_families_untouched": [
+       "Disproportionation",
+       "R_Recombination"
+      ],
+      "database_sha": "ef58339bbfa9476ca3bcf4895556f617f17cb6f0",
+      "families": {
+       "H_Abstraction": {
+        "policy": {
+         "training_requested": true,
+         "verbose": false
+        },
+        "rules_after_averaging": 9263,
+        "rules_after_training": 3121,
+        "rules_before": 2,
+        "training_rules_added": true
+       },
+       "R_Addition_MultipleBond": {
+        "policy": {
+         "training_requested": true,
+         "verbose": false
+        },
+        "rules_after_averaging": 7392,
+        "rules_after_training": 2963,
+        "rules_before": 1,
+        "training_rules_added": true
+       },
+       "intra_H_migration": {
+        "policy": {
+         "training_requested": true,
+         "verbose": false
+        },
+        "rules_after_averaging": 6686,
+        "rules_after_training": 451,
+        "rules_before": 12,
+        "training_rules_added": true
+       }
+      },
+      "procedure": "RMG add_rules_from_training then fill_rules_by_averaging_up"
+     },
+     "rmg_database_content_manifest": "artifact.provenance.rmg_database_content_files",
+     "rmg_database_content_sha256": "71e23b5d274fcb2b61e51b43e3cf840f67ae047e8da4bfe1c887eb402080dd16",
+     "rmg_database_has_git_metadata": true,
+     "rmg_database_sha": "ef58339bbfa9476ca3bcf4895556f617f17cb6f0",
+     "rmg_database_sha_actual": "ef58339bbfa9476ca3bcf4895556f617f17cb6f0",
+     "rmg_database_sha_declared": "ef58339bbfa9476ca3bcf4895556f617f17cb6f0",
+     "rmg_database_sha_matches_declared": true,
+     "rmg_database_tree_clean": true,
+     "rmgpy_sha": "f25ab39640cfecc16c073909895300e5eb457a94"
+    },
+    "radical_delta": -2,
+    "rate_order": 2,
+    "rate_source": {
+     "available": true,
+     "entry": null,
+     "equilibrium_constant_table": null,
+     "kind": "RMG family estimate",
+     "lifetime_s": null,
+     "pair_balance": {
+      "balance_level": "species: k_d = k_forward_total/Kc",
+      "convention": "S_f/S_r = (ssa_f/ssa_r)*Kc with S = ssa_multiplier*k and Kc from the reference thermo in the primary direction; the derived record takes S_d = S_p/((ssa_p/ssa_d)*Kc), k_d = S_d/ssa_d",
+      "forward_total_k": [
+       115921871.3739963,
+       106979883.23076938,
+       99317042.55312298,
+       92677297.7628354,
+       86868650.57152666,
+       81744307.5389307,
+       77190116.94414374,
+       73115974.55847666,
+       69449808.73625734,
+       66133284.75770075,
+       63118681.20051789,
+       60366581.51171116,
+       57844142.929358006,
+       55523781.03918286,
+       53382158.02436388,
+       51399395.84504635,
+       49558458.09484296,
+       47844659.80441128,
+       46245275.32690151,
+       44749222.14963891,
+       43346804.01706332,
+       42029500.77909997,
+       40789795.34145089,
+       39621030.29465978,
+       38517288.448920764,
+       37473292.75022919,
+       36484322.0062832,
+       35546139.58342064,
+       34654932.8038005
+      ],
+      "primary_orientation": "as_generated",
+      "primary_rule": "the primary record is the direction RMG generated and rated from its own family estimate, rate rule or archived rule; it keeps its k",
+      "role": "primary",
+      "ssa_derived": 1.0,
+      "ssa_primary": 1.0
+     },
+     "rank": null,
+     "reference": "forward RMG family estimate",
+     "source": "attached",
+     "source_temperature_range_K": [
+      null,
+      null
+     ],
+     "uncertainty": "UNKNOWN",
+     "units": "m^3/(mol*s)"
+    },
+    "rate_units": "m^3/(mol*s)",
+    "raw_path_degeneracy": 1.0,
+    "reactant_graphs": [
+     "multiplicity 2\n1  H u0 p0 c0 {14,S}\n2  H u0 p0 c0 {15,S}\n3  H u0 p0 c0 {16,S}\n4  H u0 p0 c0 {17,S}\n5  H u0 p0 c0 {18,S}\n6  H u0 p0 c0 {20,S}\n7  H u0 p0 c0 {21,S}\n8  H u0 p0 c0 {21,S}\n9  H u0 p0 c0 {21,S}\n10 H u0 p0 c0 {22,S}\n11 H u0 p0 c0 {22,S}\n12 H u0 p0 c0 {23,S}\n13 H u0 p0 c0 {23,S}\n14 C u1 p0 c0 {1,S} {15,S} {19,S}\n15 C u0 p0 c0 {2,S} {14,S} {16,D}\n16 C u0 p0 c0 {3,S} {15,D} {17,S}\n17 C u0 p0 c0 {4,S} {16,S} {18,D}\n18 C u0 p0 c0 {5,S} {17,D} {19,S}\n19 C u0 p0 c0 {14,S} {18,S} {20,D}\n20 C u0 p0 c0 {6,S} {19,D} {22,S}\n21 C u0 p0 c0 {7,S} {8,S} {9,S} {23,S}\n22 C u0 p0 c0 {10,S} {11,S} {20,S} {23,S}\n23 C u0 p0 c0 {12,S} {13,S} {21,S} {22,S}\n",
+     "multiplicity 2\n1  H u0 p0 c0 {12,S}\n2  H u0 p0 c0 {12,S}\n3  H u0 p0 c0 {13,S}\n4  H u0 p0 c0 {14,S}\n5  H u0 p0 c0 {15,S}\n6  H u0 p0 c0 {16,S}\n7  H u0 p0 c0 {17,S}\n8  H u0 p0 c0 {19,S}\n9  H u0 p0 c0 {19,S}\n10 H u0 p0 c0 {19,S}\n11 H u0 p0 c0 {20,S}\n12 C u1 p0 c0 {1,S} {2,S} {20,S}\n13 C u0 p0 c0 {3,S} {14,B} {15,B}\n14 C u0 p0 c0 {4,S} {13,B} {16,B}\n15 C u0 p0 c0 {5,S} {13,B} {17,B}\n16 C u0 p0 c0 {6,S} {14,B} {18,B}\n17 C u0 p0 c0 {7,S} {15,B} {18,B}\n18 C u0 p0 c0 {16,B} {17,B} {20,S}\n19 C u0 p0 c0 {8,S} {9,S} {10,S} {20,S}\n20 C u0 p0 c0 {11,S} {12,S} {18,S} {19,S}\n"
+    ],
+    "reactant_multiplicities": [
+     1,
+     1
+    ],
+    "reactant_pair_convention": "distinct-pair N_A*N_B",
+    "resonance_derived": false,
+    "reverse_of": "evt_d09a725fd2294edbce2c865dc8917756acbba28b22f6d3c74a48244dce6a79a7",
+    "schema_version": "rewrite_record/0.1",
+    "site_type": "junction_radical+end_radical",
+    "ssa_multiplier": 1.0,
+    "status": "enabled",
+    "status_reason": "",
+    "template": "",
+    "thermo_provenance": {
+     "assignment_version": "kmc_shared_thermo/1",
+     "condensed_phase_constraint": "UNKNOWN",
+     "equilibrium_constant_table": {
+      "Kc": [
+       1.8186126809564445e+23,
+       5.1206387767317804e+20,
+       3.365274680506234e+18,
+       4.356197615201453e+16,
+       977926950797759.5,
+       34542643898922.8,
+       1779903218670.033,
+       126035836673.0816,
+       11692432112.951002,
+       1367200800.4528744,
+       195213481.71321496,
+       33156124.93155519,
+       6554220.585515945,
+       1480555.963108463,
+       376298.87190062716,
+       106194.7443003609,
+       32901.595957572914,
+       11082.511402987855,
+       4024.369382110804,
+       1563.8781825517776,
+       646.1922222051194,
+       282.3077447763976,
+       129.7551589210041,
+       62.4675182587384,
+       31.377080200904103,
+       16.386462466038015,
+       8.869895212351617,
+       4.96247541739118,
+       2.862418258641147
+      ],
+      "T": [
+       300.0,
+       325.0,
+       350.0,
+       375.0,
+       400.0,
+       425.0,
+       450.0,
+       475.0,
+       500.0,
+       525.0,
+       550.0,
+       575.0,
+       600.0,
+       625.0,
+       650.0,
+       675.0,
+       700.0,
+       725.0,
+       750.0,
+       775.0,
+       800.0,
+       825.0,
+       850.0,
+       875.0,
+       900.0,
+       925.0,
+       950.0,
+       975.0,
+       1000.0
+      ]
+     },
+     "reaction_enthalpy_298_J_per_mol": -193083.23199999984,
+     "reference_thermo": "RMG gas-phase Kc",
+     "rmg_database_content_manifest": "artifact.provenance.rmg_database_content_files",
+     "rmg_database_content_sha256": "71e23b5d274fcb2b61e51b43e3cf840f67ae047e8da4bfe1c887eb402080dd16",
+     "rmg_database_has_git_metadata": true,
+     "rmg_database_sha": "ef58339bbfa9476ca3bcf4895556f617f17cb6f0",
+     "rmg_database_sha_actual": "ef58339bbfa9476ca3bcf4895556f617f17cb6f0",
+     "rmg_database_sha_declared": "ef58339bbfa9476ca3bcf4895556f617f17cb6f0",
+     "rmg_database_sha_matches_declared": true,
+     "rmg_database_tree_clean": true,
+     "species_thermo_assignments": [
+      {
+       "E0_J_per_mol": null,
+       "H298_J_per_mol": 138285.38399999993,
+       "chemical_identity_sha256": "2d02de8a7234160a9950fdd3dd57bbbc3f21cd5332bb80bb7c4a175c782d723e",
+       "frozen_archive": false,
+       "index": 0,
+       "label": "",
+       "multiplicity": 2,
+       "resonance_structure_count": 4,
+       "role": "reactant",
+       "source_graph_sha256": "4746c6fce5e84fbc8ae75f8f6fc881151787b9b5e6277442a5c3f5c08835e3cc",
+       "thermo_source": {
+        "kind": "group-additivity"
+       }
+      },
+      {
+       "E0_J_per_mol": null,
+       "H298_J_per_mol": 207639.36799999993,
+       "chemical_identity_sha256": "65fcb5fb7c172a9f84ec7c7589583552683b44b48d625539ced581a55685d73f",
+       "frozen_archive": false,
+       "index": 1,
+       "label": "",
+       "multiplicity": 2,
+       "resonance_structure_count": 1,
+       "role": "reactant",
+       "source_graph_sha256": "865cd80226be3b8244dc025f7df8da3e8a544dd21764d1e0a81c1381134ccf76",
+       "thermo_source": {
+        "kind": "group-additivity"
+       }
+      },
+      {
+       "E0_J_per_mol": null,
+       "H298_J_per_mol": 152841.52000000002,
+       "chemical_identity_sha256": "074eaa842ead2f459d2ceb36627bbec6d4850837194756a94f0aad3e963874c4",
+       "frozen_archive": false,
+       "index": 0,
+       "label": "",
+       "multiplicity": 1,
+       "resonance_structure_count": 1,
+       "role": "product",
+       "source_graph_sha256": "dd5bd99d34d78836a1cf382aa2e7530967f0c35aaa4aff654e017f4a1458bc21",
+       "thermo_source": {
+        "kind": "group-additivity"
+       }
+      }
+     ],
+     "thermo_library_order": [
+      "primaryThermoLibrary"
+     ],
+     "thermo_provider": "rmgpy.data.thermo.ThermoDatabase"
+    }
+   }
+  },
+  {
+   "action": "dissociate",
+   "artifact_event_id": "evt_78448805557e1995ed5d8b53b2444fc1173fdaa1f4b002c506dc7b045fd71905",
+   "junction_kind": "J_ortho_S6",
+   "pinned_event_id": "evt_a511ddbb6b960c85a8fc91105770e0210d740deedbd47898e801a04283469baf",
+   "record": {
+    "arity": 1,
+    "atom_map": {
+     "0": 3,
+     "1": 4,
+     "10": 15,
+     "11": 16,
+     "12": 7,
+     "13": 17,
+     "14": 8,
+     "15": 0,
+     "16": 9,
+     "17": 10,
+     "18": 18,
+     "2": 2,
+     "3": 6,
+     "4": 1,
+     "5": 5,
+     "6": 11,
+     "7": 12,
+     "8": 13,
+     "9": 14
+    },
+    "bond_ops": [
+     {
+      "action": "break",
+      "atoms": [
+       39,
+       41
+      ],
+      "order": "1.0"
+     },
+     {
+      "action": "set_radical",
+      "atom": 39,
+      "value": 1
+     },
+     {
+      "action": "set_radical",
+      "atom": 41,
+      "value": 1
+     }
+    ],
+    "canonical_index": 27787,
+    "coproducts": [
+     {
+      "formula": {
+       "C": 9,
+       "H": 11
+      }
+     }
+    ],
+    "cut_offset": null,
+    "degeneracy": 2.0,
+    "element_delta": {
+     "C": 0,
+     "H": 0
+    },
+    "event_id": "evt_78448805557e1995ed5d8b53b2444fc1173fdaa1f4b002c506dc7b045fd71905",
+    "family": "R_Recombination",
+    "feature_ops": [
+     {
+      "action": "set_radical",
+      "atom": 39,
+      "value": 1
+     },
+     {
+      "action": "set_radical",
+      "atom": 41,
+      "value": 1
+     }
+    ],
+    "formula_delta": {
+     "C": 0,
+     "H": 0
+    },
+    "implicit_h_delta": 0,
+    "inheritance": null,
+    "inventory_class": "R1:J_ring",
+    "junction_ops": [
+     {
+      "action": "dissociate",
+      "aromaticity": "restore",
+      "attacked_atom_label": "S6",
+      "attacker_site_label": "P9",
+      "chosen_resonance_localisation": "ortho:S6-reflection",
+      "eligibility_refresh": true,
+      "exact_inverse_rewrite": [
+       {
+        "action": "form",
+        "atoms": [
+         "S6",
+         "P9"
+        ],
+        "order": "1.0"
+       },
+       {
+        "action": "set_radical",
+        "atom": "S6",
+        "value": 0
+       },
+       {
+        "action": "set_radical",
+        "atom": "P9",
+        "value": 0
+       }
+      ],
+      "formed_bond": {
+       "label_pair": [
+        "S6",
+        "P9"
+       ],
+       "order": "1.0"
+      },
+      "junction_kind": "J_ortho_S6",
+      "reflection": {
+       "S10": "S8",
+       "S6": "S7",
+       "S7": "S6",
+       "S8": "S10"
+      },
+      "reverse_event_handle": "evt_b5d6ca1202f34f2fc00d33723b0c9fe98f74c4687da6c555c085a50557d9f4f6",
+      "subsequent_chemistry_eligible": true
+     }
+    ],
+    "k_table": {
+     "T": [
+      300.0,
+      325.0,
+      350.0,
+      375.0,
+      400.0,
+      425.0,
+      450.0,
+      475.0,
+      500.0,
+      525.0,
+      550.0,
+      575.0,
+      600.0,
+      625.0,
+      650.0,
+      675.0,
+      700.0,
+      725.0,
+      750.0,
+      775.0,
+      800.0,
+      825.0,
+      850.0,
+      875.0,
+      900.0,
+      925.0,
+      950.0,
+      975.0,
+      1000.0
+     ],
+     "extrapolation": "refuse",
+     "interpolation": "linear-ln-k",
+     "k": [
+      6.37419240434586e-16,
+      2.0891901947250556e-13,
+      2.9512313847196226e-11,
+      2.1274814861343137e-09,
+      8.882938597884246e-08,
+      2.3664751250114896e-06,
+      4.336759220078337e-05,
+      0.0005801205156286519,
+      0.00593972306748157,
+      0.04837130342214152,
+      0.323331568325002,
+      1.8206766211771437,
+      8.825480036052912,
+      37.50198062260972,
+      141.8610631351056,
+      484.0107312624479,
+      1506.263044465968,
+      4317.131565640647,
+      11491.30980184667,
+      28614.263341548558,
+      67080.35554674912,
+      148878.31296441943,
+      314359.71934097836,
+      634266.1178014273,
+      1227561.2709117185,
+      2286844.572334936,
+      4113275.4257883,
+      7162985.525096582,
+      12106872.466727473
+     ]
+    },
+    "mass_delta": 0,
+    "orientation": "reversed",
+    "participant_site_types": [
+     "J_ring"
+    ],
+    "product_graphs": [
+     "multiplicity 2\n1  H u0 p0 c0 {14,S}\n2  H u0 p0 c0 {15,S}\n3  H u0 p0 c0 {16,S}\n4  H u0 p0 c0 {17,S}\n5  H u0 p0 c0 {18,S}\n6  H u0 p0 c0 {20,S}\n7  H u0 p0 c0 {21,S}\n8  H u0 p0 c0 {21,S}\n9  H u0 p0 c0 {21,S}\n10 H u0 p0 c0 {22,S}\n11 H u0 p0 c0 {22,S}\n12 H u0 p0 c0 {23,S}\n13 H u0 p0 c0 {23,S}\n14 C u1 p0 c0 {1,S} {15,S} {19,S}\n15 C u0 p0 c0 {2,S} {14,S} {16,D}\n16 C u0 p0 c0 {3,S} {15,D} {17,S}\n17 C u0 p0 c0 {4,S} {16,S} {18,D}\n18 C u0 p0 c0 {5,S} {17,D} {19,S}\n19 C u0 p0 c0 {14,S} {18,S} {20,D}\n20 C u0 p0 c0 {6,S} {19,D} {22,S}\n21 C u0 p0 c0 {7,S} {8,S} {9,S} {23,S}\n22 C u0 p0 c0 {10,S} {11,S} {20,S} {23,S}\n23 C u0 p0 c0 {12,S} {13,S} {21,S} {22,S}\n",
+     "multiplicity 2\n1  H u0 p0 c0 {12,S}\n2  H u0 p0 c0 {12,S}\n3  H u0 p0 c0 {13,S}\n4  H u0 p0 c0 {14,S}\n5  H u0 p0 c0 {15,S}\n6  H u0 p0 c0 {16,S}\n7  H u0 p0 c0 {17,S}\n8  H u0 p0 c0 {19,S}\n9  H u0 p0 c0 {19,S}\n10 H u0 p0 c0 {19,S}\n11 H u0 p0 c0 {20,S}\n12 C u1 p0 c0 {1,S} {2,S} {20,S}\n13 C u0 p0 c0 {3,S} {14,B} {15,B}\n14 C u0 p0 c0 {4,S} {13,B} {16,B}\n15 C u0 p0 c0 {5,S} {13,B} {17,B}\n16 C u0 p0 c0 {6,S} {14,B} {18,B}\n17 C u0 p0 c0 {7,S} {15,B} {18,B}\n18 C u0 p0 c0 {16,B} {17,B} {20,S}\n19 C u0 p0 c0 {8,S} {9,S} {10,S} {20,S}\n20 C u0 p0 c0 {11,S} {12,S} {18,S} {19,S}\n"
+    ],
+    "provenance": {
+     "applicability_policy_version": "persistent-carbene-applicability/2",
+     "archived_j_para_rate": {
+      "archive_record": "polymer-pm/reports/R-009_sources/R-009_v8_rmg_archive.txt",
+      "arrhenius": {
+       "A_m3_mol_s": 17679300000.0,
+       "Ea_J_mol": 0.0,
+       "T0_K": 1.0,
+       "n": -1.00291
+      },
+      "channel_id": "J_para",
+      "compile_database_sha": "cd86d4e1c187a132109e16cd86f624ed9fb217df",
+      "degeneracy": 1.0,
+      "direction": "forward",
+      "extraction_database_sha": "4a12d36fcdc193ede82c8d1ab5c1653495d445bc",
+      "extraction_script": "polymer-pm/reports/R-009_sources/R-009_v8_rmg_archive.py",
+      "family": "R_Recombination",
+      "reaction_label": "para J_ring",
+      "rule_entry_index": 176,
+      "rule_entry_label": "Root_N-1R->H_N-1CNOS->N_N-1COS->O_1CS->C_1C-inRing_Ext-1C-R_Sp-3R!H-1C_N-2R-inRing_Ext-2R-R",
+      "rule_rank": 11
+     },
+     "compiler_sha256": "3a51c73ab27eeba52c2e0835230c168a2cda08a80bca48588063331efcdcde5a",
+     "compiler_sources_sha256": "3ea47362485671fef75db7c17cd351dd7424d279d0ad7317ec56d4f00b624eed",
+     "family_filter_sha256": "91b3196e18dff7da66e5b7abeabcb6a906aac54bc9523ab9aa8ed6515daddb68",
+     "family_list_sha256": "91b3196e18dff7da66e5b7abeabcb6a906aac54bc9523ab9aa8ed6515daddb68",
+     "kinetics_libraries": {
+      "styrene_plpsec": {
+       "enabled": true,
+       "entry": {
+        "arrhenius": {
+         "A": 42700000.0,
+         "A_units": "L/(mol*s)",
+         "Ea": 32.5,
+         "Ea_units": "kJ/mol",
+         "n": 0.0
+        },
+        "citation": {
+         "authors": "Buback et al.",
+         "doi": "10.1002/macp.1995.021961016",
+         "journal": "Macromolecular Chemistry and Physics",
+         "pages": "3267-3280",
+         "title": "Critically evaluated rate coefficients for free-radical polymerization, 1. Propagation rate coefficient for styrene",
+         "url": "https://doi.org/10.1002/macp.1995.021961016",
+         "volume": 196,
+         "year": 1995
+        },
+        "entry_id": "styrene_head_to_tail_propagation",
+        "extrapolation_note": "Use at 600-800 K is an Arrhenius extrapolation beyond the measured range; not a high-temperature measurement.",
+        "library": "styrene_plpsec",
+        "matching_scope": "Exact ordinary H-capped alternating PS chain (at least two repeat units), terminal CH*(Ph) attacking unsubstituted styrene CH2, retaining terminal CH*(Ph).",
+        "measured_temperature_range_K": [
+         261.15,
+         366.15
+        ],
+        "method": "IUPAC benchmark PLP-SEC, bulk styrene, low conversion, ambient pressure",
+        "output_units": "m^3/(mol*s)",
+        "reaction": "R-CH2-CH*(Ph) + CH2=CHPh -> R-CH2-CH(Ph)-CH2-CH*(Ph)",
+        "sensitivity_alternative": "Displaced RMG family estimate is recorded per matched record; disable with use_plpsec_library=False or RMG_KMC_PLPSEC_LIBRARY=0."
+       },
+       "entry_sha256": "87d5a27f5a45262127f6911b8873e57a472c1c2114d6d0c56dfb7339622e9228",
+       "precedence": "exact forward chemical rewrite replaces RMG family estimate; inverse remains k_forward/Kc"
+      }
+     },
+     "proxy_set_sha256": "f25ee66f492f17d9bdcf6009ac237adfc0bd25a39a61e22c7ae5076c40ee7a04",
+     "proxy_source": {
+      "kind": "built-in",
+      "proxy_set": "rmgpy.kmc.compiler.ps_proxy_set",
+      "proxy_units": 3,
+      "reason": "no deck was given"
+     },
+     "rate_rule_preparation": {
+      "auto_generated_families_untouched": [
+       "Disproportionation",
+       "R_Recombination"
+      ],
+      "database_sha": "ef58339bbfa9476ca3bcf4895556f617f17cb6f0",
+      "families": {
+       "H_Abstraction": {
+        "policy": {
+         "training_requested": true,
+         "verbose": false
+        },
+        "rules_after_averaging": 9263,
+        "rules_after_training": 3121,
+        "rules_before": 2,
+        "training_rules_added": true
+       },
+       "R_Addition_MultipleBond": {
+        "policy": {
+         "training_requested": true,
+         "verbose": false
+        },
+        "rules_after_averaging": 7392,
+        "rules_after_training": 2963,
+        "rules_before": 1,
+        "training_rules_added": true
+       },
+       "intra_H_migration": {
+        "policy": {
+         "training_requested": true,
+         "verbose": false
+        },
+        "rules_after_averaging": 6686,
+        "rules_after_training": 451,
+        "rules_before": 12,
+        "training_rules_added": true
+       }
+      },
+      "procedure": "RMG add_rules_from_training then fill_rules_by_averaging_up"
+     },
+     "rmg_database_content_manifest": "artifact.provenance.rmg_database_content_files",
+     "rmg_database_content_sha256": "71e23b5d274fcb2b61e51b43e3cf840f67ae047e8da4bfe1c887eb402080dd16",
+     "rmg_database_has_git_metadata": true,
+     "rmg_database_sha": "ef58339bbfa9476ca3bcf4895556f617f17cb6f0",
+     "rmg_database_sha_actual": "ef58339bbfa9476ca3bcf4895556f617f17cb6f0",
+     "rmg_database_sha_declared": "ef58339bbfa9476ca3bcf4895556f617f17cb6f0",
+     "rmg_database_sha_matches_declared": true,
+     "rmg_database_tree_clean": true,
+     "rmgpy_sha": "f25ab39640cfecc16c073909895300e5eb457a94"
+    },
+    "radical_delta": 2,
+    "rate_order": 1,
+    "rate_source": {
+     "available": true,
+     "kind": "RMG family estimate",
+     "pair_balance": {
+      "balance_level": "species: k_d = k_forward_total/Kc",
+      "convention": "S_f/S_r = (ssa_f/ssa_r)*Kc with S = ssa_multiplier*k and Kc from the reference thermo in the primary direction; the derived record takes S_d = S_p/((ssa_p/ssa_d)*Kc), k_d = S_d/ssa_d",
+      "forward_total_k": [
+       115921871.3739963,
+       106979883.23076938,
+       99317042.55312298,
+       92677297.7628354,
+       86868650.57152666,
+       81744307.5389307,
+       77190116.94414374,
+       73115974.55847666,
+       69449808.73625734,
+       66133284.75770075,
+       63118681.20051789,
+       60366581.51171116,
+       57844142.929358006,
+       55523781.03918286,
+       53382158.02436388,
+       51399395.84504635,
+       49558458.09484296,
+       47844659.80441128,
+       46245275.32690151,
+       44749222.14963891,
+       43346804.01706332,
+       42029500.77909997,
+       40789795.34145089,
+       39621030.29465978,
+       38517288.448920764,
+       37473292.75022919,
+       36484322.0062832,
+       35546139.58342064,
+       34654932.8038005
+      ],
+      "primary_orientation": "as_generated",
+      "primary_rule": "the primary record is the direction RMG generated and rated from its own family estimate, rate rule or archived rule; it keeps its k",
+      "role": "derived",
+      "ssa_derived": 1.0,
+      "ssa_primary": 1.0
+     },
+     "reference": "k_forward_total / Kc",
+     "units": "s^-1"
+    },
+    "rate_units": "s^-1",
+    "raw_path_degeneracy": 2.0,
+    "reactant_graphs": [
+     "1  H u0 p0 c0 {25,S}\n2  H u0 p0 c0 {26,S}\n3  H u0 p0 c0 {27,S}\n4  H u0 p0 c0 {28,S}\n5  H u0 p0 c0 {29,S}\n6  H u0 p0 c0 {31,S}\n7  H u0 p0 c0 {32,S}\n8  H u0 p0 c0 {33,S}\n9  H u0 p0 c0 {34,S}\n10 H u0 p0 c0 {35,S}\n11 H u0 p0 c0 {37,S}\n12 H u0 p0 c0 {37,S}\n13 H u0 p0 c0 {37,S}\n14 H u0 p0 c0 {38,S}\n15 H u0 p0 c0 {38,S}\n16 H u0 p0 c0 {38,S}\n17 H u0 p0 c0 {39,S}\n18 H u0 p0 c0 {39,S}\n19 H u0 p0 c0 {40,S}\n20 H u0 p0 c0 {41,S}\n21 H u0 p0 c0 {41,S}\n22 H u0 p0 c0 {42,S}\n23 H u0 p0 c0 {42,S}\n24 H u0 p0 c0 {43,S}\n25 C u0 p0 c0 {1,S} {26,D} {27,S}\n26 C u0 p0 c0 {2,S} {25,D} {30,S}\n27 C u0 p0 c0 {3,S} {25,S} {29,D}\n28 C u0 p0 c0 {4,S} {30,D} {39,S}\n29 C u0 p0 c0 {5,S} {27,D} {40,S}\n30 C u0 p0 c0 {26,S} {28,D} {40,S}\n31 C u0 p0 c0 {6,S} {32,B} {33,B}\n32 C u0 p0 c0 {7,S} {31,B} {34,B}\n33 C u0 p0 c0 {8,S} {31,B} {35,B}\n34 C u0 p0 c0 {9,S} {32,B} {36,B}\n35 C u0 p0 c0 {10,S} {33,B} {36,B}\n36 C u0 p0 c0 {34,B} {35,B} {43,S}\n37 C u0 p0 c0 {11,S} {12,S} {13,S} {41,S}\n38 C u0 p0 c0 {14,S} {15,S} {16,S} {43,S}\n39 C u0 p0 c0 {17,S} {18,S} {28,S} {41,S}\n40 C u0 p0 c0 {19,S} {29,S} {30,S} {42,S}\n41 C u0 p0 c0 {20,S} {21,S} {37,S} {39,S}\n42 C u0 p0 c0 {22,S} {23,S} {40,S} {43,S}\n43 C u0 p0 c0 {24,S} {36,S} {38,S} {42,S}\n"
+    ],
+    "reactant_multiplicities": [
+     1
+    ],
+    "reactant_pair_convention": "ordered-unimolecular",
+    "resonance_derived": false,
+    "reverse_of": "evt_b5d6ca1202f34f2fc00d33723b0c9fe98f74c4687da6c555c085a50557d9f4f6",
+    "schema_version": "rewrite_record/0.1",
+    "site_type": "J_ring",
+    "ssa_multiplier": 1.0,
+    "status": "enabled",
+    "status_reason": "",
+    "template": "",
+    "thermo_provenance": {
+     "assignment_version": "kmc_shared_thermo/1",
+     "condensed_phase_constraint": "UNKNOWN",
+     "equilibrium_constant_table": {
+      "Kc": [
+       1.8186126809564445e+23,
+       5.1206387767317804e+20,
+       3.365274680506234e+18,
+       4.356197615201453e+16,
+       977926950797759.5,
+       34542643898922.8,
+       1779903218670.033,
+       126035836673.0816,
+       11692432112.951002,
+       1367200800.4528744,
+       195213481.71321496,
+       33156124.93155519,
+       6554220.585515945,
+       1480555.963108463,
+       376298.87190062716,
+       106194.7443003609,
+       32901.595957572914,
+       11082.511402987855,
+       4024.369382110804,
+       1563.8781825517776,
+       646.1922222051194,
+       282.3077447763976,
+       129.7551589210041,
+       62.4675182587384,
+       31.377080200904103,
+       16.386462466038015,
+       8.869895212351617,
+       4.96247541739118,
+       2.862418258641147
+      ],
+      "T": [
+       300.0,
+       325.0,
+       350.0,
+       375.0,
+       400.0,
+       425.0,
+       450.0,
+       475.0,
+       500.0,
+       525.0,
+       550.0,
+       575.0,
+       600.0,
+       625.0,
+       650.0,
+       675.0,
+       700.0,
+       725.0,
+       750.0,
+       775.0,
+       800.0,
+       825.0,
+       850.0,
+       875.0,
+       900.0,
+       925.0,
+       950.0,
+       975.0,
+       1000.0
+      ]
+     },
+     "reaction_enthalpy_298_J_per_mol": -193083.23199999984,
+     "reference_thermo": "RMG gas-phase Kc",
+     "rmg_database_content_manifest": "artifact.provenance.rmg_database_content_files",
+     "rmg_database_content_sha256": "71e23b5d274fcb2b61e51b43e3cf840f67ae047e8da4bfe1c887eb402080dd16",
+     "rmg_database_has_git_metadata": true,
+     "rmg_database_sha": "ef58339bbfa9476ca3bcf4895556f617f17cb6f0",
+     "rmg_database_sha_actual": "ef58339bbfa9476ca3bcf4895556f617f17cb6f0",
+     "rmg_database_sha_declared": "ef58339bbfa9476ca3bcf4895556f617f17cb6f0",
+     "rmg_database_sha_matches_declared": true,
+     "rmg_database_tree_clean": true,
+     "species_thermo_assignments": [
+      {
+       "E0_J_per_mol": null,
+       "H298_J_per_mol": 138285.38399999993,
+       "chemical_identity_sha256": "2d02de8a7234160a9950fdd3dd57bbbc3f21cd5332bb80bb7c4a175c782d723e",
+       "frozen_archive": false,
+       "index": 0,
+       "label": "",
+       "multiplicity": 2,
+       "resonance_structure_count": 4,
+       "role": "reactant",
+       "source_graph_sha256": "4746c6fce5e84fbc8ae75f8f6fc881151787b9b5e6277442a5c3f5c08835e3cc",
+       "thermo_source": {
+        "kind": "group-additivity"
+       }
+      },
+      {
+       "E0_J_per_mol": null,
+       "H298_J_per_mol": 207639.36799999993,
+       "chemical_identity_sha256": "65fcb5fb7c172a9f84ec7c7589583552683b44b48d625539ced581a55685d73f",
+       "frozen_archive": false,
+       "index": 1,
+       "label": "",
+       "multiplicity": 2,
+       "resonance_structure_count": 1,
+       "role": "reactant",
+       "source_graph_sha256": "865cd80226be3b8244dc025f7df8da3e8a544dd21764d1e0a81c1381134ccf76",
+       "thermo_source": {
+        "kind": "group-additivity"
+       }
+      },
+      {
+       "E0_J_per_mol": null,
+       "H298_J_per_mol": 152841.52000000002,
+       "chemical_identity_sha256": "074eaa842ead2f459d2ceb36627bbec6d4850837194756a94f0aad3e963874c4",
+       "frozen_archive": false,
+       "index": 0,
+       "label": "",
+       "multiplicity": 1,
+       "resonance_structure_count": 1,
+       "role": "product",
+       "source_graph_sha256": "dd5bd99d34d78836a1cf382aa2e7530967f0c35aaa4aff654e017f4a1458bc21",
+       "thermo_source": {
+        "kind": "group-additivity"
+       }
+      }
+     ],
+     "thermo_library_order": [
+      "primaryThermoLibrary"
+     ],
+     "thermo_provider": "rmgpy.data.thermo.ThermoDatabase"
+    }
+   }
+  },
+  {
+   "action": "create",
+   "artifact_event_id": "evt_b5d6ca1202f34f2fc00d33723b0c9fe98f74c4687da6c555c085a50557d9f4f6",
+   "junction_kind": "J_ortho_S6",
+   "pinned_event_id": "evt_a86efb350529124c22adf46d1b420f7fb22d87eb73e13cd1cc915b5688de649c",
+   "record": {
+    "arity": 2,
+    "atom_map": {
+     "0": 15,
+     "1": 4,
+     "10": 17,
+     "11": 6,
+     "12": 7,
+     "13": 8,
+     "14": 9,
+     "15": 10,
+     "16": 11,
+     "17": 13,
+     "18": 18,
+     "2": 2,
+     "3": 0,
+     "4": 1,
+     "5": 5,
+     "6": 3,
+     "7": 12,
+     "8": 14,
+     "9": 16
+    },
+    "bond_ops": [
+     {
+      "action": "form",
+      "atoms": [
+       13,
+       34
+      ],
+      "order": "1.0"
+     },
+     {
+      "action": "set_radical",
+      "atom": 13,
+      "value": 0
+     },
+     {
+      "action": "set_radical",
+      "atom": 34,
+      "value": 0
+     }
+    ],
+    "canonical_index": 27788,
+    "coproducts": [],
+    "cut_offset": null,
+    "degeneracy": 1.0,
+    "element_delta": {
+     "C": 0,
+     "H": 0
+    },
+    "event_id": "evt_b5d6ca1202f34f2fc00d33723b0c9fe98f74c4687da6c555c085a50557d9f4f6",
+    "family": "R_Recombination",
+    "feature_ops": [
+     {
+      "action": "set_radical",
+      "atom": 13,
+      "value": 0
+     },
+     {
+      "action": "set_radical",
+      "atom": 34,
+      "value": 0
+     }
+    ],
+    "formula_delta": {
+     "C": 0,
+     "H": 0
+    },
+    "implicit_h_delta": 0,
+    "inheritance": null,
+    "inventory_class": "R1:J_ring",
+    "junction_ops": [
+     {
+      "action": "create",
+      "aromaticity": "dearomatised",
+      "attacked_atom_label": "S6",
+      "attacker_site_label": "P9",
+      "chosen_resonance_localisation": "ortho:S6-reflection",
+      "eligibility_refresh": true,
+      "exact_inverse_rewrite": [
+       {
+        "action": "break",
+        "atoms": [
+         "S6",
+         "P9"
+        ],
+        "order": "1.0"
+       },
+       {
+        "action": "set_radical",
+        "atom": "S6",
+        "value": 1
+       },
+       {
+        "action": "set_radical",
+        "atom": "P9",
+        "value": 1
+       }
+      ],
+      "formed_bond": {
+       "label_pair": [
+        "S6",
+        "P9"
+       ],
+       "order": "1.0"
+      },
+      "junction_kind": "J_ortho_S6",
+      "reflection": {
+       "S10": "S8",
+       "S6": "S7",
+       "S7": "S6",
+       "S8": "S10"
+      },
+      "reverse_event_handle": "evt_78448805557e1995ed5d8b53b2444fc1173fdaa1f4b002c506dc7b045fd71905",
+      "subsequent_chemistry_eligible": true
+     }
+    ],
+    "k_table": {
+     "T": [
+      300.0,
+      325.0,
+      350.0,
+      375.0,
+      400.0,
+      425.0,
+      450.0,
+      475.0,
+      500.0,
+      525.0,
+      550.0,
+      575.0,
+      600.0,
+      625.0,
+      650.0,
+      675.0,
+      700.0,
+      725.0,
+      750.0,
+      775.0,
+      800.0,
+      825.0,
+      850.0,
+      875.0,
+      900.0,
+      925.0,
+      950.0,
+      975.0,
+      1000.0
+     ],
+     "extrapolation": "refuse",
+     "interpolation": "linear-ln-k",
+     "k": [
+      57960935.68699815,
+      53489941.61538469,
+      49658521.27656149,
+      46338648.8814177,
+      43434325.28576333,
+      40872153.76946535,
+      38595058.47207187,
+      36557987.27923833,
+      34724904.36812867,
+      33066642.378850374,
+      31559340.600258946,
+      30183290.75585558,
+      28922071.464679003,
+      27761890.51959143,
+      26691079.01218194,
+      25699697.922523174,
+      24779229.04742148,
+      23922329.90220564,
+      23122637.663450755,
+      22374611.074819457,
+      21673402.00853166,
+      21014750.389549986,
+      20394897.670725446,
+      19810515.14732989,
+      19258644.224460382,
+      18736646.375114594,
+      18242161.0031416,
+      17773069.79171032,
+      17327466.40190025
+     ]
+    },
+    "mass_delta": 0,
+    "orientation": "as_generated",
+    "participant_site_types": [
+     "junction_radical",
+     "end_radical"
+    ],
+    "product_graphs": [
+     "1  H u0 p0 c0 {25,S}\n2  H u0 p0 c0 {26,S}\n3  H u0 p0 c0 {27,S}\n4  H u0 p0 c0 {28,S}\n5  H u0 p0 c0 {29,S}\n6  H u0 p0 c0 {31,S}\n7  H u0 p0 c0 {32,S}\n8  H u0 p0 c0 {33,S}\n9  H u0 p0 c0 {34,S}\n10 H u0 p0 c0 {35,S}\n11 H u0 p0 c0 {37,S}\n12 H u0 p0 c0 {37,S}\n13 H u0 p0 c0 {37,S}\n14 H u0 p0 c0 {38,S}\n15 H u0 p0 c0 {38,S}\n16 H u0 p0 c0 {38,S}\n17 H u0 p0 c0 {39,S}\n18 H u0 p0 c0 {39,S}\n19 H u0 p0 c0 {40,S}\n20 H u0 p0 c0 {41,S}\n21 H u0 p0 c0 {41,S}\n22 H u0 p0 c0 {42,S}\n23 H u0 p0 c0 {42,S}\n24 H u0 p0 c0 {43,S}\n25 C u0 p0 c0 {1,S} {26,D} {27,S}\n26 C u0 p0 c0 {2,S} {25,D} {30,S}\n27 C u0 p0 c0 {3,S} {25,S} {29,D}\n28 C u0 p0 c0 {4,S} {30,D} {39,S}\n29 C u0 p0 c0 {5,S} {27,D} {40,S}\n30 C u0 p0 c0 {26,S} {28,D} {40,S}\n31 C u0 p0 c0 {6,S} {32,B} {33,B}\n32 C u0 p0 c0 {7,S} {31,B} {34,B}\n33 C u0 p0 c0 {8,S} {31,B} {35,B}\n34 C u0 p0 c0 {9,S} {32,B} {36,B}\n35 C u0 p0 c0 {10,S} {33,B} {36,B}\n36 C u0 p0 c0 {34,B} {35,B} {43,S}\n37 C u0 p0 c0 {11,S} {12,S} {13,S} {41,S}\n38 C u0 p0 c0 {14,S} {15,S} {16,S} {43,S}\n39 C u0 p0 c0 {17,S} {18,S} {28,S} {41,S}\n40 C u0 p0 c0 {19,S} {29,S} {30,S} {42,S}\n41 C u0 p0 c0 {20,S} {21,S} {37,S} {39,S}\n42 C u0 p0 c0 {22,S} {23,S} {40,S} {43,S}\n43 C u0 p0 c0 {24,S} {36,S} {38,S} {42,S}\n"
+    ],
+    "provenance": {
+     "applicability_policy_version": "persistent-carbene-applicability/2",
+     "archived_j_para_rate": {
+      "archive_record": "polymer-pm/reports/R-009_sources/R-009_v8_rmg_archive.txt",
+      "arrhenius": {
+       "A_m3_mol_s": 17679300000.0,
+       "Ea_J_mol": 0.0,
+       "T0_K": 1.0,
+       "n": -1.00291
+      },
+      "channel_id": "J_para",
+      "compile_database_sha": "cd86d4e1c187a132109e16cd86f624ed9fb217df",
+      "degeneracy": 1.0,
+      "direction": "forward",
+      "extraction_database_sha": "4a12d36fcdc193ede82c8d1ab5c1653495d445bc",
+      "extraction_script": "polymer-pm/reports/R-009_sources/R-009_v8_rmg_archive.py",
+      "family": "R_Recombination",
+      "reaction_label": "para J_ring",
+      "rule_entry_index": 176,
+      "rule_entry_label": "Root_N-1R->H_N-1CNOS->N_N-1COS->O_1CS->C_1C-inRing_Ext-1C-R_Sp-3R!H-1C_N-2R-inRing_Ext-2R-R",
+      "rule_rank": 11
+     },
+     "compiler_sha256": "3a51c73ab27eeba52c2e0835230c168a2cda08a80bca48588063331efcdcde5a",
+     "compiler_sources_sha256": "3ea47362485671fef75db7c17cd351dd7424d279d0ad7317ec56d4f00b624eed",
+     "family_filter_sha256": "91b3196e18dff7da66e5b7abeabcb6a906aac54bc9523ab9aa8ed6515daddb68",
+     "family_list_sha256": "91b3196e18dff7da66e5b7abeabcb6a906aac54bc9523ab9aa8ed6515daddb68",
+     "kinetics_libraries": {
+      "styrene_plpsec": {
+       "enabled": true,
+       "entry": {
+        "arrhenius": {
+         "A": 42700000.0,
+         "A_units": "L/(mol*s)",
+         "Ea": 32.5,
+         "Ea_units": "kJ/mol",
+         "n": 0.0
+        },
+        "citation": {
+         "authors": "Buback et al.",
+         "doi": "10.1002/macp.1995.021961016",
+         "journal": "Macromolecular Chemistry and Physics",
+         "pages": "3267-3280",
+         "title": "Critically evaluated rate coefficients for free-radical polymerization, 1. Propagation rate coefficient for styrene",
+         "url": "https://doi.org/10.1002/macp.1995.021961016",
+         "volume": 196,
+         "year": 1995
+        },
+        "entry_id": "styrene_head_to_tail_propagation",
+        "extrapolation_note": "Use at 600-800 K is an Arrhenius extrapolation beyond the measured range; not a high-temperature measurement.",
+        "library": "styrene_plpsec",
+        "matching_scope": "Exact ordinary H-capped alternating PS chain (at least two repeat units), terminal CH*(Ph) attacking unsubstituted styrene CH2, retaining terminal CH*(Ph).",
+        "measured_temperature_range_K": [
+         261.15,
+         366.15
+        ],
+        "method": "IUPAC benchmark PLP-SEC, bulk styrene, low conversion, ambient pressure",
+        "output_units": "m^3/(mol*s)",
+        "reaction": "R-CH2-CH*(Ph) + CH2=CHPh -> R-CH2-CH(Ph)-CH2-CH*(Ph)",
+        "sensitivity_alternative": "Displaced RMG family estimate is recorded per matched record; disable with use_plpsec_library=False or RMG_KMC_PLPSEC_LIBRARY=0."
+       },
+       "entry_sha256": "87d5a27f5a45262127f6911b8873e57a472c1c2114d6d0c56dfb7339622e9228",
+       "precedence": "exact forward chemical rewrite replaces RMG family estimate; inverse remains k_forward/Kc"
+      }
+     },
+     "proxy_set_sha256": "f25ee66f492f17d9bdcf6009ac237adfc0bd25a39a61e22c7ae5076c40ee7a04",
+     "proxy_source": {
+      "kind": "built-in",
+      "proxy_set": "rmgpy.kmc.compiler.ps_proxy_set",
+      "proxy_units": 3,
+      "reason": "no deck was given"
+     },
+     "rate_rule_preparation": {
+      "auto_generated_families_untouched": [
+       "Disproportionation",
+       "R_Recombination"
+      ],
+      "database_sha": "ef58339bbfa9476ca3bcf4895556f617f17cb6f0",
+      "families": {
+       "H_Abstraction": {
+        "policy": {
+         "training_requested": true,
+         "verbose": false
+        },
+        "rules_after_averaging": 9263,
+        "rules_after_training": 3121,
+        "rules_before": 2,
+        "training_rules_added": true
+       },
+       "R_Addition_MultipleBond": {
+        "policy": {
+         "training_requested": true,
+         "verbose": false
+        },
+        "rules_after_averaging": 7392,
+        "rules_after_training": 2963,
+        "rules_before": 1,
+        "training_rules_added": true
+       },
+       "intra_H_migration": {
+        "policy": {
+         "training_requested": true,
+         "verbose": false
+        },
+        "rules_after_averaging": 6686,
+        "rules_after_training": 451,
+        "rules_before": 12,
+        "training_rules_added": true
+       }
+      },
+      "procedure": "RMG add_rules_from_training then fill_rules_by_averaging_up"
+     },
+     "rmg_database_content_manifest": "artifact.provenance.rmg_database_content_files",
+     "rmg_database_content_sha256": "71e23b5d274fcb2b61e51b43e3cf840f67ae047e8da4bfe1c887eb402080dd16",
+     "rmg_database_has_git_metadata": true,
+     "rmg_database_sha": "ef58339bbfa9476ca3bcf4895556f617f17cb6f0",
+     "rmg_database_sha_actual": "ef58339bbfa9476ca3bcf4895556f617f17cb6f0",
+     "rmg_database_sha_declared": "ef58339bbfa9476ca3bcf4895556f617f17cb6f0",
+     "rmg_database_sha_matches_declared": true,
+     "rmg_database_tree_clean": true,
+     "rmgpy_sha": "f25ab39640cfecc16c073909895300e5eb457a94"
+    },
+    "radical_delta": -2,
+    "rate_order": 2,
+    "rate_source": {
+     "available": true,
+     "entry": null,
+     "equilibrium_constant_table": null,
+     "kind": "RMG family estimate",
+     "lifetime_s": null,
+     "pair_balance": {
+      "balance_level": "species: k_d = k_forward_total/Kc",
+      "convention": "S_f/S_r = (ssa_f/ssa_r)*Kc with S = ssa_multiplier*k and Kc from the reference thermo in the primary direction; the derived record takes S_d = S_p/((ssa_p/ssa_d)*Kc), k_d = S_d/ssa_d",
+      "forward_total_k": [
+       115921871.3739963,
+       106979883.23076938,
+       99317042.55312298,
+       92677297.7628354,
+       86868650.57152666,
+       81744307.5389307,
+       77190116.94414374,
+       73115974.55847666,
+       69449808.73625734,
+       66133284.75770075,
+       63118681.20051789,
+       60366581.51171116,
+       57844142.929358006,
+       55523781.03918286,
+       53382158.02436388,
+       51399395.84504635,
+       49558458.09484296,
+       47844659.80441128,
+       46245275.32690151,
+       44749222.14963891,
+       43346804.01706332,
+       42029500.77909997,
+       40789795.34145089,
+       39621030.29465978,
+       38517288.448920764,
+       37473292.75022919,
+       36484322.0062832,
+       35546139.58342064,
+       34654932.8038005
+      ],
+      "primary_orientation": "as_generated",
+      "primary_rule": "the primary record is the direction RMG generated and rated from its own family estimate, rate rule or archived rule; it keeps its k",
+      "role": "primary",
+      "ssa_derived": 1.0,
+      "ssa_primary": 1.0
+     },
+     "rank": null,
+     "reference": "forward RMG family estimate",
+     "source": "attached",
+     "source_temperature_range_K": [
+      null,
+      null
+     ],
+     "uncertainty": "UNKNOWN",
+     "units": "m^3/(mol*s)"
+    },
+    "rate_units": "m^3/(mol*s)",
+    "raw_path_degeneracy": 1.0,
+    "reactant_graphs": [
+     "multiplicity 2\n1  H u0 p0 c0 {14,S}\n2  H u0 p0 c0 {15,S}\n3  H u0 p0 c0 {16,S}\n4  H u0 p0 c0 {17,S}\n5  H u0 p0 c0 {18,S}\n6  H u0 p0 c0 {20,S}\n7  H u0 p0 c0 {21,S}\n8  H u0 p0 c0 {21,S}\n9  H u0 p0 c0 {21,S}\n10 H u0 p0 c0 {22,S}\n11 H u0 p0 c0 {22,S}\n12 H u0 p0 c0 {23,S}\n13 H u0 p0 c0 {23,S}\n14 C u1 p0 c0 {1,S} {15,S} {19,S}\n15 C u0 p0 c0 {2,S} {14,S} {16,D}\n16 C u0 p0 c0 {3,S} {15,D} {17,S}\n17 C u0 p0 c0 {4,S} {16,S} {18,D}\n18 C u0 p0 c0 {5,S} {17,D} {19,S}\n19 C u0 p0 c0 {14,S} {18,S} {20,D}\n20 C u0 p0 c0 {6,S} {19,D} {22,S}\n21 C u0 p0 c0 {7,S} {8,S} {9,S} {23,S}\n22 C u0 p0 c0 {10,S} {11,S} {20,S} {23,S}\n23 C u0 p0 c0 {12,S} {13,S} {21,S} {22,S}\n",
+     "multiplicity 2\n1  H u0 p0 c0 {12,S}\n2  H u0 p0 c0 {12,S}\n3  H u0 p0 c0 {13,S}\n4  H u0 p0 c0 {14,S}\n5  H u0 p0 c0 {15,S}\n6  H u0 p0 c0 {16,S}\n7  H u0 p0 c0 {17,S}\n8  H u0 p0 c0 {19,S}\n9  H u0 p0 c0 {19,S}\n10 H u0 p0 c0 {19,S}\n11 H u0 p0 c0 {20,S}\n12 C u1 p0 c0 {1,S} {2,S} {20,S}\n13 C u0 p0 c0 {3,S} {14,B} {15,B}\n14 C u0 p0 c0 {4,S} {13,B} {16,B}\n15 C u0 p0 c0 {5,S} {13,B} {17,B}\n16 C u0 p0 c0 {6,S} {14,B} {18,B}\n17 C u0 p0 c0 {7,S} {15,B} {18,B}\n18 C u0 p0 c0 {16,B} {17,B} {20,S}\n19 C u0 p0 c0 {8,S} {9,S} {10,S} {20,S}\n20 C u0 p0 c0 {11,S} {12,S} {18,S} {19,S}\n"
+    ],
+    "reactant_multiplicities": [
+     1,
+     1
+    ],
+    "reactant_pair_convention": "distinct-pair N_A*N_B",
+    "resonance_derived": false,
+    "reverse_of": "evt_78448805557e1995ed5d8b53b2444fc1173fdaa1f4b002c506dc7b045fd71905",
+    "schema_version": "rewrite_record/0.1",
+    "site_type": "junction_radical+end_radical",
+    "ssa_multiplier": 1.0,
+    "status": "enabled",
+    "status_reason": "",
+    "template": "",
+    "thermo_provenance": {
+     "assignment_version": "kmc_shared_thermo/1",
+     "condensed_phase_constraint": "UNKNOWN",
+     "equilibrium_constant_table": {
+      "Kc": [
+       1.8186126809564445e+23,
+       5.1206387767317804e+20,
+       3.365274680506234e+18,
+       4.356197615201453e+16,
+       977926950797759.5,
+       34542643898922.8,
+       1779903218670.033,
+       126035836673.0816,
+       11692432112.951002,
+       1367200800.4528744,
+       195213481.71321496,
+       33156124.93155519,
+       6554220.585515945,
+       1480555.963108463,
+       376298.87190062716,
+       106194.7443003609,
+       32901.595957572914,
+       11082.511402987855,
+       4024.369382110804,
+       1563.8781825517776,
+       646.1922222051194,
+       282.3077447763976,
+       129.7551589210041,
+       62.4675182587384,
+       31.377080200904103,
+       16.386462466038015,
+       8.869895212351617,
+       4.96247541739118,
+       2.862418258641147
+      ],
+      "T": [
+       300.0,
+       325.0,
+       350.0,
+       375.0,
+       400.0,
+       425.0,
+       450.0,
+       475.0,
+       500.0,
+       525.0,
+       550.0,
+       575.0,
+       600.0,
+       625.0,
+       650.0,
+       675.0,
+       700.0,
+       725.0,
+       750.0,
+       775.0,
+       800.0,
+       825.0,
+       850.0,
+       875.0,
+       900.0,
+       925.0,
+       950.0,
+       975.0,
+       1000.0
+      ]
+     },
+     "reaction_enthalpy_298_J_per_mol": -193083.23199999984,
+     "reference_thermo": "RMG gas-phase Kc",
+     "rmg_database_content_manifest": "artifact.provenance.rmg_database_content_files",
+     "rmg_database_content_sha256": "71e23b5d274fcb2b61e51b43e3cf840f67ae047e8da4bfe1c887eb402080dd16",
+     "rmg_database_has_git_metadata": true,
+     "rmg_database_sha": "ef58339bbfa9476ca3bcf4895556f617f17cb6f0",
+     "rmg_database_sha_actual": "ef58339bbfa9476ca3bcf4895556f617f17cb6f0",
+     "rmg_database_sha_declared": "ef58339bbfa9476ca3bcf4895556f617f17cb6f0",
+     "rmg_database_sha_matches_declared": true,
+     "rmg_database_tree_clean": true,
+     "species_thermo_assignments": [
+      {
+       "E0_J_per_mol": null,
+       "H298_J_per_mol": 138285.38399999993,
+       "chemical_identity_sha256": "2d02de8a7234160a9950fdd3dd57bbbc3f21cd5332bb80bb7c4a175c782d723e",
+       "frozen_archive": false,
+       "index": 0,
+       "label": "",
+       "multiplicity": 2,
+       "resonance_structure_count": 4,
+       "role": "reactant",
+       "source_graph_sha256": "4746c6fce5e84fbc8ae75f8f6fc881151787b9b5e6277442a5c3f5c08835e3cc",
+       "thermo_source": {
+        "kind": "group-additivity"
+       }
+      },
+      {
+       "E0_J_per_mol": null,
+       "H298_J_per_mol": 207639.36799999993,
+       "chemical_identity_sha256": "65fcb5fb7c172a9f84ec7c7589583552683b44b48d625539ced581a55685d73f",
+       "frozen_archive": false,
+       "index": 1,
+       "label": "",
+       "multiplicity": 2,
+       "resonance_structure_count": 1,
+       "role": "reactant",
+       "source_graph_sha256": "865cd80226be3b8244dc025f7df8da3e8a544dd21764d1e0a81c1381134ccf76",
+       "thermo_source": {
+        "kind": "group-additivity"
+       }
+      },
+      {
+       "E0_J_per_mol": null,
+       "H298_J_per_mol": 152841.52000000002,
+       "chemical_identity_sha256": "074eaa842ead2f459d2ceb36627bbec6d4850837194756a94f0aad3e963874c4",
+       "frozen_archive": false,
+       "index": 0,
+       "label": "",
+       "multiplicity": 1,
+       "resonance_structure_count": 1,
+       "role": "product",
+       "source_graph_sha256": "dd5bd99d34d78836a1cf382aa2e7530967f0c35aaa4aff654e017f4a1458bc21",
+       "thermo_source": {
+        "kind": "group-additivity"
+       }
+      }
+     ],
+     "thermo_library_order": [
+      "primaryThermoLibrary"
+     ],
+     "thermo_provider": "rmgpy.data.thermo.ThermoDatabase"
+    }
+   }
+  },
+  {
+   "action": "dissociate",
+   "artifact_event_id": "evt_d09a725fd2294edbce2c865dc8917756acbba28b22f6d3c74a48244dce6a79a7",
+   "junction_kind": "J_ortho_S7",
+   "pinned_event_id": "evt_a88efbdc0f390f31d6c4b1fb9e50e52ebc45ca262c2009e1f317a2854a578b9f",
+   "record": {
+    "arity": 1,
+    "atom_map": {
+     "0": 3,
+     "1": 4,
+     "10": 15,
+     "11": 16,
+     "12": 7,
+     "13": 17,
+     "14": 8,
+     "15": 0,
+     "16": 9,
+     "17": 10,
+     "18": 18,
+     "2": 2,
+     "3": 6,
+     "4": 1,
+     "5": 5,
+     "6": 11,
+     "7": 12,
+     "8": 13,
+     "9": 14
+    },
+    "bond_ops": [
+     {
+      "action": "break",
+      "atoms": [
+       39,
+       41
+      ],
+      "order": "1.0"
+     },
+     {
+      "action": "set_radical",
+      "atom": 39,
+      "value": 1
+     },
+     {
+      "action": "set_radical",
+      "atom": 41,
+      "value": 1
+     }
+    ],
+    "canonical_index": 27789,
+    "coproducts": [
+     {
+      "formula": {
+       "C": 9,
+       "H": 11
+      }
+     }
+    ],
+    "cut_offset": null,
+    "degeneracy": 2.0,
+    "element_delta": {
+     "C": 0,
+     "H": 0
+    },
+    "event_id": "evt_d09a725fd2294edbce2c865dc8917756acbba28b22f6d3c74a48244dce6a79a7",
+    "family": "R_Recombination",
+    "feature_ops": [
+     {
+      "action": "set_radical",
+      "atom": 39,
+      "value": 1
+     },
+     {
+      "action": "set_radical",
+      "atom": 41,
+      "value": 1
+     }
+    ],
+    "formula_delta": {
+     "C": 0,
+     "H": 0
+    },
+    "implicit_h_delta": 0,
+    "inheritance": null,
+    "inventory_class": "R1:J_ring",
+    "junction_ops": [
+     {
+      "action": "dissociate",
+      "aromaticity": "restore",
+      "attacked_atom_label": "S7",
+      "attacker_site_label": "P9",
+      "chosen_resonance_localisation": "ortho:S7",
+      "eligibility_refresh": true,
+      "exact_inverse_rewrite": [
+       {
+        "action": "form",
+        "atoms": [
+         "S7",
+         "P9"
+        ],
+        "order": "1.0"
+       },
+       {
+        "action": "set_radical",
+        "atom": "S7",
+        "value": 0
+       },
+       {
+        "action": "set_radical",
+        "atom": "P9",
+        "value": 0
+       }
+      ],
+      "formed_bond": {
+       "label_pair": [
+        "S7",
+        "P9"
+       ],
+       "order": "1.0"
+      },
+      "junction_kind": "J_ortho_S7",
+      "reflection": null,
+      "reverse_event_handle": "evt_5fad1e795cdd62b39799137699f2c26e458d1aa6048b555f813a74746d5ef299",
+      "subsequent_chemistry_eligible": true
+     }
+    ],
+    "k_table": {
+     "T": [
+      300.0,
+      325.0,
+      350.0,
+      375.0,
+      400.0,
+      425.0,
+      450.0,
+      475.0,
+      500.0,
+      525.0,
+      550.0,
+      575.0,
+      600.0,
+      625.0,
+      650.0,
+      675.0,
+      700.0,
+      725.0,
+      750.0,
+      775.0,
+      800.0,
+      825.0,
+      850.0,
+      875.0,
+      900.0,
+      925.0,
+      950.0,
+      975.0,
+      1000.0
+     ],
+     "extrapolation": "refuse",
+     "interpolation": "linear-ln-k",
+     "k": [
+      6.37419240434586e-16,
+      2.0891901947250556e-13,
+      2.9512313847196226e-11,
+      2.1274814861343137e-09,
+      8.882938597884246e-08,
+      2.3664751250114896e-06,
+      4.336759220078337e-05,
+      0.0005801205156286519,
+      0.00593972306748157,
+      0.04837130342214152,
+      0.323331568325002,
+      1.8206766211771437,
+      8.825480036052912,
+      37.50198062260972,
+      141.8610631351056,
+      484.0107312624479,
+      1506.263044465968,
+      4317.131565640647,
+      11491.30980184667,
+      28614.263341548558,
+      67080.35554674912,
+      148878.31296441943,
+      314359.71934097836,
+      634266.1178014273,
+      1227561.2709117185,
+      2286844.572334936,
+      4113275.4257883,
+      7162985.525096582,
+      12106872.466727473
+     ]
+    },
+    "mass_delta": 0,
+    "orientation": "reversed",
+    "participant_site_types": [
+     "J_ring"
+    ],
+    "product_graphs": [
+     "multiplicity 2\n1  H u0 p0 c0 {14,S}\n2  H u0 p0 c0 {15,S}\n3  H u0 p0 c0 {16,S}\n4  H u0 p0 c0 {17,S}\n5  H u0 p0 c0 {18,S}\n6  H u0 p0 c0 {20,S}\n7  H u0 p0 c0 {21,S}\n8  H u0 p0 c0 {21,S}\n9  H u0 p0 c0 {21,S}\n10 H u0 p0 c0 {22,S}\n11 H u0 p0 c0 {22,S}\n12 H u0 p0 c0 {23,S}\n13 H u0 p0 c0 {23,S}\n14 C u1 p0 c0 {1,S} {15,S} {19,S}\n15 C u0 p0 c0 {2,S} {14,S} {16,D}\n16 C u0 p0 c0 {3,S} {15,D} {17,S}\n17 C u0 p0 c0 {4,S} {16,S} {18,D}\n18 C u0 p0 c0 {5,S} {17,D} {19,S}\n19 C u0 p0 c0 {14,S} {18,S} {20,D}\n20 C u0 p0 c0 {6,S} {19,D} {22,S}\n21 C u0 p0 c0 {7,S} {8,S} {9,S} {23,S}\n22 C u0 p0 c0 {10,S} {11,S} {20,S} {23,S}\n23 C u0 p0 c0 {12,S} {13,S} {21,S} {22,S}\n",
+     "multiplicity 2\n1  H u0 p0 c0 {12,S}\n2  H u0 p0 c0 {12,S}\n3  H u0 p0 c0 {13,S}\n4  H u0 p0 c0 {14,S}\n5  H u0 p0 c0 {15,S}\n6  H u0 p0 c0 {16,S}\n7  H u0 p0 c0 {17,S}\n8  H u0 p0 c0 {19,S}\n9  H u0 p0 c0 {19,S}\n10 H u0 p0 c0 {19,S}\n11 H u0 p0 c0 {20,S}\n12 C u1 p0 c0 {1,S} {2,S} {20,S}\n13 C u0 p0 c0 {3,S} {14,B} {15,B}\n14 C u0 p0 c0 {4,S} {13,B} {16,B}\n15 C u0 p0 c0 {5,S} {13,B} {17,B}\n16 C u0 p0 c0 {6,S} {14,B} {18,B}\n17 C u0 p0 c0 {7,S} {15,B} {18,B}\n18 C u0 p0 c0 {16,B} {17,B} {20,S}\n19 C u0 p0 c0 {8,S} {9,S} {10,S} {20,S}\n20 C u0 p0 c0 {11,S} {12,S} {18,S} {19,S}\n"
+    ],
+    "provenance": {
+     "applicability_policy_version": "persistent-carbene-applicability/2",
+     "archived_j_para_rate": {
+      "archive_record": "polymer-pm/reports/R-009_sources/R-009_v8_rmg_archive.txt",
+      "arrhenius": {
+       "A_m3_mol_s": 17679300000.0,
+       "Ea_J_mol": 0.0,
+       "T0_K": 1.0,
+       "n": -1.00291
+      },
+      "channel_id": "J_para",
+      "compile_database_sha": "cd86d4e1c187a132109e16cd86f624ed9fb217df",
+      "degeneracy": 1.0,
+      "direction": "forward",
+      "extraction_database_sha": "4a12d36fcdc193ede82c8d1ab5c1653495d445bc",
+      "extraction_script": "polymer-pm/reports/R-009_sources/R-009_v8_rmg_archive.py",
+      "family": "R_Recombination",
+      "reaction_label": "para J_ring",
+      "rule_entry_index": 176,
+      "rule_entry_label": "Root_N-1R->H_N-1CNOS->N_N-1COS->O_1CS->C_1C-inRing_Ext-1C-R_Sp-3R!H-1C_N-2R-inRing_Ext-2R-R",
+      "rule_rank": 11
+     },
+     "compiler_sha256": "3a51c73ab27eeba52c2e0835230c168a2cda08a80bca48588063331efcdcde5a",
+     "compiler_sources_sha256": "3ea47362485671fef75db7c17cd351dd7424d279d0ad7317ec56d4f00b624eed",
+     "family_filter_sha256": "91b3196e18dff7da66e5b7abeabcb6a906aac54bc9523ab9aa8ed6515daddb68",
+     "family_list_sha256": "91b3196e18dff7da66e5b7abeabcb6a906aac54bc9523ab9aa8ed6515daddb68",
+     "kinetics_libraries": {
+      "styrene_plpsec": {
+       "enabled": true,
+       "entry": {
+        "arrhenius": {
+         "A": 42700000.0,
+         "A_units": "L/(mol*s)",
+         "Ea": 32.5,
+         "Ea_units": "kJ/mol",
+         "n": 0.0
+        },
+        "citation": {
+         "authors": "Buback et al.",
+         "doi": "10.1002/macp.1995.021961016",
+         "journal": "Macromolecular Chemistry and Physics",
+         "pages": "3267-3280",
+         "title": "Critically evaluated rate coefficients for free-radical polymerization, 1. Propagation rate coefficient for styrene",
+         "url": "https://doi.org/10.1002/macp.1995.021961016",
+         "volume": 196,
+         "year": 1995
+        },
+        "entry_id": "styrene_head_to_tail_propagation",
+        "extrapolation_note": "Use at 600-800 K is an Arrhenius extrapolation beyond the measured range; not a high-temperature measurement.",
+        "library": "styrene_plpsec",
+        "matching_scope": "Exact ordinary H-capped alternating PS chain (at least two repeat units), terminal CH*(Ph) attacking unsubstituted styrene CH2, retaining terminal CH*(Ph).",
+        "measured_temperature_range_K": [
+         261.15,
+         366.15
+        ],
+        "method": "IUPAC benchmark PLP-SEC, bulk styrene, low conversion, ambient pressure",
+        "output_units": "m^3/(mol*s)",
+        "reaction": "R-CH2-CH*(Ph) + CH2=CHPh -> R-CH2-CH(Ph)-CH2-CH*(Ph)",
+        "sensitivity_alternative": "Displaced RMG family estimate is recorded per matched record; disable with use_plpsec_library=False or RMG_KMC_PLPSEC_LIBRARY=0."
+       },
+       "entry_sha256": "87d5a27f5a45262127f6911b8873e57a472c1c2114d6d0c56dfb7339622e9228",
+       "precedence": "exact forward chemical rewrite replaces RMG family estimate; inverse remains k_forward/Kc"
+      }
+     },
+     "proxy_set_sha256": "f25ee66f492f17d9bdcf6009ac237adfc0bd25a39a61e22c7ae5076c40ee7a04",
+     "proxy_source": {
+      "kind": "built-in",
+      "proxy_set": "rmgpy.kmc.compiler.ps_proxy_set",
+      "proxy_units": 3,
+      "reason": "no deck was given"
+     },
+     "rate_rule_preparation": {
+      "auto_generated_families_untouched": [
+       "Disproportionation",
+       "R_Recombination"
+      ],
+      "database_sha": "ef58339bbfa9476ca3bcf4895556f617f17cb6f0",
+      "families": {
+       "H_Abstraction": {
+        "policy": {
+         "training_requested": true,
+         "verbose": false
+        },
+        "rules_after_averaging": 9263,
+        "rules_after_training": 3121,
+        "rules_before": 2,
+        "training_rules_added": true
+       },
+       "R_Addition_MultipleBond": {
+        "policy": {
+         "training_requested": true,
+         "verbose": false
+        },
+        "rules_after_averaging": 7392,
+        "rules_after_training": 2963,
+        "rules_before": 1,
+        "training_rules_added": true
+       },
+       "intra_H_migration": {
+        "policy": {
+         "training_requested": true,
+         "verbose": false
+        },
+        "rules_after_averaging": 6686,
+        "rules_after_training": 451,
+        "rules_before": 12,
+        "training_rules_added": true
+       }
+      },
+      "procedure": "RMG add_rules_from_training then fill_rules_by_averaging_up"
+     },
+     "rmg_database_content_manifest": "artifact.provenance.rmg_database_content_files",
+     "rmg_database_content_sha256": "71e23b5d274fcb2b61e51b43e3cf840f67ae047e8da4bfe1c887eb402080dd16",
+     "rmg_database_has_git_metadata": true,
+     "rmg_database_sha": "ef58339bbfa9476ca3bcf4895556f617f17cb6f0",
+     "rmg_database_sha_actual": "ef58339bbfa9476ca3bcf4895556f617f17cb6f0",
+     "rmg_database_sha_declared": "ef58339bbfa9476ca3bcf4895556f617f17cb6f0",
+     "rmg_database_sha_matches_declared": true,
+     "rmg_database_tree_clean": true,
+     "rmgpy_sha": "f25ab39640cfecc16c073909895300e5eb457a94"
+    },
+    "radical_delta": 2,
+    "rate_order": 1,
+    "rate_source": {
+     "available": true,
+     "kind": "RMG family estimate",
+     "pair_balance": {
+      "balance_level": "species: k_d = k_forward_total/Kc",
+      "convention": "S_f/S_r = (ssa_f/ssa_r)*Kc with S = ssa_multiplier*k and Kc from the reference thermo in the primary direction; the derived record takes S_d = S_p/((ssa_p/ssa_d)*Kc), k_d = S_d/ssa_d",
+      "forward_total_k": [
+       115921871.3739963,
+       106979883.23076938,
+       99317042.55312298,
+       92677297.7628354,
+       86868650.57152666,
+       81744307.5389307,
+       77190116.94414374,
+       73115974.55847666,
+       69449808.73625734,
+       66133284.75770075,
+       63118681.20051789,
+       60366581.51171116,
+       57844142.929358006,
+       55523781.03918286,
+       53382158.02436388,
+       51399395.84504635,
+       49558458.09484296,
+       47844659.80441128,
+       46245275.32690151,
+       44749222.14963891,
+       43346804.01706332,
+       42029500.77909997,
+       40789795.34145089,
+       39621030.29465978,
+       38517288.448920764,
+       37473292.75022919,
+       36484322.0062832,
+       35546139.58342064,
+       34654932.8038005
+      ],
+      "primary_orientation": "as_generated",
+      "primary_rule": "the primary record is the direction RMG generated and rated from its own family estimate, rate rule or archived rule; it keeps its k",
+      "role": "derived",
+      "ssa_derived": 1.0,
+      "ssa_primary": 1.0
+     },
+     "reference": "k_forward_total / Kc",
+     "units": "s^-1"
+    },
+    "rate_units": "s^-1",
+    "raw_path_degeneracy": 2.0,
+    "reactant_graphs": [
+     "1  H u0 p0 c0 {25,S}\n2  H u0 p0 c0 {26,S}\n3  H u0 p0 c0 {27,S}\n4  H u0 p0 c0 {28,S}\n5  H u0 p0 c0 {29,S}\n6  H u0 p0 c0 {31,S}\n7  H u0 p0 c0 {32,S}\n8  H u0 p0 c0 {33,S}\n9  H u0 p0 c0 {34,S}\n10 H u0 p0 c0 {35,S}\n11 H u0 p0 c0 {37,S}\n12 H u0 p0 c0 {37,S}\n13 H u0 p0 c0 {37,S}\n14 H u0 p0 c0 {38,S}\n15 H u0 p0 c0 {38,S}\n16 H u0 p0 c0 {38,S}\n17 H u0 p0 c0 {39,S}\n18 H u0 p0 c0 {39,S}\n19 H u0 p0 c0 {40,S}\n20 H u0 p0 c0 {41,S}\n21 H u0 p0 c0 {41,S}\n22 H u0 p0 c0 {42,S}\n23 H u0 p0 c0 {42,S}\n24 H u0 p0 c0 {43,S}\n25 C u0 p0 c0 {1,S} {26,D} {27,S}\n26 C u0 p0 c0 {2,S} {25,D} {30,S}\n27 C u0 p0 c0 {3,S} {25,S} {29,D}\n28 C u0 p0 c0 {4,S} {30,D} {39,S}\n29 C u0 p0 c0 {5,S} {27,D} {40,S}\n30 C u0 p0 c0 {26,S} {28,D} {40,S}\n31 C u0 p0 c0 {6,S} {32,B} {33,B}\n32 C u0 p0 c0 {7,S} {31,B} {34,B}\n33 C u0 p0 c0 {8,S} {31,B} {35,B}\n34 C u0 p0 c0 {9,S} {32,B} {36,B}\n35 C u0 p0 c0 {10,S} {33,B} {36,B}\n36 C u0 p0 c0 {34,B} {35,B} {43,S}\n37 C u0 p0 c0 {11,S} {12,S} {13,S} {41,S}\n38 C u0 p0 c0 {14,S} {15,S} {16,S} {43,S}\n39 C u0 p0 c0 {17,S} {18,S} {28,S} {41,S}\n40 C u0 p0 c0 {19,S} {29,S} {30,S} {42,S}\n41 C u0 p0 c0 {20,S} {21,S} {37,S} {39,S}\n42 C u0 p0 c0 {22,S} {23,S} {40,S} {43,S}\n43 C u0 p0 c0 {24,S} {36,S} {38,S} {42,S}\n"
+    ],
+    "reactant_multiplicities": [
+     1
+    ],
+    "reactant_pair_convention": "ordered-unimolecular",
+    "resonance_derived": false,
+    "reverse_of": "evt_5fad1e795cdd62b39799137699f2c26e458d1aa6048b555f813a74746d5ef299",
+    "schema_version": "rewrite_record/0.1",
+    "site_type": "J_ring",
+    "ssa_multiplier": 1.0,
+    "status": "enabled",
+    "status_reason": "",
+    "template": "",
+    "thermo_provenance": {
+     "assignment_version": "kmc_shared_thermo/1",
+     "condensed_phase_constraint": "UNKNOWN",
+     "equilibrium_constant_table": {
+      "Kc": [
+       1.8186126809564445e+23,
+       5.1206387767317804e+20,
+       3.365274680506234e+18,
+       4.356197615201453e+16,
+       977926950797759.5,
+       34542643898922.8,
+       1779903218670.033,
+       126035836673.0816,
+       11692432112.951002,
+       1367200800.4528744,
+       195213481.71321496,
+       33156124.93155519,
+       6554220.585515945,
+       1480555.963108463,
+       376298.87190062716,
+       106194.7443003609,
+       32901.595957572914,
+       11082.511402987855,
+       4024.369382110804,
+       1563.8781825517776,
+       646.1922222051194,
+       282.3077447763976,
+       129.7551589210041,
+       62.4675182587384,
+       31.377080200904103,
+       16.386462466038015,
+       8.869895212351617,
+       4.96247541739118,
+       2.862418258641147
+      ],
+      "T": [
+       300.0,
+       325.0,
+       350.0,
+       375.0,
+       400.0,
+       425.0,
+       450.0,
+       475.0,
+       500.0,
+       525.0,
+       550.0,
+       575.0,
+       600.0,
+       625.0,
+       650.0,
+       675.0,
+       700.0,
+       725.0,
+       750.0,
+       775.0,
+       800.0,
+       825.0,
+       850.0,
+       875.0,
+       900.0,
+       925.0,
+       950.0,
+       975.0,
+       1000.0
+      ]
+     },
+     "reaction_enthalpy_298_J_per_mol": -193083.23199999984,
+     "reference_thermo": "RMG gas-phase Kc",
+     "rmg_database_content_manifest": "artifact.provenance.rmg_database_content_files",
+     "rmg_database_content_sha256": "71e23b5d274fcb2b61e51b43e3cf840f67ae047e8da4bfe1c887eb402080dd16",
+     "rmg_database_has_git_metadata": true,
+     "rmg_database_sha": "ef58339bbfa9476ca3bcf4895556f617f17cb6f0",
+     "rmg_database_sha_actual": "ef58339bbfa9476ca3bcf4895556f617f17cb6f0",
+     "rmg_database_sha_declared": "ef58339bbfa9476ca3bcf4895556f617f17cb6f0",
+     "rmg_database_sha_matches_declared": true,
+     "rmg_database_tree_clean": true,
+     "species_thermo_assignments": [
+      {
+       "E0_J_per_mol": null,
+       "H298_J_per_mol": 138285.38399999993,
+       "chemical_identity_sha256": "2d02de8a7234160a9950fdd3dd57bbbc3f21cd5332bb80bb7c4a175c782d723e",
+       "frozen_archive": false,
+       "index": 0,
+       "label": "",
+       "multiplicity": 2,
+       "resonance_structure_count": 4,
+       "role": "reactant",
+       "source_graph_sha256": "4746c6fce5e84fbc8ae75f8f6fc881151787b9b5e6277442a5c3f5c08835e3cc",
+       "thermo_source": {
+        "kind": "group-additivity"
+       }
+      },
+      {
+       "E0_J_per_mol": null,
+       "H298_J_per_mol": 207639.36799999993,
+       "chemical_identity_sha256": "65fcb5fb7c172a9f84ec7c7589583552683b44b48d625539ced581a55685d73f",
+       "frozen_archive": false,
+       "index": 1,
+       "label": "",
+       "multiplicity": 2,
+       "resonance_structure_count": 1,
+       "role": "reactant",
+       "source_graph_sha256": "865cd80226be3b8244dc025f7df8da3e8a544dd21764d1e0a81c1381134ccf76",
+       "thermo_source": {
+        "kind": "group-additivity"
+       }
+      },
+      {
+       "E0_J_per_mol": null,
+       "H298_J_per_mol": 152841.52000000002,
+       "chemical_identity_sha256": "074eaa842ead2f459d2ceb36627bbec6d4850837194756a94f0aad3e963874c4",
+       "frozen_archive": false,
+       "index": 0,
+       "label": "",
+       "multiplicity": 1,
+       "resonance_structure_count": 1,
+       "role": "product",
+       "source_graph_sha256": "dd5bd99d34d78836a1cf382aa2e7530967f0c35aaa4aff654e017f4a1458bc21",
+       "thermo_source": {
+        "kind": "group-additivity"
+       }
+      }
+     ],
+     "thermo_library_order": [
+      "primaryThermoLibrary"
+     ],
+     "thermo_provider": "rmgpy.data.thermo.ThermoDatabase"
+    }
+   }
+  }
+ ]
+}

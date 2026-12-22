@@ -530,7 +530,7 @@ class SiteIndex:
         self._candidates: dict[str, tuple[tuple[Site, ...], ...]] = dict.fromkeys(
             identifiers, ()
         )
-        self._state_cache: OrderedDict[str, tuple[Any, Any, Any]] = OrderedDict()
+        self._state_cache: OrderedDict[Any, tuple[Any, Any, Any]] = OrderedDict()
         self.last_rescanned_atom_uuids: frozenset[str] = frozenset()
         self.revision = 0
         self.changed_event_ids: frozenset[str] = frozenset()
@@ -584,14 +584,29 @@ class SiteIndex:
             self._eligible.pop(key, None)
         self.revision += 1
 
+    def _cache_key(self) -> tuple[str, tuple[Any, ...]]:
+        """The state hash plus the open captures that gate reverse candidates."""
+        captures = getattr(self.state, "_open_captures", {})
+        return (
+            self.state.state_hash(),
+            tuple(
+                sorted(
+                    (str(reverse_of), tuple(sorted(capture["bindings"].items())))
+                    for reverse_of, opened in captures.items()
+                    for capture in opened
+                )
+            ),
+        )
+
     def _remember_state(self) -> None:
-        state_hash = self.state.state_hash()
-        self._state_cache[state_hash] = (
+        """Cache the current matches and candidates under ``_cache_key``."""
+        key = self._cache_key()
+        self._state_cache[key] = (
             dict(self._components),
             dict(self._matches),
             self._candidates,
         )
-        self._state_cache.move_to_end(state_hash)
+        self._state_cache.move_to_end(key)
         while len(self._state_cache) > 32:
             self._state_cache.popitem(last=False)
 
@@ -729,14 +744,14 @@ class SiteIndex:
             for ref in self.state.strands[strand_id].atom_refs.values()
         }
         touched = before_uuids | after_uuids
-        state_hash = self.state.state_hash()
-        cached = self._state_cache.get(state_hash)
+        key = self._cache_key()
+        cached = self._state_cache.get(key)
         if cached is not None:
             _, matches, candidates = cached
             self._components = _graph_components(self.state)
             self._matches = dict(matches)
             self._candidates = candidates
-            self._state_cache.move_to_end(state_hash)
+            self._state_cache.move_to_end(key)
             self.last_rescanned_atom_uuids = frozenset()
             self._update_populations()
             return entry
