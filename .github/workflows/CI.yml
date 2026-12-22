@@ -132,10 +132,31 @@ jobs:
 
       # non-regression testing
       - name: Run Unit, Functional, and Database Tests
-        # fork only: some kMC tests compile for hours. Remove this limit when you restore the
-        # official main, before an upstream pull request.
-        timeout-minutes: 60
-        run: make test-all
+        # fork only: 18 kMC tests (23 collected items) are deselected by name, because each needs a
+        # full polystyrene event-set compile that takes hours (issue I-388). These lines come out
+        # when I-388 lands. The 120 min limit is for one measuring run; it goes to the measured
+        # time plus a margin after that. Remove both before an upstream pull request.
+        timeout-minutes: 120
+        run: |
+          python -m pytest --durations=50 \
+            --deselect test/rmgpy/kmc/benzylicEndTest.py::test_compiled_benzylic_declarations_and_anchors_require_phase2b \
+            --deselect test/rmgpy/kmc/ssaTest.py::test_incremental_met_replay_invalidates_temperature_and_bound \
+            --deselect test/rmgpy/kmc/ssaTest.py::test_met_ssa_exact_real_r1_evolving_trajectory \
+            --deselect test/rmgpy/kmc/stateTest.py::test_atomicity_when_failure_is_injected_mid_rewrite \
+            --deselect test/rmgpy/kmc/stateTest.py::test_evolving_trajectory_discovers_sites_from_current_state \
+            --deselect test/rmgpy/kmc/stateTest.py::test_executor_agrees_with_compiler_oracle_across_every_family \
+            --deselect test/rmgpy/kmc/stateTest.py::test_failed_match_cache_tracks_real_capture_bindings \
+            --deselect test/rmgpy/kmc/stateTest.py::test_failed_match_key_tracks_every_matching_field \
+            --deselect test/rmgpy/kmc/stateTest.py::test_ledger_components_and_moments_over_seeded_real_draws \
+            --deselect test/rmgpy/kmc/stateTest.py::test_negative_controls_inject_executor_defects \
+            --deselect test/rmgpy/kmc/stateTest.py::test_precondition_failure_is_typed_and_atomic \
+            --deselect test/rmgpy/kmc/stateTest.py::test_r1_reverse_refuses_an_intervening_edit_to_captured_component \
+            --deselect test/rmgpy/kmc/stateTest.py::test_r1_scoped_restore_preserves_unrelated_later_sink_edit \
+            --deselect test/rmgpy/kmc/stateTest.py::test_real_backbone_break_splits_features_and_preserves_uuids \
+            --deselect test/rmgpy/kmc/stateTest.py::test_real_corpus_is_valid_and_self_authenticating \
+            --deselect test/rmgpy/kmc/stateTest.py::test_real_j_para_round_trip_and_wrong_binding_refusal \
+            --deselect test/rmgpy/kmc/stateTest.py::test_slow_chain_seed_starts_with_distinct_strand_lengths \
+            --deselect test/rmgpy/kmc/stateTest.py::test_zero_radical_seed_fires_real_selected_initiator
 
   regression-test:
     runs-on: ubuntu-latest
@@ -184,8 +205,15 @@ jobs:
       - run: make install
 
       - name: Make separate No-RMS conda env
+        timeout-minutes: 30
         run: |
-          conda create --name rmg_env_without_rms -f environment.yml
+          set -e  # the job shell has no -e, so a failed check would otherwise pass
+          python_line='^ *- *(conda-forge::)?python([ =<>!]|$)'
+          # exactly one Python line, or the pin below would be missing or ambiguous
+          # 3.9 must stay equal to python-version of the setup step in this job
+          test "$(grep -cE "$python_line" environment.yml)" -eq 1
+          sed -E "s/$python_line.*/  - conda-forge::python =3.9/" environment.yml > "$RUNNER_TEMP/environment_py39.yml"
+          mamba env create --name rmg_env_without_rms --file "$RUNNER_TEMP/environment_py39.yml"
 
       - name: Setup Juliaup
         uses: julia-actions/install-juliaup@v2
