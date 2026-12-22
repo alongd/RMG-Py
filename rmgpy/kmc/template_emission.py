@@ -2369,6 +2369,28 @@ RMG_ALIKE_RULE = (
     "once at the one node rate, and w = ssa * k / T_ch is each transition's own rate")
 
 
+# the source ``KineticsFamily.get_kinetics`` names for a rate-rules (tree node)
+# estimate; a depository's name, or ``attached``, is any other rate the compiler
+# also labels "RMG family estimate"
+RATE_RULES_SOURCE = "rate rules"
+
+
+def node_estimate(selection) -> bool:
+    """Whether a row's rate selection (``_selection``) is a family node's own
+    rate-rules estimate: an RMG family estimate whose source is the rate rules,
+    or the reference-thermo reverse of one (``k_family / Kc``, its ``forward``
+    selection such an estimate).  ``rate_kind`` reads only the kind label, which
+    the compiler also gives a depository or attached rate and a library rate's
+    reverse."""
+    sel = selection or {}
+    if sel.get("kind") == "reference-thermo reverse":
+        forward = sel.get("forward") or {}
+        return sel.get("reference") == "k_family / Kc" and \
+            forward.get("kind") == "RMG family estimate" and \
+            forward.get("source") == RATE_RULES_SOURCE
+    return rate_kind(sel) == "estimate" and sel.get("source") == RATE_RULES_SOURCE
+
+
 def rmg_alike_problem(moves, keys, pathway, selection) -> Optional[str]:
     """Why RMG's own rate does not give each of a channel's transitions the
     same rate (None: it does; ``RMG_ALIKE_RULE``).  ``moves``: a callable
@@ -2376,14 +2398,17 @@ def rmg_alike_problem(moves, keys, pathway, selection) -> Optional[str]:
     (``RmgCounter.moves``), called only after the rate and pathway checks
     pass; ``keys``: the mapped product keys of the channel's transitions;
     ``pathway``: the count's node filter (``count_pathway``); ``selection``:
-    the row's rate selection.  A rate RMG gives the whole reaction (a library
-    or other non-estimate rate), and a count that reads no node of its own
+    the row's rate selection.  A rate RMG gives the whole reaction (a library,
+    depository or attached rate, or the reverse of one: ``node_estimate``), and a
+    count that reads no node of its own
     (no pathway, or one read through the inverse), are never alike.  Nodes
     are compared by identity, never by rate: two nodes with equal numbers are
     still two nodes."""
-    if rate_kind(selection) != "estimate":
-        return (f"the rate ({(selection or {}).get('kind')!r}) is not a family node's estimate: "
-                "RMG rates the whole reaction, not each transition")
+    if not node_estimate(selection):
+        sel = selection or {}
+        return (f"the rate ({sel.get('kind')!r}, source {sel.get('source')!r}, reference "
+                f"{sel.get('reference')!r}) is not a family node's rate-rules estimate: RMG "
+                "rates the whole reaction, not each transition")
     if pathway is None or isinstance(pathway, InversePathway):
         return "the count reads no node of its own on these reactants"
     keyset, nodes = set(keys), defaultdict(set)
