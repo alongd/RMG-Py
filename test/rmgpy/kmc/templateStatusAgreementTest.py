@@ -389,9 +389,12 @@ def restored(disproportionation):
                 continue
             assert t["refusal"]["status"] == "refused:non_transferable"
             row, _locality = rerun[t["key"][:16]]
-            rows = [row if x["label"] == row["label"] else x for x in t["locality"]["rows"]]
+            # the re-run row as emit_candidate stores it: its witness lives in the maps
+            fresh = {k: v for k, v in row.items() if k != "witness"}
+            rows = [fresh if x["label"] == row["label"] else x for x in t["locality"]["rows"]]
             assert not [x for x in rows if (x.get("orbit") or {}).get("problem")]
             assert t["locality"]["accepted"]
+            t["locality"]["rows"] = rows
             t["status"], t["refusal"] = "emitted", None
             t["orbit_waiver"] = te.orbit_waiver(rows, t["status"])
         p["status"], p["refusal"] = te.record_status(p["templates"])
@@ -479,7 +482,7 @@ def test_emission_writes_the_waiver_flag_on_the_template_it_emits_by_it():
         def rates(request):
             result = stub(request)
             return te.RateResult(result.temperatures, result.k, result.ssa_multiplier,
-                                 {"selection": {"kind": kind}}, ())
+                                 {"selection": {"kind": kind, "source": "rate rules"}}, ())
         case, row, ctx = tet.member(w)
         # the record's k carries the forced channel's transitions, so the
         # locality rows agree and only the orbit decides
@@ -512,3 +515,58 @@ def test_the_waived_classes_on_the_pe_fixture_are_the_pair_alone(restored):
         (rid, key) for key, ids in REFUSING.items() for rid in ids)
     for _rid, _key, waiver in flagged:
         assert waiver == {"rule": "rmg_alike", "node": [RECORD_NODE], "rows": ["port 0:tail +1"]}
+
+
+# ---------------------------------------------------------------------------
+# I-387: the waiver reads the selection's source, not only its kind label
+# ---------------------------------------------------------------------------
+class _NodeMove:
+    """What ``rmg_alike_problem`` reads of an RMG move: kept, at ``node``, with
+    product key ``key`` (``rmg_moves.product_key`` is patched to read it)."""
+
+    def __init__(self, key, node):
+        self.key, self.template = key, node
+        self.status, self.products = "kept", ()
+
+
+WAIVER_NODE = ("Root_n1",)
+RATE_RULES = {"kind": "RMG family estimate", "reference": "forward RMG family estimate",
+              "source": "rate rules", "entry": "Root_n1", "rank": 11,
+              "family_template_direction": "forward"}
+DEPOSITORY = dict(RATE_RULES, source="Disproportionation/training", entry="a training reaction",
+                  rank=3)
+
+
+@pytest.mark.parametrize("name, selection, kept", [
+    ("rate rules", RATE_RULES, True),
+    # a forward family estimate over RMG's own Kc keeps the node's selection
+    ("rate rules over Kc", dict(RATE_RULES, reference="reverse from RMG gas-phase Kc"), True),
+    ("reverse of rate rules", {"kind": "reference-thermo reverse", "reference": "k_family / Kc",
+                               "forward": RATE_RULES}, True),
+    # get_kinetics(return_all_kinetics=False) labels a depository rate an estimate too
+    ("depository", DEPOSITORY, False),
+    ("attached", dict(RATE_RULES, source="attached", entry=None, rank=None), False),
+    ("reverse of a depository rate", {"kind": "reference-thermo reverse",
+                                      "reference": "k_family / Kc", "forward": DEPOSITORY}, False),
+    ("library reverse", {"kind": "reference-thermo reverse", "reference": "k_library / Kc",
+                         "forward": {"kind": "kMC kinetics library", "entry": {"id": "x"}}},
+     False),
+    ("reverse naming no forward", {"kind": "reference-thermo reverse",
+                                   "reference": "k_family / Kc"}, False),
+    ("library", {"kind": "kMC kinetics library"}, False),
+])
+def test_the_waiver_needs_a_rate_rules_node_estimate(monkeypatch, name, selection, kept):
+    """``rmg_alike_problem`` waives a channel only when its row's rate is the
+    record node's own rate-rules estimate (or the reference-thermo reverse of
+    one): a depository or attached rate the compiler labels "RMG family
+    estimate", and a library rate's reverse, are RMG's rate of the whole
+    reaction, so the waiver is refused before RMG's moves are read."""
+    monkeypatch.setattr(te.rm, "product_key", lambda m: m.key)
+    read = []
+
+    def moves():
+        read.append(True)
+        return (_NodeMove("k0", WAIVER_NODE), _NodeMove("k1", WAIVER_NODE))
+    problem = te.rmg_alike_problem(moves, ["k0", "k1"], WAIVER_NODE, selection)
+    assert (problem is None) == kept, (name, problem)
+    assert bool(read) == kept, name
