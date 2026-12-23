@@ -71,8 +71,19 @@ jobs:
         python-version: ["3.9", "3.10", "3.11"]
         os: [macos-15-intel, macos-latest, ubuntu-latest]
         include-rms: ["", "with RMS"]
+        # the part of the test suite that the job runs; see the test step
+        part: [rest, kmc]
+        include:
+          - python-version: "3.11"
+            os: ubuntu-latest
+            include-rms: ""
+            part: determinism
+          - python-version: "3.11"
+            os: ubuntu-latest
+            include-rms: "with RMS"
+            part: determinism
     runs-on: ${{ matrix.os }}
-    name: Python ${{ matrix.python-version }} ${{ matrix.os }} Build and Test ${{ matrix.include-rms }}
+    name: Python ${{ matrix.python-version }} ${{ matrix.os }} Build and Test ${{ matrix.include-rms }} (${{ matrix.part }})
     # skip scheduled runs from forks
     if: ${{ !( github.repository != 'ReactionMechanismGenerator/RMG-Py' && github.event_name == 'schedule' ) }}
     defaults:
@@ -83,6 +94,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Setup Miniforge Python ${{ matrix.python-version }}
+        timeout-minutes: 30 # this usually takes 1-7 minutes, but one macOS job had no end after 69 min.
         uses: conda-incubator/setup-miniconda@v3
         with:
           environment-file: environment.yml
@@ -134,11 +146,30 @@ jobs:
       - name: Run Unit, Functional, and Database Tests
         # fork only: 18 kMC tests (23 collected items) are deselected by name, because each needs a
         # full polystyrene event-set compile that takes hours (issue I-388). These lines come out
-        # when I-388 lands. The 120 min limit is for one measuring run; it goes to the measured
-        # time plus a margin after that. Remove both before an upstream pull request.
-        timeout-minutes: 120
+        # when I-388 lands. compilerDeterminismTest.py has its own job, because it takes 39 to 76 min.
+        # pytest stops itself 10 min before the limit: a step that hits the limit prints no failure
+        # text. The limits are for one measuring run; they go to the measured time plus a margin
+        # after that. Remove all of this before an upstream pull request.
+        timeout-minutes: ${{ matrix.part == 'rest' && 90 || 120 }}
+        env:
+          PART: ${{ matrix.part }}
+          STOP_AFTER_MIN: ${{ matrix.part == 'rest' && 80 || 110 }}
         run: |
-          python -m pytest --durations=50 \
+          case "$PART" in
+            rest) set -- test --ignore=test/rmgpy/kmc ;;
+            kmc) set -- test/rmgpy/kmc --ignore=test/rmgpy/kmc/compilerDeterminismTest.py ;;
+            determinism) set -- test/rmgpy/kmc/compilerDeterminismTest.py ;;
+            *) echo "unknown test part: '$PART'" >&2; exit 1 ;;
+          esac
+          # macOS has no timeout command, so the stop is inside the Python process.
+          # This must stay the last command: its exit code is the exit code of the step.
+          python -c '
+          import os, signal, sys, threading, pytest
+          stop = threading.Timer(60 * float(os.environ["STOP_AFTER_MIN"]), os.kill, (os.getpid(), signal.SIGINT))
+          stop.daemon = True
+          stop.start()
+          sys.exit(pytest.main(sys.argv[1:]))
+          ' "$@" --durations=50 \
             --deselect test/rmgpy/kmc/benzylicEndTest.py::test_compiled_benzylic_declarations_and_anchors_require_phase2b \
             --deselect test/rmgpy/kmc/ssaTest.py::test_incremental_met_replay_invalidates_temperature_and_bound \
             --deselect test/rmgpy/kmc/ssaTest.py::test_met_ssa_exact_real_r1_evolving_trajectory \
