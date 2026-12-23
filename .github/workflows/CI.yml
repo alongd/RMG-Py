@@ -72,7 +72,20 @@ jobs:
         os: [macos-15-intel, macos-latest, ubuntu-latest]
         include-rms: ["", "with RMS"]
         # the part of the test suite that the job runs; see the test step
-        part: [rest, kmc]
+        part: [rest, kmc-a-j, kmc-k-l, kmc-m-z]
+        exclude:
+          - os: macos-15-intel
+            part: kmc-a-j
+          - os: macos-15-intel
+            part: kmc-k-l
+          - os: macos-15-intel
+            part: kmc-m-z
+          - os: macos-latest
+            part: kmc-a-j
+          - os: macos-latest
+            part: kmc-k-l
+          - os: macos-latest
+            part: kmc-m-z
         include:
           - python-version: "3.11"
             os: ubuntu-latest
@@ -146,18 +159,53 @@ jobs:
       - name: Run Unit, Functional, and Database Tests
         # fork only: 18 kMC tests (23 collected items) are deselected by name, because each needs a
         # full polystyrene event-set compile that takes hours (issue I-388). These lines come out
-        # when I-388 lands. compilerDeterminismTest.py has its own job, because it takes 39 to 76 min.
+        # when I-388 lands. compilerDeterminismTest.py has its own job.
+        # The other kMC tests run in three parts, by the first letter of the file name. The split is by
+        # measured time and will change. They run on Ubuntu only: 62 of them read /proc, which macOS
+        # does not have (issue I-407), so macOS runs no kMC test here.
         # pytest stops itself 10 min before the limit: a step that hits the limit prints no failure
-        # text. The limits are for one measuring run; they go to the measured time plus a margin
-        # after that. Remove all of this before an upstream pull request.
-        timeout-minutes: ${{ matrix.part == 'rest' && 90 || 120 }}
+        # text. The kMC limit is for one more measuring run; the others are the measured time (40 and
+        # 33 min) plus a margin. Remove all of this before an upstream pull request.
+        timeout-minutes: ${{ startsWith(matrix.part, 'kmc') && 120 || 60 }}
         env:
           PART: ${{ matrix.part }}
-          STOP_AFTER_MIN: ${{ matrix.part == 'rest' && 80 || 110 }}
+          STOP_AFTER_MIN: ${{ startsWith(matrix.part, 'kmc') && 110 || 50 }}
         run: |
           case "$PART" in
             rest) set -- test --ignore=test/rmgpy/kmc ;;
-            kmc) set -- test/rmgpy/kmc --ignore=test/rmgpy/kmc/compilerDeterminismTest.py ;;
+            kmc-a-j|kmc-k-l|kmc-m-z)
+              # These lines show whether the compiler fuses by default, because last-digit tests differ here.
+              uname -m || true
+              gcc --version | head -n 1 || true
+              gcc -Q --help=target | grep -E '^ *-m(arch=|tune=|fma)[[:space:]]' || true
+              for so in rmgpy/solver/polymer*.so rmgpy/reaction*.so; do
+                if [ ! -f "$so" ]; then echo "fused multiply-add in $so: no such file"; continue; fi
+                echo "fused multiply-add in $so: $(objdump -d --no-show-raw-insn "$so" | grep -cE 'vfn?m(add|sub)')"
+              done
+              set --
+              lost=
+              # The letters are written out, because a range such as [a-j] depends on the locale.
+              while IFS= read -r f; do
+                case "${f#test/rmgpy/kmc/}" in
+                  compilerDeterminismTest.py) continue ;;
+                  # These two subfolder files are named; any new subfolder file stops the part.
+                  fixtures/i030_kernel_reference/acceptanceTest.py) p=kmc-a-j ;;
+                  fixtures/i030_kernel_reference/guardTest.py) p=kmc-a-j ;;
+                  */*) p= ;;
+                  [abcdefghij]*) p=kmc-a-j ;;
+                  [kl]*) p=kmc-k-l ;;
+                  [mnopqrstuvwxyz]*) p=kmc-m-z ;;
+                  *) p= ;;
+                esac
+                if [ -z "$p" ]; then echo "no part of the CI runs the test file '$f'" >&2; lost=1; fi
+                if [ "$p" = "$PART" ]; then set -- "$@" "$f"; fi
+              done <<EOF
+          $(find test/rmgpy/kmc -name '*Test.py' | LC_ALL=C sort)
+          EOF
+              if [ -n "$lost" ]; then exit 1; fi
+              if [ $# -eq 0 ]; then echo "no test files for the part '$PART'" >&2; exit 1; fi
+              echo "$PART: $# test files"
+              ;;
             determinism) set -- test/rmgpy/kmc/compilerDeterminismTest.py ;;
             *) echo "unknown test part: '$PART'" >&2; exit 1 ;;
           esac
